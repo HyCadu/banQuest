@@ -1094,7 +1094,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q32",
@@ -1446,7 +1447,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q42",
@@ -1480,7 +1482,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q43",
@@ -1514,7 +1517,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q44",
@@ -1548,7 +1552,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l5c5"
     },
     {
       "id": "idecan-banestes-2012-q45",
@@ -1650,7 +1655,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "idecan-banestes-2012-q48",
@@ -1719,7 +1725,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "idecan-banestes-2012-q50",
@@ -1755,7 +1762,8 @@
       "reviewed": false,
       "flags": [
         "fora_do_edital"
-      ]
+      ],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q51",
@@ -1791,7 +1799,8 @@
       "reviewed": false,
       "flags": [
         "fora_do_edital"
-      ]
+      ],
+      "concept": "u3l1c1"
     },
     {
       "id": "idecan-banestes-2012-q52",
@@ -1825,7 +1834,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "idecan-banestes-2012-q53",
@@ -1859,7 +1869,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "idecan-banestes-2012-q54",
@@ -1893,7 +1904,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "idecan-banestes-2012-q55",
@@ -1927,7 +1939,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l5c1"
     },
     {
       "id": "idecan-banestes-2012-q56",

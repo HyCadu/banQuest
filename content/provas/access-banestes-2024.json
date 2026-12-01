@@ -1985,7 +1985,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c2"
     },
     {
       "id": "access-banestes-2024-q65",
@@ -2018,7 +2019,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c2"
     },
     {
       "id": "access-banestes-2024-q66",
@@ -2051,7 +2053,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c3"
     },
     {
       "id": "access-banestes-2024-q67",
@@ -2084,7 +2087,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c2"
     },
     {
       "id": "access-banestes-2024-q68",
@@ -2117,7 +2121,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c2"
     },
     {
       "id": "access-banestes-2024-q69",
@@ -2150,7 +2155,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l5c2"
     },
     {
       "id": "access-banestes-2024-q70",
@@ -2183,7 +2189,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c2"
     },
     {
       "id": "access-banestes-2024-q71",
@@ -2249,7 +2256,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c4"
     },
     {
       "id": "access-banestes-2024-q73",
@@ -2382,7 +2390,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c1"
     },
     {
       "id": "access-banestes-2024-q77",

@@ -1825,7 +1825,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l4c1"
     },
     {
       "id": "fgv-banestes-2018-q52",
@@ -1860,7 +1861,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l3c1"
     },
     {
       "id": "fgv-banestes-2018-q53",
@@ -2111,7 +2113,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c1"
     },
     {
       "id": "fgv-banestes-2018-q60",
@@ -3038,7 +3041,8 @@
       "reviewed": false,
       "flags": [
         "versao_antiga"
-      ]
+      ],
+      "concept": "u3l1c4"
     },
     {
       "id": "fgv-banestes-2018-q86",
@@ -3147,7 +3151,8 @@
       "reviewed": false,
       "flags": [
         "versao_antiga"
-      ]
+      ],
+      "concept": "u3l1c3"
     },
     {
       "id": "fgv-banestes-2018-q89",
@@ -3182,7 +3187,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l5c5"
     },
     {
       "id": "fgv-banestes-2018-q90",

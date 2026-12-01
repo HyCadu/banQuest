@@ -2197,6 +2197,7 @@
   {
    "id": "idecan-banestes-2012-q31",
    "lesson": "u3l1",
+   "concept": "u3l1c1",
    "type": "mcq5",
    "topic": "Processos de software",
    "subtopic": "desenvolvimento de sistemas",
@@ -2226,6 +2227,7 @@
   {
    "id": "idecan-banestes-2012-q41",
    "lesson": "u3l1",
+   "concept": "u3l1c1",
    "type": "mcq5",
    "topic": "Processos de software",
    "subtopic": "modelo em cascata",
@@ -2255,6 +2257,7 @@
   {
    "id": "idecan-banestes-2012-q42",
    "lesson": "u3l1",
+   "concept": "u3l1c1",
    "type": "mcq5",
    "topic": "Processos de software",
    "subtopic": "modelos de processo",
@@ -2284,6 +2287,7 @@
   {
    "id": "idecan-banestes-2012-q43",
    "lesson": "u3l1",
+   "concept": "u3l1c1",
    "type": "mcq5",
    "topic": "Processos de software",
    "subtopic": "modelo espiral",
@@ -2313,6 +2317,7 @@
   {
    "id": "access-banestes-2024-q64",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "técnicas de elicitação",
@@ -2341,6 +2346,7 @@
   {
    "id": "access-banestes-2024-q65",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "JAD",
@@ -2369,6 +2375,7 @@
   {
    "id": "access-banestes-2024-q66",
    "lesson": "u3l2",
+   "concept": "u3l2c3",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "validação",
@@ -2397,6 +2404,7 @@
   {
    "id": "access-banestes-2024-q67",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "requisitos não funcionais",
@@ -2425,6 +2433,7 @@
   {
    "id": "access-banestes-2024-q68",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "casos de uso",
@@ -2453,6 +2462,7 @@
   {
    "id": "access-banestes-2024-q70",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "prototipação",
@@ -2481,6 +2491,7 @@
   {
    "id": "access-banestes-2024-q72",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "diagramas estruturais",
@@ -2509,6 +2520,7 @@
   {
    "id": "access-banestes-2024-q76",
    "lesson": "u3l2",
+   "concept": "u3l2c1",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "elicitação",
@@ -2537,6 +2549,7 @@
   {
    "id": "fcc-dperr-2015-q36",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "Análise estruturada",
    "subtopic": "DFD e diagrama de contexto",
@@ -2567,6 +2580,7 @@
   {
    "id": "fcc-dperr-2015-q38",
    "lesson": "u3l2",
+   "concept": "u3l2c5",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "casos de uso",
@@ -2597,6 +2611,7 @@
   {
    "id": "fcc-dperr-2015-q44",
    "lesson": "u3l2",
+   "concept": "u3l2c7",
    "type": "mcq5",
    "topic": "Dados semiestruturados",
    "subtopic": "XML e DTD",
@@ -2628,6 +2643,7 @@
   {
    "id": "fcc-dperr-2015-q49",
    "lesson": "u3l2",
+   "concept": "u3l2c2",
    "type": "case",
    "topic": "Requisitos",
    "subtopic": "elicitação",
@@ -2658,6 +2674,7 @@
   {
    "id": "fcc-dperr-2015-q59",
    "lesson": "u3l2",
+   "concept": "u3l2c6",
    "type": "mcq5",
    "topic": "Processos de negócio",
    "subtopic": "BPMN",
@@ -2688,6 +2705,7 @@
   {
    "id": "fcc-teresina-2016-q43",
    "lesson": "u3l2",
+   "concept": "u3l2c1",
    "type": "case",
    "topic": "Requisitos",
    "subtopic": "funcionais e não funcionais",
@@ -2718,6 +2736,7 @@
   {
    "id": "fcc-teresina-2016-q52",
    "lesson": "u3l2",
+   "concept": "u3l2c6",
    "type": "mcq5",
    "topic": "Processos de negócio",
    "subtopic": "BPMN",
@@ -2748,6 +2767,7 @@
   {
    "id": "fcc-teresina-2016-q53",
    "lesson": "u3l2",
+   "concept": "u3l2c6",
    "type": "case",
    "topic": "Processos de negócio",
    "subtopic": "mapeamento AS-IS e TO-BE",
@@ -2778,6 +2798,7 @@
   {
    "id": "fgv-banestes-2018-q59",
    "lesson": "u3l2",
+   "concept": "u3l2c1",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "não funcionais",
@@ -2808,6 +2829,7 @@
   {
    "id": "fgv-banestes-2021-q46",
    "lesson": "u3l2",
+   "concept": "u3l2c7",
    "type": "mcq5",
    "topic": "Dados semiestruturados",
    "subtopic": "XML",
@@ -2838,6 +2860,7 @@
   {
    "id": "fgv-banestes-2021-q57",
    "lesson": "u3l2",
+   "concept": "u3l2c1",
    "type": "case",
    "topic": "Requisitos",
    "subtopic": "funcionais",
@@ -2868,6 +2891,7 @@
   {
    "id": "fgv-banestes-2021-q58",
    "lesson": "u3l2",
+   "concept": "u3l2c1",
    "type": "case",
    "topic": "Requisitos",
    "subtopic": "qualidade",
@@ -2898,6 +2922,7 @@
   {
    "id": "fgv-banestes-2021-q59",
    "lesson": "u3l2",
+   "concept": "u3l2c5",
    "type": "case",
    "topic": "UML",
    "subtopic": "diagramas comportamentais",
@@ -2928,6 +2953,7 @@
   {
    "id": "idecan-banestes-2012-q47",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "padrões e colaborações",
@@ -2957,6 +2983,7 @@
   {
    "id": "idecan-banestes-2012-q49",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "Análise estruturada",
    "subtopic": "metodologia estruturada",
@@ -2986,6 +3013,7 @@
   {
    "id": "idecan-banestes-2012-q52",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "finalidade",
@@ -3015,6 +3043,7 @@
   {
    "id": "idecan-banestes-2012-q53",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "diagramas estruturais",
@@ -3044,6 +3073,7 @@
   {
    "id": "idecan-banestes-2012-q54",
    "lesson": "u3l2",
+   "concept": "u3l2c4",
    "type": "mcq5",
    "topic": "UML",
    "subtopic": "diagrama de classes",
@@ -3073,6 +3103,7 @@
   {
    "id": "fcc-dperr-2015-q51",
    "lesson": "u3l3",
+   "concept": "u3l3c1",
    "type": "case",
    "topic": "Ágil",
    "subtopic": "Manifesto Ágil",
@@ -3103,6 +3134,7 @@
   {
    "id": "fcc-teresina-2016-q41",
    "lesson": "u3l3",
+   "concept": "u3l3c5",
    "type": "mcq5",
    "topic": "Ágil",
    "subtopic": "Manifesto Ágil",
@@ -3133,6 +3165,7 @@
   {
    "id": "fgv-banestes-2018-q52",
    "lesson": "u3l3",
+   "concept": "u3l3c1",
    "type": "mcq5",
    "topic": "Ágil",
    "subtopic": "Manifesto Ágil",
@@ -3163,6 +3196,7 @@
   {
    "id": "fgv-banestes-2021-q52",
    "lesson": "u3l3",
+   "concept": "u3l3c1",
    "type": "mcq5",
    "topic": "Ágil",
    "subtopic": "Scrum e Kanban",
@@ -3193,6 +3227,7 @@
   {
    "id": "fcc-dperr-2015-q50",
    "lesson": "u3l4",
+   "concept": "u3l4c1",
    "type": "case",
    "topic": "Testes",
    "subtopic": "validação",
@@ -3223,6 +3258,7 @@
   {
    "id": "fgv-banestes-2018-q51",
    "lesson": "u3l4",
+   "concept": "u3l4c1",
    "type": "mcq5",
    "topic": "Testes",
    "subtopic": "alfa e beta",
@@ -3253,6 +3289,7 @@
   {
    "id": "access-banestes-2024-q69",
    "lesson": "u3l5",
+   "concept": "u3l5c2",
    "type": "mcq5",
    "topic": "Requisitos",
    "subtopic": "rastreabilidade",
@@ -3281,6 +3318,7 @@
   {
    "id": "fcc-dperr-2015-q48",
    "lesson": "u3l5",
+   "concept": "u3l5c5",
    "type": "mcq5",
    "topic": "Métricas",
    "subtopic": "processo de medição",
@@ -3311,6 +3349,7 @@
   {
    "id": "fcc-teresina-2016-q42",
    "lesson": "u3l5",
+   "concept": "u3l5c5",
    "type": "mcq5",
    "topic": "Métricas",
    "subtopic": "Análise de Pontos de Função",
@@ -3341,6 +3380,7 @@
   {
    "id": "fgv-banestes-2018-q89",
    "lesson": "u3l5",
+   "concept": "u3l5c5",
    "type": "mcq5",
    "topic": "Métricas",
    "subtopic": "Análise de Pontos de Função",
@@ -3371,6 +3411,7 @@
   {
    "id": "idecan-banestes-2012-q44",
    "lesson": "u3l5",
+   "concept": "u3l5c5",
    "type": "mcq5",
    "topic": "Métricas de software",
    "subtopic": "pontos de função",
@@ -3400,6 +3441,7 @@
   {
    "id": "idecan-banestes-2012-q55",
    "lesson": "u3l5",
+   "concept": "u3l5c1",
    "type": "mcq5",
    "topic": "Qualidade de software",
    "subtopic": "garantia da qualidade",

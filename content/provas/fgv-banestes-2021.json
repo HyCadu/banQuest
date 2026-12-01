@@ -1570,7 +1570,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c7"
     },
     {
       "id": "fgv-banestes-2021-q47",
@@ -1785,7 +1786,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l3c1"
     },
     {
       "id": "fgv-banestes-2021-q53",
@@ -1964,7 +1966,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c1"
     },
     {
       "id": "fgv-banestes-2021-q58",
@@ -1999,7 +2002,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c1"
     },
     {
       "id": "fgv-banestes-2021-q59",
@@ -2034,7 +2038,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c5"
     },
     {
       "id": "fgv-banestes-2021-q60",

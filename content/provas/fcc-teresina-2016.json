@@ -756,7 +756,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l3c5"
     },
     {
       "id": "fcc-teresina-2016-q42",
@@ -791,7 +792,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l5c5"
     },
     {
       "id": "fcc-teresina-2016-q43",
@@ -826,7 +828,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c1"
     },
     {
       "id": "fcc-teresina-2016-q44",
@@ -974,7 +977,8 @@
       "reviewed": false,
       "flags": [
         "fora_do_edital"
-      ]
+      ],
+      "concept": "u3l1c4"
     },
     {
       "id": "fcc-teresina-2016-q48",
@@ -1157,7 +1161,8 @@
       "reviewed": false,
       "flags": [
         "depende_de_figura"
-      ]
+      ],
+      "concept": "u3l2c6"
     },
     {
       "id": "fcc-teresina-2016-q53",
@@ -1192,7 +1197,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u3l2c6"
     },
     {
       "id": "fcc-teresina-2016-q54",
