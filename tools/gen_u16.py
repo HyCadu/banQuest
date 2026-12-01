@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Gera um pacote de conteúdo (u16-conhecimentos-bancarios.json, u12-raciocinio-logico.json) a partir de
+Gera um pacote de conteúdo (u16-conhecimentos-bancarios.json, u12-raciocinio-logico.json, u15, u17) a partir de
 content/source/<unidade>_*.py.
 
 Cada arquivo de origem define LESSONS, uma lista de lições; cada lição tem conceitos, e cada conceito, os exercícios
 na ordem: aprender (passos 1 e 2), praticar (2 e 3) e prova. Os exercícios são escritos com a alternativa certa
 PRIMEIRO; o gerador espalha a posição da resposta (A a E nas de 5 alternativas, A a C na escolha rápida) em rodízio,
-para a posição não ser previsível. Uso: python3 tools/gen_u16.py [u16|u12|u15] (padrão: u16)
+para a posição não ser previsível. Uso: python3 tools/gen_u16.py [u16|u12|u15|u17] (padrão: u16)
 """
 import json
 import runpy
@@ -50,11 +50,26 @@ UNIT_U15 = {
     ],
 }
 
+UNIT_U17 = {
+    "id": "u17", "order": 17, "title": "Vendas, negociação e atendimento",
+    "editalTopics": [
+        "Atendimento ao cliente: conceitos, princípios, qualidade, excelência e satisfação; comunicação interpessoal",
+        "Técnicas de atendimento presencial e digital; ética, transparência e responsabilidade no atendimento",
+        "Perfil, necessidades e comportamento do consumidor de produtos e serviços financeiros; adequação ao perfil",
+        "Técnicas de vendas e pós-venda; prospecção, fidelização e retenção de clientes",
+        "Negociação: conceitos, etapas, estratégias e técnicas",
+        "CRM, marketing de relacionamento e experiência do cliente",
+        "Resolução de conflitos e tratamento de reclamações; canais de atendimento e transformação digital",
+        "Educação financeira e orientação ao cliente",
+    ],
+}
+
 # unidade: (pacote, unidade, tópico dos exercícios)
 PACKS = {
     "u16": ("u16-conhecimentos-bancarios", UNIT_U16, "Conhecimentos bancários"),
     "u12": ("u12-raciocinio-logico", UNIT_U12, "Raciocínio lógico"),
     "u15": ("u15-matematica-financeira", UNIT_U15, "Matemática financeira"),
+    "u17": ("u17-vendas-atendimento", UNIT_U17, "Vendas e atendimento"),
 }
 
 
