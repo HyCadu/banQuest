@@ -1,0 +1,4062 @@
+{
+ "schema": 1,
+ "pack": "u3-engenharia-software",
+ "version": 1,
+ "unit": {
+  "id": "u3",
+  "order": 3,
+  "title": "Engenharia de software e ágil",
+  "editalTopics": [
+   "CMMI-DEV v2.0, ABNT NBR ISO/IEC/IEEE 12207:2021 e MR-MPS-SW versão 2023",
+   "Engenharia de requisitos, UML 2.5 e BPMN",
+   "Modelagem de dados estruturados, semiestruturados (XML, JSON) e não estruturados",
+   "Métodos ágeis: Scrum, Kanban, XP e similares",
+   "Tipos de testes de software (funcionais, não funcionais, unitários, integração, sistema, aceitação, desempenho, carga, estresse, segurança e usabilidade)",
+   "Gestão da configuração, versionamento semântico e code review",
+   "ISO/IEC 25010:2024, low-code/no-code, documentação técnica, dicionário de dados e rastreabilidade"
+  ]
+ },
+ "lessons": [
+  {
+   "id": "u3l1",
+   "order": 1,
+   "title": "Processos de software",
+   "concepts": [
+    {
+     "id": "u3l1c1",
+     "title": "Ciclos de vida: cascata, iterativo e espiral",
+     "summary": "O modelo cascata segue fases sequenciais (requisitos, projeto, código, teste) e funciona melhor com escopo estável. O iterativo/incremental entrega partes funcionais em ciclos. O modelo espiral combina iterações com análise explícita de riscos a cada volta."
+    },
+    {
+     "id": "u3l1c2",
+     "title": "ABNT NBR ISO/IEC/IEEE 12207:2021",
+     "summary": "A ABNT NBR ISO/IEC/IEEE 12207:2021 estabelece uma estrutura comum para os processos do ciclo de vida de software, do conceito à descontinuação. Ela agrupa processos de acordo, organizacionais, de gerenciamento técnico e técnicos, definindo o que fazer, sem impor um método único."
+    },
+    {
+     "id": "u3l1c3",
+     "title": "CMMI-DEV v2.0",
+     "summary": "O CMMI-DEV v2.0 é um modelo de referência para melhorar a capacidade e o desempenho no desenvolvimento. Ele organiza práticas em níveis de maturidade (de 1, Inicial, a 5, Em Otimização) para a organização e níveis de capacidade para áreas de prática específicas."
+    },
+    {
+     "id": "u3l1c4",
+     "title": "MR-MPS-SW versão 2023",
+     "summary": "O MR-MPS-SW versão 2023 é o modelo de referência brasileiro para melhoria de processo de software, compatível com padrões internacionais e adaptado à realidade de empresas de diferentes portes. Seus níveis de maturidade evoluem de G (inicial na escala) até A (mais alto)."
+    },
+    {
+     "id": "u3l1c5",
+     "title": "Escolha e adaptação de processos",
+     "summary": "Nenhum processo serve igualmente para todo projeto: a equipe adapta (tailoring) práticas conforme risco, clareza de requisitos e criticidade. Normas como a 12207 definem processos do ciclo de vida; modelos como CMMI-DEV v2.0 e MR-MPS-SW 2023 avaliam maturidade e melhoria."
+    }
+   ],
+   "questions": [
+    {
+     "id": "u3l1q01",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no modelo cascata, as fases ocorrem em sequência rígida (requisitos, projeto, código, testes); no espiral, cada ciclo inclui análise de riscos. Para um sistema de folha de pagamento com regras legais já fechadas e sem mudanças previstas, qual modelo se ajusta melhor?",
+     "options": [
+      "Modelo cascata",
+      "Modelo espiral",
+      "Desenvolvimento ad-hoc"
+     ],
+     "answer": 0,
+     "explanation": "Quando os requisitos são estáveis e bem conhecidos desde o início, o modelo cascata aproveita a sequência planejada sem retrabalho. O espiral foca em projetos de alto risco e o ad-hoc dispensa estrutura.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l1q02",
+     "type": "truefalse",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na folha de pagamento, a equipe decidiu entregar primeiro o módulo de cálculo básico, depois o de férias e por último o de 13º salário, colhendo retorno do RH a cada entrega. Essa abordagem caracteriza o modelo incremental.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. No modelo incremental, o sistema cresce em entregas parciais funcionais, permitindo uso e feedback antecipado a cada incremento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l1q03",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Ainda no sistema de folha de pagamento, surgiu dúvida técnica sobre a integração com um novo layout do governo, com risco de atrasar o projeto. Qual característica do modelo espiral ajuda a tratar esse risco antes de codificar tudo?",
+     "options": [
+      "Congelamento total de requisitos",
+      "Análise de riscos a cada ciclo",
+      "Eliminação da fase de testes"
+     ],
+     "answer": 1,
+     "explanation": "O modelo espiral incorpora explicitamente a análise e mitigação de riscos em cada volta (ciclo), antes de avançar para compromissos maiores de construção.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l1q04",
+     "type": "match",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada modelo de ciclo de vida à sua característica principal:",
+     "pairs": [
+      {
+       "left": "Cascata",
+       "right": "Fases sequenciais com escopo estável"
+      },
+      {
+       "left": "Incremental",
+       "right": "Entregas parciais funcionais sucessivas"
+      },
+      {
+       "left": "Espiral",
+       "right": "Ciclos guiados por análise de riscos"
+      },
+      {
+       "left": "Prototipação",
+       "right": "Modelo preliminar para validar requisitos"
+      }
+     ],
+     "explanation": "Cascata é sequencial; incremental entrega partes funcionais; espiral enfatiza análise de riscos por ciclo; prototipação valida requisitos com versões preliminares.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l1q05",
+     "type": "case",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma instituição financeira precisa substituir um módulo antigo de conciliação contábil cuja arquitetura envolve tecnologias inéditas para a equipe e alto risco de desempenho. A gerência quer avaliar alternativas e mitigar riscos a cada ciclo antes de escalar o investimento. O modelo mais alinhado é o",
+     "options": [
+      "espiral, por integrar iterações e análise de riscos em cada ciclo.",
+      "cascata, por impedir revisões após a especificação inicial.",
+      "big bang, por concentrar toda a verificação apenas na entrega final.",
+      "linear puro, por eliminar protótipos durante a concepção.",
+      "codificar e corrigir, por dispensar planejamento de etapas."
+     ],
+     "answer": 0,
+     "explanation": "O modelo espiral combina natureza iterativa com avaliação explícita de objetivos, alternativas e riscos a cada volta, sendo indicado para projetos de alto risco tecnológico.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q06",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "ciclos de vida",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Sobre os modelos tradicionais de ciclo de vida de software, NÃO se pode afirmar que",
+     "options": [
+      "o modelo incremental permite entregar valor funcional em partes.",
+      "o modelo cascata é indicado para mudanças constantes de escopo.",
+      "o modelo espiral utiliza ciclos que incluem avaliação de riscos.",
+      "a prototipação auxilia no esclarecimento de requisitos ambíguos.",
+      "o modelo evolutivo refina o produto com base no retorno do uso."
+     ],
+     "answer": 1,
+     "explanation": "O modelo cascata não favorece mudanças frequentes de requisitos após a fase de especificação; voltar a fases anteriores costuma gerar alto custo.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q07",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: a ABNT NBR ISO/IEC/IEEE 12207:2021 define os processos do ciclo de vida do software (como aquisição, fornecimento, requisitos, arquitetura e verificação), sem impor um método único. Ao contratar um fornecedor para o módulo de cobrança, qual grupo da norma trata da contratação e entrega?",
+     "options": [
+      "Processos de codificação pura",
+      "Processos de infraestrutura física",
+      "Processos de acordo"
+     ],
+     "answer": 2,
+     "explanation": "Os processos de Acordo (Aquisição e Fornecimento) tratam justamente da relação entre quem contrata e quem fornece o sistema ou serviço de software.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l1q08",
+     "type": "truefalse",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 1,
+     "style": "conceitual",
+     "stem": "A ABNT NBR ISO/IEC/IEEE 12207:2021 obriga todas as equipes a adotarem o modelo cascata para garantir conformidade com o ciclo de vida.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. A 12207 define o conjunto de processos e resultados esperados do ciclo de vida, sendo compatível com abordagens sequenciais, iterativas ou ágeis.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l1q09",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "No módulo de cobrança, a equipe já escreveu o código e agora executa testes para confirmar se o sistema atende às especificações definidas, além de checar com o usuário se resolve o problema de negócio. Na 12207:2021, essas atividades pertencem aos processos:",
+     "options": [
+      "De verificação e validação",
+      "De acordo e de descarte",
+      "De portfólio e de recursos humanos"
+     ],
+     "answer": 0,
+     "explanation": "Verificação confirma conformidade com requisitos especificados; Validação confirma se o sistema atende ao uso pretendido pelo cliente no ambiente real.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l1q10",
+     "type": "match",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada grupo ou atividade da ABNT NBR ISO/IEC/IEEE 12207:2021 ao seu foco:",
+     "pairs": [
+      {
+       "left": "Processos de acordo",
+       "right": "Aquisição e fornecimento entre partes"
+      },
+      {
+       "left": "Habilitação organizacional",
+       "right": "Infraestrutura, portfólio e capacitação"
+      },
+      {
+       "left": "Gerenciamento técnico",
+       "right": "Planejamento, controle e gestão de riscos"
+      },
+      {
+       "left": "Processos técnicos",
+       "right": "Requisitos, arquitetura, implementação e manutenção"
+      }
+     ],
+     "explanation": "Acordo cobre aquisição/fornecimento; Habilitação organizacional prepara infraestrutura e pessoas; Gerenciamento técnico planeja e controla; Processos técnicos constroem, verificam e mantêm.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l1q11",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "A norma ABNT NBR ISO/IEC/IEEE 12207:2021 tem como finalidade principal",
+     "options": [
+      "substituir linguagens orientadas a objetos por fluxogramas padronizados em rede.",
+      "proibir práticas ágeis em contratos celebrados com órgãos públicos estaduais.",
+      "definir processos comuns para o ciclo de vida de software.",
+      "estabelecer métricas obrigatórias de velocidade em pontos de história por sprint.",
+      "certificar exclusivamente servidores de banco de dados relacionais em produção."
+     ],
+     "answer": 2,
+     "explanation": "A 12207:2021 fornece uma estrutura comum de processos para todo o ciclo de vida de sistemas de software, permitindo comunicação consistente entre adquirentes, fornecedores e equipes técnicas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q12",
+     "type": "case",
+     "topic": "Processos de software",
+     "subtopic": "ISO 12207",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe concluiu a construção de um sistema de atendimento e precisa colocá-lo em operação no ambiente do cliente, garantindo que usuários e equipe de suporte estejam preparados e que o histórico seja acompanhado até a eventual descontinuação. Segundo a ABNT NBR ISO/IEC/IEEE 12207:2021, essa sequência envolve os processos técnicos de",
+     "options": [
+      "aquisição, portfólio, faturamento e auditoria fiscal.",
+      "refatoração, programação em par e entrega contínua.",
+      "normalização, indexação e particionamento de tabelas.",
+      "transição, operação, manutenção e descontinuação.",
+      "calibração de servidores e compra de licenças."
+     ],
+     "answer": 3,
+     "explanation": "Na 12207:2021, após implementação, verificação e validação, ocorrem Transição (entrada em produção), Operação, Manutenção e, ao fim do ciclo, Descontinuação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q13",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no CMMI-DEV v2.0, os níveis de maturidade vão de 1 (Inicial) a 5 (Em Otimização). Uma fábrica de software trabalha de forma imprevisível, dependendo do esforço heroico individual sem processos padronizados. Em qual nível de maturidade ela se encontra?",
+     "options": [
+      "Nível 3 (Definido)",
+      "Nível 1 (Inicial)",
+      "Nível 5 (Em Otimização)"
+     ],
+     "answer": 1,
+     "explanation": "No nível 1 (Inicial), o sucesso depende de pessoas específicas e os processos são imprevisíveis e reativos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l1q14",
+     "type": "truefalse",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 1,
+     "style": "conceitual",
+     "stem": "No CMMI-DEV v2.0, os níveis de maturidade avaliam a organização como um todo em degraus evolutivos, enquanto os níveis de capacidade avaliam o desempenho em áreas de prática específicas.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Essa é a distinção clássica no CMMI: maturidade olha o conjunto organizacional (1 a 5), e capacidade foca em áreas de prática individuais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l1q15",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "A fábrica de software evoluiu: agora cada projeto planeja e monitora seus compromissos e prazos, mas ainda não há um processo padrão único adaptado para toda a empresa. Qual nível de maturidade do CMMI-DEV v2.0 descreve esse estágio?",
+     "options": [
+      "Nível 4 (Gerenciado Quantitativamente)",
+      "Nível 5 (Em Otimização)",
+      "Nível 2 (Gerenciado)"
+     ],
+     "answer": 2,
+     "explanation": "No nível 2 (Gerenciado), os projetos são planejados, executados e controlados localmente; a padronização organizacional chega no nível 3 (Definido).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l1q16",
+     "type": "order_code",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "Ordene os cinco níveis de maturidade do CMMI-DEV v2.0 do menor para o maior:",
+     "lines": [
+      "1 - Inicial",
+      "2 - Gerenciado",
+      "3 - Definido",
+      "4 - Gerenciado Quantitativamente",
+      "5 - Em Otimização"
+     ],
+     "explanation": "A escala crescente do CMMI-DEV v2.0 é: 1 Inicial, 2 Gerenciado, 3 Definido, 4 Gerenciado Quantitativamente e 5 Em Otimização.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l1q17",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "No CMMI-DEV v2.0, o nível de maturidade caracterizado pelo uso de métodos estatísticos e quantitativos para compreender a variação do desempenho dos processos é o nível",
+     "options": [
+      "1 (Inicial).",
+      "2 (Gerenciado).",
+      "3 (Definido).",
+      "5 (Em Otimização).",
+      "4 (Gerenciado Quantitativamente)."
+     ],
+     "answer": 4,
+     "explanation": "O nível 4 (Gerenciado Quantitativamente) estabelece objetivos quantitativos de qualidade e desempenho, gerenciando processos com técnicas estatísticas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q18",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "CMMI-DEV v2.0",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "A respeito do CMMI-DEV v2.0, é INCORRETO afirmar que",
+     "options": [
+      "impõe o modelo cascata como ciclo de vida obrigatório.",
+      "visa melhorar a capacidade e o desempenho dos processos organizacionais.",
+      "possui cinco níveis de maturidade evolutivos.",
+      "diferencia níveis de capacidade de níveis de maturidade.",
+      "busca alinhar processos de engenharia aos objetivos de negócio."
+     ],
+     "answer": 0,
+     "explanation": "O CMMI-DEV v2.0 não exige a adoção de um único ciclo de vida (como cascata); ele pode ser aplicado em ambientes tradicionais, iterativos ou ágeis.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q19",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: o MR-MPS-SW versão 2023 organiza a maturidade em sete níveis, de G (inicial na escala) até A (mais alto). Uma empresa brasileira de TI quer iniciar sua certificação no modelo pelo primeiro degrau. Qual nível ela deve buscar primeiro?",
+     "options": [
+      "Nível G",
+      "Nível A",
+      "Nível C"
+     ],
+     "answer": 0,
+     "explanation": "Diferente do CMMI (1 a 5), no MR-MPS-SW a progressão começa no nível G e avança em F, E, D, C, B até o nível A.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l1q20",
+     "type": "truefalse",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 1,
+     "style": "conceitual",
+     "stem": "O MR-MPS-SW versão 2023 é um modelo brasileiro voltado apenas a grandes corporações multinacionais, sendo incompatível com pequenas e médias empresas.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. O MPS.BR / MR-MPS-SW foi criado justamente considerando também a realidade de pequenas e médias empresas brasileiras, com degraus graduais (G a A) que reduzem o custo de adoção.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l1q21",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Após conquistar o nível G, a empresa brasileira planeja avançar gradualmente nos níveis seguintes do MR-MPS-SW versão 2023. Em qual ordem imediata ela sobe após o G?",
+     "options": [
+      "A, depois B e C",
+      "F, depois E e D",
+      "H, depois I e J"
+     ],
+     "answer": 1,
+     "explanation": "A escala do MR-MPS-SW sobe em ordem alfabética inversa: G -> F -> E -> D -> C -> B -> A.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l1q22",
+     "type": "match",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe os marcos do MR-MPS-SW versão 2023 às suas descrições:",
+     "pairs": [
+      {
+       "left": "Nível G",
+       "right": "Primeiro degrau de maturidade do modelo"
+      },
+      {
+       "left": "Nível A",
+       "right": "Nível máximo de maturidade na escala"
+      },
+      {
+       "left": "Escala cumulativa",
+       "right": "Níveis superiores mantêm processos dos anteriores"
+      },
+      {
+       "left": "Base normativa",
+       "right": "Alinhado à ISO/IEC/IEEE 12207 e ao CMMI"
+      }
+     ],
+     "explanation": "G é o nível de entrada; A é o nível máximo; a escala é cumulativa (cada nível inclui os anteriores); e o modelo é compatível com normas como a 12207.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l1q23",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "Sobre o MR-MPS-SW versão 2023, assinale a alternativa correta.",
+     "options": [
+      "Seus níveis vão de A (mais baixo) até G (mais alto).",
+      "Possui sete níveis de maturidade, evoluindo do nível G ao nível A.",
+      "Substitui integralmente o uso de testes automatizados em projetos ágeis.",
+      "Exige que o código seja escrito exclusivamente em linguagem Java.",
+      "Aplica-se apenas a órgãos públicos federais de grande porte."
+     ],
+     "answer": 1,
+     "explanation": "O MR-MPS-SW versão 2023 define sete níveis de maturidade (de G até A), permitindo implementação gradual alinhada a normas internacionais como a ISO/IEC/IEEE 12207.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q24",
+     "type": "case",
+     "topic": "Processos de software",
+     "subtopic": "MR-MPS-SW 2023",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma empresa nacional de desenvolvimento deseja adotar um modelo de melhoria de processos reconhecido no Brasil que ofereça degraus graduais de maturidade, facilitando investimentos progressivos compatíveis com padrões internacionais. O modelo indicado é o",
+     "options": [
+      "BPMN 2.0.",
+      "SemVer.",
+      "MR-MPS-SW versão 2023.",
+      "WCAG 2.2.",
+      "OWASP Top 10."
+     ],
+     "answer": 2,
+     "explanation": "O MR-MPS-SW versão 2023 oferece sete degraus graduais (G a A), sendo voltado à realidade brasileira e compatível com padrões internacionais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q25",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "adaptação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: normas de ciclo de vida (12207:2021) definem os processos necessários; modelos de maturidade (CMMI-DEV v2.0, MR-MPS-SW 2023) avaliam o grau de evolução. A equipe de TI do banco quer saber que atividades precisa cumprir ao longo da vida de um software. O que consultar?",
+     "options": [
+      "Apenas o manual de um framework web",
+      "Somente o versionamento semântico",
+      "ABNT NBR ISO/IEC/IEEE 12207:2021"
+     ],
+     "answer": 2,
+     "explanation": "A ABNT NBR ISO/IEC/IEEE 12207:2021 lista e estrutura os processos do ciclo de vida do software (do acordo à descontinuação).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l1q26",
+     "type": "truefalse",
+     "topic": "Processos de software",
+     "subtopic": "adaptação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na equipe do banco, um projeto regulatório com prazo fixo e escopo fechado e um novo aplicativo experimental devem obrigatoriamente usar exatamente o mesmo nível de formalidade, sem adaptação (tailoring).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. A adaptação (tailoring) ajusta o processo de software ao porte, risco, criticidade e incerteza de cada projeto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l1q27",
+     "type": "quick",
+     "topic": "Processos de software",
+     "subtopic": "adaptação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para um novo serviço digital cujo comportamento ideal ainda será descoberto com clientes, mas que exige governança mínima de auditoria, a equipe combina descoberta iterativa com entregas controladas. Essa prática é conhecida como:",
+     "options": [
+      "Adaptação (tailoring) ou processo híbrido",
+      "Abandono de controle de versões",
+      "Modelo cascata sem validação"
+     ],
+     "answer": 0,
+     "explanation": "A adaptação (tailoring) ou abordagem híbrida combina previsibilidade onde há restrições regulatórias com ciclos ágeis onde há incerteza.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l1q28",
+     "type": "match",
+     "topic": "Processos de software",
+     "subtopic": "comparação",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada referência à sua função principal na engenharia de software:",
+     "pairs": [
+      {
+       "left": "ISO/IEC/IEEE 12207:2021",
+       "right": "Estrutura comum dos processos do ciclo de vida"
+      },
+      {
+       "left": "CMMI-DEV v2.0",
+       "right": "Modelo internacional de maturidade e capacidade"
+      },
+      {
+       "left": "MR-MPS-SW 2023",
+       "right": "Modelo brasileiro em níveis G a A"
+      },
+      {
+       "left": "Tailoring",
+       "right": "Adaptação do processo ao contexto do projeto"
+      }
+     ],
+     "explanation": "12207 estrutura o ciclo de vida; CMMI-DEV v2.0 e MR-MPS-SW 2023 avaliam maturidade; tailoring adapta o processo ao projeto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l1q29",
+     "type": "case",
+     "topic": "Processos de software",
+     "subtopic": "adaptação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma instituição pretende estruturar seus processos de desenvolvimento combinando a definição padronizada de atividades do ciclo de vida com uma avaliação progressiva de maturidade organizacional. Uma combinação coerente de referências do edital é utilizar",
+     "options": [
+      "HTML5, CSS3, Bootstrap 5, JavaScript e TypeScript no front-end.",
+      "SMTP, DHCP, DNS, FTP e SNMP na camada de aplicação de rede.",
+      "MD5, SHA-256, RSA, AES e TLS na proteção criptográfica de dados.",
+      "CMMI-DEV v2.0, ABNT NBR ISO/IEC/IEEE 12207:2021 e MR-MPS-SW versão 2023.",
+      "OAuth 2.0, OpenID Connect, SAML e RBAC no controle de identidade."
+     ],
+     "answer": 3,
+     "explanation": "A ABNT NBR ISO/IEC/IEEE 12207:2021 define os processos do ciclo de vida, enquanto CMMI-DEV v2.0 e MR-MPS-SW versão 2023 servem à melhoria e avaliação de maturidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l1q30",
+     "type": "mcq5",
+     "topic": "Processos de software",
+     "subtopic": "adaptação",
+     "difficulty": 3,
+     "style": "conceitual",
+     "stem": "A prática de tailoring (adaptação de processos) em engenharia de software justifica-se porque",
+     "options": [
+      "elimina a necessidade de qualquer teste automatizado antes da entrega em produção.",
+      "garante que todos os sistemas corporativos sejam escritos em uma única linguagem.",
+      "impede o envolvimento de usuários finais durante as etapas de desenvolvimento.",
+      "substitui a definição de requisitos pela escolha prévia de hardware de servidor.",
+      "ajusta práticas e artefatos ao risco, porte e contexto do projeto."
+     ],
+     "answer": 4,
+     "explanation": "Projetos variam em criticidade, risco, tamanho da equipe e estabilidade dos requisitos; adaptar o processo evita burocracia excessiva ou falta de controle.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l1c5",
+     "level": "prova"
+    }
+   ]
+  },
+  {
+   "id": "u3l2",
+   "order": 2,
+   "title": "Requisitos, UML e BPMN",
+   "concepts": [
+    {
+     "id": "u3l2c1",
+     "title": "Requisitos funcionais, não funcionais e de negócio",
+     "summary": "Requisitos de negócio expressam objetivos da organização (ex.: reduzir tempo de atendimento). Requisitos funcionais definem o que o sistema faz (ex.: cadastrar cliente). Requisitos não funcionais tratam de qualidades e restrições (ex.: responder em até 2 segundos, segurança)."
+    },
+    {
+     "id": "u3l2c2",
+     "title": "Técnicas de elicitação de requisitos",
+     "summary": "Elicitação é o levantamento das necessidades dos envolvidos. Entrevistas exploram detalhes; questionários alcançam muitas pessoas; workshops/JAD alinham grupos; protótipos validam telas cedo; observação direta revela rotinas e exceções omitidas em reuniões."
+    },
+    {
+     "id": "u3l2c3",
+     "title": "Análise, negociação e validação de requisitos",
+     "summary": "Após elicitar, a equipe analisa e negocia requisitos conflitantes entre áreas, definindo prioridades alinhadas ao negócio. Na validação, confirma com usuários (revisões, protótipos e critérios de aceitação) se o que foi especificado atende à necessidade real."
+    },
+    {
+     "id": "u3l2c4",
+     "title": "UML 2.5: diagramas estruturais",
+     "summary": "Na UML 2.5, diagramas estruturais mostram a arquitetura estática: o diagrama de classes exibe classes, atributos, métodos e relacionamentos (associação, herança, agregação, composição); objetos mostram instâncias; componentes e implantação mostram módulos e nós."
+    },
+    {
+     "id": "u3l2c5",
+     "title": "UML 2.5: diagramas comportamentais",
+     "summary": "Diagramas comportamentais da UML 2.5 mostram interações e fluxos: casos de uso representam atores e objetivos (<<include>> obrigatório, <<extend>> opcional); sequência mostra troca de mensagens no tempo; atividades modela fluxos de trabalho; estados mostra transições."
+    },
+    {
+     "id": "u3l2c6",
+     "title": "BPMN e modelagem de processos",
+     "summary": "O BPMN modela processos de negócio com pools e lanes (participantes), atividades (retângulos), eventos (círculos) e gateways (losangos: exclusivo XOR, paralelo AND, inclusivo OR). Diferente da UML (voltada a software), o foco do BPMN é o fluxo de negócio."
+    },
+    {
+     "id": "u3l2c7",
+     "title": "Dados estruturados, semiestruturados e não estruturados",
+     "summary": "Dados estruturados seguem esquema fixo em tabelas (bancos relacionais). Semiestruturados (como XML e JSON) usam marcadores ou pares chave-valor flexíveis. Não estruturados (PDFs, imagens, áudios, e-mails) não possuem esquema tabular pré-definido."
+    }
+   ],
+   "questions": [
+    {
+     "id": "u3l2q01",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: requisito de negócio expressa a meta da organização; funcional diz o que o sistema faz; não funcional define restrições de qualidade. No app de conta digital, 'permitir que o usuário anexe foto do documento' é um requisito:",
+     "options": [
+      "Funcional",
+      "Não funcional",
+      "De negócio"
+     ],
+     "answer": 0,
+     "explanation": "Permitir anexar foto do documento é uma ação/serviço que o sistema executa para o usuário, caracterizando um requisito funcional.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q02",
+     "type": "truefalse",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No mesmo app de conta digital, a exigência 'validar o documento enviado em até 3 segundos e criptografar a transmissão' é um exemplo de requisito não funcional.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Tempo de resposta (desempenho) e criptografia (segurança) são atributos de qualidade/restrições, ou seja, requisitos não funcionais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q03",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "A diretoria definiu como meta para o novo app: 'reduzir em 30% o tempo médio de abertura de conta até o fim do ano'. Essa declaração representa um:",
+     "options": [
+      "Requisito de interface",
+      "Requisito de negócio",
+      "Requisito de compilação"
+     ],
+     "answer": 1,
+     "explanation": "Metas estratégicas e objetivos organizacionais de alto nível são requisitos de negócio, que depois se desdobram em requisitos funcionais e não funcionais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q04",
+     "type": "match",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Associe cada exigência do app de conta digital ao seu tipo de requisito:",
+     "pairs": [
+      {
+       "left": "Aumentar em 20% as contas abertas",
+       "right": "Requisito de negócio"
+      },
+      {
+       "left": "Emitir comprovante de abertura em PDF",
+       "right": "Requisito funcional"
+      },
+      {
+       "left": "Disponibilidade mínima de 99,9%",
+       "right": "Requisito não funcional"
+      },
+      {
+       "left": "Idade mínima de 18 anos para conta titular",
+       "right": "Regra de negócio"
+      }
+     ],
+     "explanation": "Metas da empresa são de negócio; ações do sistema são funcionais; desempenho e disponibilidade são não funcionais; regras de cálculo/elegibilidade são regras de negócio.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q05",
+     "type": "case",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Um sistema de ouvidoria deve permitir o registro de manifestações pelos cidadãos e responder às consultas de protocolo em até dois segundos. Essas duas exigências correspondem, respectivamente, a",
+     "options": [
+      "um requisito funcional e um requisito não funcional.",
+      "dois requisitos não funcionais.",
+      "um requisito de negócio e um de hardware.",
+      "uma restrição física e uma regra contábil.",
+      "dois requisitos exclusivamente de interface."
+     ],
+     "answer": 0,
+     "explanation": "Registrar manifestações descreve uma funcionalidade (requisito funcional); responder em até dois segundos define um critério de desempenho (requisito não funcional).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q06",
+     "type": "mcq5",
+     "topic": "Requisitos",
+     "subtopic": "classificação",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Entre as opções abaixo, assinale aquela que NÃO representa um requisito não funcional.",
+     "options": [
+      "O sistema deve operar com disponibilidade de 99,5% ao mês.",
+      "O sistema deve gerar o relatório mensal de inadimplência.",
+      "As telas devem atender aos critérios de acessibilidade WCAG 2.1.",
+      "O tempo máximo de resposta para consultas deve ser de 3 segundos.",
+      "As senhas devem ser armazenadas com hash criptográfico seguro."
+     ],
+     "answer": 1,
+     "explanation": "Gerar o relatório mensal de inadimplência é uma funcionalidade do sistema (requisito funcional); os demais tratam de desempenho, segurança, usabilidade e disponibilidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q07",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: observação direta revela tarefas reais e exceções omitidas; questionário alcança muitos usuários à distância; prototipação valida ideias visuais. Para descobrir exceções que os atendentes esquecem de contar nas reuniões do sistema de atendimento presencial, qual técnica usar?",
+     "options": [
+      "Questionário fechado",
+      "Análise de código-fonte",
+      "Observação direta"
+     ],
+     "answer": 2,
+     "explanation": "A observação direta (ou etnografia) acompanha o usuário no ambiente real de trabalho, revelando exceções tácitas não citadas em entrevistas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q08",
+     "type": "truefalse",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Para consultar rapidamente a opinião de 800 atendentes espalhados por todas as agências sobre quais campos do sistema de atendimento mais atrasam o trabalho, o questionário é mais adequado que entrevistas individuais.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Questionários escalam com baixo custo para grandes públicos geograficamente distribuídos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q09",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Os usuários não conseguem imaginar como ficará a tela de triagem de senhas. O analista monta um esboço interativo simples para colher feedback rápido. Que técnica de elicitação é essa?",
+     "options": [
+      "Prototipação",
+      "Análise de logs",
+      "Teste de estresse"
+     ],
+     "answer": 0,
+     "explanation": "A prototipação cria uma versão preliminar visual ou funcional para facilitar o entendimento e validar expectativas com os usuários.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q10",
+     "type": "match",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada técnica de elicitação de requisitos ao cenário em que ela é mais indicada:",
+     "pairs": [
+      {
+       "left": "Observação direta",
+       "right": "Identificar exceções omitidas na rotina"
+      },
+      {
+       "left": "Questionário",
+       "right": "Coletar dados de centenas de usuários"
+      },
+      {
+       "left": "Workshop / JAD",
+       "right": "Alinhar consensos em reuniões facilitadas"
+      },
+      {
+       "left": "Protótipo",
+       "right": "Validar fluxos e telas de forma visual"
+      }
+     ],
+     "explanation": "Entrevista aprofunda com especialistas; questionário alcança centenas de pessoas; observação capta exceções tácitas; workshop/JAD alinha vários setores juntos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q11",
+     "type": "case",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe de analistas precisa mapear um processo de conciliação financeira no qual os operadores executam diversos atalhos e tratam exceções que raramente lembram de mencionar em entrevistas. A técnica de elicitação mais indicada para capturar esses detalhes reais é",
+     "options": [
+      "a revisão de código legado sem contato com usuários.",
+      "o teste de carga em ambiente de homologação.",
+      "a observação direta das atividades no ambiente de trabalho.",
+      "a aplicação de formulário fechado com respostas sim/não.",
+      "a leitura exclusiva de manuais antigos de hardware."
+     ],
+     "answer": 2,
+     "explanation": "A observação direta permite acompanhar o trabalho real no posto de operação e registrar passos tácitos e exceções não verbalizadas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q12",
+     "type": "mcq5",
+     "topic": "Requisitos",
+     "subtopic": "elicitação",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Na Engenharia de Requisitos, a etapa voltada a descobrir necessidades, restrições e expectativas dos interessados junto ao negócio denomina-se",
+     "options": [
+      "refatoração.",
+      "implantação.",
+      "normalização.",
+      "elicitação.",
+      "compilação."
+     ],
+     "answer": 3,
+     "explanation": "Elicitação (ou levantamento) é a atividade de identificar e extrair necessidades e restrições junto às partes interessadas e fontes documentais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q13",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "análise e validação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: análise e negociação resolvem conflitos e priorizam requisitos; validação confirma se o documento atende ao usuário. No portal de empréstimos, Crédito pede aprovação em 1 clique e Compliance exige dupla conferência. Qual atividade resolve esse conflito?",
+     "options": [
+      "Compilação de código",
+      "Análise e negociação de requisitos",
+      "Criptografia de disco"
+     ],
+     "answer": 1,
+     "explanation": "A análise e negociação de requisitos avalia impactos, resolve contradições entre áreas e estabelece prioridades viáveis.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q14",
+     "type": "truefalse",
+     "topic": "Requisitos",
+     "subtopic": "análise e validação",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Validar requisitos significa apenas checar se o documento está sem erros de ortografia, sem precisar conferir se representa as necessidades reais dos usuários do portal.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. Validação de requisitos verifica se os requisitos especificados realmente correspondem ao que os usuários e o negócio precisam (revisões, protótipos, critérios de aceitação).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q15",
+     "type": "quick",
+     "topic": "Requisitos",
+     "subtopic": "análise e validação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Antes de iniciar a programação do portal de empréstimos, os analistas revisam os protótipos e os critérios de aceitação junto aos gerentes de crédito para confirmar que nada essencial faltou. Essa atividade é:",
+     "options": [
+      "Manutenção corretiva",
+      "Indexação de dados",
+      "Validação de requisitos"
+     ],
+     "answer": 2,
+     "explanation": "Confirmar com os interessados se os requisitos documentados refletem o esperado por meio de revisões e critérios de aceitação é validação de requisitos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q16",
+     "type": "order_code",
+     "topic": "Requisitos",
+     "subtopic": "ciclo",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Ordene as etapas clássicas do processo de Engenharia de Requisitos do início ao acompanhamento:",
+     "lines": [
+      "1 - Elicitação",
+      "2 - Análise e negociação",
+      "3 - Especificação",
+      "4 - Validação",
+      "5 - Gerenciamento de mudanças"
+     ],
+     "explanation": "Primeiro elicita-se as necessidades, depois analisa-se e negocia-se prioridades, especifica-se formalmente, valida-se com os interessados e gerencia-se mudanças.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q17",
+     "type": "case",
+     "topic": "Requisitos",
+     "subtopic": "análise e validação",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Durante o levantamento de um sistema corporativo, duas diretorias apresentaram demandas incompatíveis para o mesmo fluxo de aprovação. Para conciliar os interesses, avaliar viabilidade e definir prioridades alinhadas à estratégia, a equipe deve conduzir atividades de",
+     "options": [
+      "implantação em produção.",
+      "auditoria de permissões de rede.",
+      "desnormalização de tabelas.",
+      "compilação condicional.",
+      "análise e negociação de requisitos."
+     ],
+     "answer": 4,
+     "explanation": "Conflitos e prioridades entre partes interessadas são tratados na análise e negociação de requisitos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q18",
+     "type": "mcq5",
+     "topic": "Requisitos",
+     "subtopic": "validação",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "A validação de requisitos tem como objetivo principal",
+     "options": [
+      "confirmar que os requisitos atendem às necessidades reais dos usuários.",
+      "eliminar completamente o uso de critérios de aceitação formais no projeto.",
+      "substituir todos os testes automatizados por reuniões periódicas de status.",
+      "impedir qualquer alteração de escopo após a assinatura da primeira entrega.",
+      "converter diagramas de classe diretamente em tabelas relacionais SQL."
+     ],
+     "answer": 0,
+     "explanation": "Validar requisitos garante que a especificação aprovada reflete de fato as necessidades do cliente e dos usuários antes ou durante a construção.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q19",
+     "type": "quick",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: o diagrama de classes mostra classes, atributos, métodos e relacionamentos estáticos; o de objetos mostra instâncias em um momento específico. No módulo de clientes e contas, qual diagrama da UML 2.5 define a estrutura geral de Cliente e Conta?",
+     "options": [
+      "Diagrama de classes",
+      "Diagrama de sequência",
+      "Diagrama de casos de uso"
+     ],
+     "answer": 0,
+     "explanation": "O diagrama de classes modela a estrutura estática (tipos, atributos, operações e associações), servindo de base para a orientação a objetos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q20",
+     "type": "truefalse",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na UML 2.5, se uma ContaBancaria é composta por Lançamentos que não existem sem a conta (ao excluir a conta, os lançamentos deixam de existir), essa relação é representada por composição (losango preenchido).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Na composição (losango preto), a parte depende do todo para existir; na agregação (losango vazado), a parte pode existir de forma independente.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q21",
+     "type": "quick",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para mostrar em qual servidor físico ou contêiner cada artefato compilado do módulo de clientes será instalado em produção, qual diagrama estrutural da UML 2.5 é usado?",
+     "options": [
+      "Diagrama de estados",
+      "Diagrama de implantação",
+      "Diagrama de atividades"
+     ],
+     "answer": 1,
+     "explanation": "O diagrama de implantação (deployment) representa nós físicos/ambientes de execução e os artefatos alocados neles.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q22",
+     "type": "match",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada diagrama estrutural da UML 2.5 ao que ele representa:",
+     "pairs": [
+      {
+       "left": "Classes",
+       "right": "Atributos, métodos e associações entre tipos"
+      },
+      {
+       "left": "Objetos",
+       "right": "Instâncias concretas em um instante"
+      },
+      {
+       "left": "Componentes",
+       "right": "Módulos substituíveis e suas interfaces"
+      },
+      {
+       "left": "Implantação",
+       "right": "Nós de execução e artefatos alocados"
+      }
+     ],
+     "explanation": "Classes mostra estrutura estática de tipos; Objetos mostra instâncias; Componentes mostra módulos e interfaces; Implantação mostra nós e artefatos em produção.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q23",
+     "type": "mcq5",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "Na UML 2.5, o diagrama estrutural utilizado para representar módulos de software, suas interfaces fornecidas e requeridas e as dependências entre eles é o diagrama de",
+     "options": [
+      "atividades.",
+      "componentes.",
+      "sequência.",
+      "máquina de estados.",
+      "casos de uso."
+     ],
+     "answer": 1,
+     "explanation": "O diagrama de componentes descreve a organização modular do sistema e os contratos (interfaces fornecidas e requeridas) entre componentes.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q24",
+     "type": "case",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas estruturais",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Em um modelo de domínio de biblioteca, um 'Livro' possui vários 'Capítulos'. Se o livro for removido do catálogo conceitual, seus capítulos não têm existência independente fora dele. Na UML 2.5, esse relacionamento entre Livro e Capítulo é modelado como",
+     "options": [
+      "dependência fraca.",
+      "extensão de caso de uso.",
+      "composição.",
+      "mensagem assíncrona.",
+      "agregação simples sem restrição."
+     ],
+     "answer": 2,
+     "explanation": "Quando o ciclo de vida da parte está atrelado ao do todo (não existe sem ele), usa-se composição (losango preenchido no lado do todo).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q25",
+     "type": "quick",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: em casos de uso da UML 2.5, <<include>> indica comportamento obrigatório incluído sempre; <<extend>> indica comportamento opcional ou condicional. Na transferência bancária, 'Validar saldo' ocorre em toda transferência. Qual relação ligar a 'Realizar transferência'?",
+     "options": [
+      "<<extend>>",
+      "Generalização de pacotes",
+      "<<include>>"
+     ],
+     "answer": 2,
+     "explanation": "Como 'Validar saldo' é obrigatório em toda execução de 'Realizar transferência', usa-se <<include>>.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q26",
+     "type": "truefalse",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Ainda na transferência bancária, se 'Solicitar token adicional' só acontece quando o valor passa de um limite diário, essa relação opcional deve usar <<extend>>.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. <<extend>> modela um comportamento adicional acionado apenas sob determinada condição ou ponto de extensão.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q27",
+     "type": "quick",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para detalhar a ordem cronológica das mensagens trocadas entre App, API de Transferência e Serviço de Saldo durante a operação, qual diagrama da UML 2.5 é o mais adequado?",
+     "options": [
+      "Diagrama de sequência",
+      "Diagrama de classes",
+      "Diagrama de pacotes"
+     ],
+     "answer": 0,
+     "explanation": "O diagrama de sequência mostra os participantes (linhas de vida) e a ordem temporal das mensagens trocadas entre eles.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q28",
+     "type": "match",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada diagrama comportamental da UML 2.5 ao seu propósito:",
+     "pairs": [
+      {
+       "left": "Casos de uso",
+       "right": "Atores e serviços visíveis externamente"
+      },
+      {
+       "left": "Sequência",
+       "right": "Ordem temporal de mensagens entre objetos"
+      },
+      {
+       "left": "Atividades",
+       "right": "Fluxo de controle, decisões e paralelismo"
+      },
+      {
+       "left": "Máquina de estados",
+       "right": "Estados de um objeto e transições por eventos"
+      }
+     ],
+     "explanation": "Casos de uso mostra atores e funcionalidades; Sequência mostra mensagens no tempo; Atividades mostra fluxo de ações e decisões; Estados mostra ciclo de vida de um objeto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q29",
+     "type": "mcq5",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Nos diagramas de casos de uso da UML 2.5, os relacionamentos <<include>> e <<extend>> diferenciam-se porque",
+     "options": [
+      "ambos indicam herança múltipla obrigatória entre classes concretas do domínio.",
+      "<<extend>> é obrigatório em toda execução, e <<include>> nunca é executado no fluxo.",
+      "<<include>> liga exclusivamente dois atores externos sem envolver casos de uso.",
+      "<<include>> é obrigatório no fluxo base; <<extend>> é condicional ou opcional.",
+      "<<extend>> substitui completamente o diagrama de sequência na modelagem UML."
+     ],
+     "answer": 3,
+     "explanation": "<<include>> representa inclusão obrigatória de um comportamento reutilizado pelo caso de uso base, enquanto <<extend>> adiciona comportamento opcional/condicional.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q30",
+     "type": "case",
+     "topic": "UML 2.5",
+     "subtopic": "diagramas comportamentais",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Um analista precisa modelar todas as situações pelas quais um 'Pedido' passa (Criado, Pago, Enviado, Entregue, Cancelado) e os eventos que disparam cada mudança de situação. O diagrama da UML 2.5 mais apropriado é o diagrama de",
+     "options": [
+      "objetos.",
+      "implantação.",
+      "componentes.",
+      "pacotes.",
+      "máquina de estados."
+     ],
+     "answer": 4,
+     "explanation": "O diagrama de máquina de estados descreve os possíveis estados de um objeto e as transições disparadas por eventos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q31",
+     "type": "quick",
+     "topic": "BPMN",
+     "subtopic": "elementos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no BPMN, pools representam organizações/processos; lanes dividem papéis dentro de um pool; gateways controlam desvios (XOR = um caminho, AND = todos em paralelo). Na análise de sinistro, para separar as tarefas do 'Atendente' e do 'Perito' na mesma seguradora, usamos:",
+     "options": [
+      "Gateways paralelos",
+      "Lanes dentro de um Pool",
+      "Eventos de erro"
+     ],
+     "answer": 1,
+     "explanation": "Lanes (raias) dividem um Pool para distinguir papéis, áreas ou responsáveis internos no mesmo processo.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q32",
+     "type": "truefalse",
+     "topic": "BPMN",
+     "subtopic": "gateways",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No processo de sinistro, após a abertura do chamado, a vistoria do veículo e a análise documental precisam acontecer ao mesmo tempo antes de prosseguir. O gateway paralelo (AND, com sinal '+') divide o fluxo para executar ambos os ramos simultaneamente.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. O gateway paralelo (AND) abre caminhos simultâneos e, na junção, sincroniza esperando todos os ramos terminarem.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q33",
+     "type": "quick",
+     "topic": "BPMN",
+     "subtopic": "gateways",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Ao final da análise do sinistro, o processo segue ou para 'Aprovar indenização' ou para 'Recusar pedido', nunca os dois. Qual gateway BPMN escolhe exatamente um caminho?",
+     "options": [
+      "Gateway paralelo (AND)",
+      "Evento de início",
+      "Gateway exclusivo (XOR)"
+     ],
+     "answer": 2,
+     "explanation": "O gateway exclusivo (XOR, marcado com 'X' ou losango simples) direciona o fluxo para apenas um dos caminhos de saída conforme a condição.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q34",
+     "type": "match",
+     "topic": "BPMN",
+     "subtopic": "elementos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada elemento da notação BPMN ao seu papel no diagrama:",
+     "pairs": [
+      {
+       "left": "Evento",
+       "right": "Algo que acontece no início, meio ou fim"
+      },
+      {
+       "left": "Atividade",
+       "right": "Trabalho executado no processo"
+      },
+      {
+       "left": "Gateway",
+       "right": "Controle de bifurcação e junção de fluxos"
+      },
+      {
+       "left": "Fluxo de mensagem",
+       "right": "Comunicação entre participantes de pools distintos"
+      }
+     ],
+     "explanation": "Evento (círculo) marca início/meio/fim; Atividade (retângulo arredondado) é o trabalho executado; Gateway (losango) controla desvios; Fluxo de mensagem (tracejado) comunica entre pools.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q35",
+     "type": "case",
+     "topic": "BPMN",
+     "subtopic": "processos de negócio",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe precisa diagramar o fluxo de aprovação de compras entre Solicitante, Compras e Financeiro, destacando eventos, tarefas, participantes e decisões de negócio. Considerando UML 2.5 e BPMN, a escolha mais direta para modelar esse processo de negócio é",
+     "options": [
+      "BPMN, por focar em processos de negócio.",
+      "UML 2.5, usando apenas diagrama de classes e atributos estáticos.",
+      "UML 2.5, usando diagrama de implantação em servidores físicos.",
+      "XML Schema, por definir tipos e restrições de dados em árvore.",
+      "SQL DDL, por criar tabelas relacionais de aprovação no banco."
+     ],
+     "answer": 0,
+     "explanation": "BPMN é a notação padrão voltada especificamente à modelagem de processos de negócio (pools, lanes, tarefas, eventos e gateways).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q36",
+     "type": "mcq5",
+     "topic": "BPMN",
+     "subtopic": "gateways",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Sobre os elementos básicos da notação BPMN, assinale a afirmação INCORRETA.",
+     "options": [
+      "Eventos são representados por círculos e indicam ocorrências no processo.",
+      "Fluxos de sequência conectam diretamente tarefas de pools separados.",
+      "Gateways são representados por losangos e controlam desvios de fluxo.",
+      "Lanes organizam papéis ou áreas dentro de um mesmo pool.",
+      "Atividades representam trabalho realizado dentro do processo."
+     ],
+     "answer": 1,
+     "explanation": "Fluxos de sequência (linha contínua) conectam elementos dentro do mesmo pool; a comunicação entre pools distintos é feita por fluxos de mensagem (linha tracejada).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c6",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q37",
+     "type": "quick",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: dados estruturados têm esquema rígido em tabelas; semiestruturados (XML, JSON) têm tags/chaves flexíveis; não estruturados não têm esquema tabular (PDF, áudio, imagem). Na integração do banco, o cadastro de clientes em tabela SQL com colunas fixas é dado:",
+     "options": [
+      "Estruturado",
+      "Semiestruturado",
+      "Não estruturado"
+     ],
+     "answer": 0,
+     "explanation": "Tabelas relacionais com colunas e tipos pré-definidos são o exemplo clássico de dados estruturados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l2q38",
+     "type": "truefalse",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Ainda na integração do banco, as respostas de uma API em JSON e os arquivos de notas fiscais em XML são classificados como dados semiestruturados.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. XML e JSON possuem estrutura autodescritiva (tags ou pares chave-valor), mas sem a rigidez de tabelas relacionais fixas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l2q39",
+     "type": "quick",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Os arquivos de áudio de ligações da central e as fotos dos documentos enviados pelos clientes não possuem esquema tabular nem tags de campos. Como são classificados?",
+     "options": [
+      "Estruturados",
+      "Não estruturados",
+      "Semiestruturados"
+     ],
+     "answer": 1,
+     "explanation": "Áudios, imagens, vídeos e textos livres sem esquema pré-definido são dados não estruturados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l2q40",
+     "type": "match",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada exemplo à sua classificação quanto à estrutura dos dados:",
+     "pairs": [
+      {
+       "left": "Tabela relacional de clientes",
+       "right": "Dado estruturado"
+      },
+      {
+       "left": "Documento JSON de API",
+       "right": "Dado semiestruturado"
+      },
+      {
+       "left": "Arquivo XML com tags",
+       "right": "Dado semiestruturado (hierárquico)"
+      },
+      {
+       "left": "Gravação de áudio do atendimento",
+       "right": "Dado não estruturado"
+      }
+     ],
+     "explanation": "Tabela SQL é estruturada; JSON e XML são semiestruturados; PDF digitalizado e áudio são não estruturados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l2q41",
+     "type": "mcq5",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Na modelagem e integração de dados, os formatos XML e JSON são classificados como dados semiestruturados porque",
+     "options": [
+      "armazenam apenas imagens binárias sem metadados.",
+      "exigem obrigatoriamente chaves estrangeiras em bancos relacionais.",
+      "contêm marcadores ou chaves que descrevem a estrutura de forma flexível.",
+      "não permitem aninhamento de elementos ou listas.",
+      "só podem ser lidos por sistemas operacionais específicos."
+     ],
+     "answer": 2,
+     "explanation": "XML e JSON carregam metadados/marcadores (tags ou chaves) que organizam os valores em hierarquias flexíveis, sem exigir um esquema tabular rígido prévio.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "prova"
+    },
+    {
+     "id": "u3l2q42",
+     "type": "case",
+     "topic": "Modelagem de dados",
+     "subtopic": "tipos de dados",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Um projeto de análise de atendimento precisa armazenar: (I) registros de contratos em tabelas com colunas fixas; (II) eventos de pagamento recebidos em JSON; e (III) cópias em PDF de contratos assinados. Esses três conjuntos correspondem, respectivamente, a dados",
+     "options": [
+      "não estruturados, estruturados e semiestruturados.",
+      "estruturados, não estruturados e semiestruturados.",
+      "semiestruturados, estruturados e não estruturados.",
+      "estruturados, semiestruturados e não estruturados.",
+      "semiestruturados, não estruturados e estruturados."
+     ],
+     "answer": 3,
+     "explanation": "Tabelas com colunas fixas = estruturados; JSON = semiestruturados; arquivos PDF de texto/imagem = não estruturados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l2c7",
+     "level": "prova"
+    }
+   ]
+  },
+  {
+   "id": "u3l3",
+   "order": 3,
+   "title": "Scrum, Kanban e XP",
+   "concepts": [
+    {
+     "id": "u3l3c1",
+     "title": "Manifesto Ágil, entrega incremental e MVP",
+     "summary": "O Manifesto Ágil valoriza indivíduos e interações, software em funcionamento, colaboração com o cliente e resposta a mudanças. A entrega incremental libera valor em ciclos curtos para obter feedback. O MVP (Produto Mínimo Viável) valida hipóteses com o mínimo de esforço."
+    },
+    {
+     "id": "u3l3c2",
+     "title": "Scrum: papéis e artefatos",
+     "summary": "No Scrum (Guia 2020), há três responsabilidades: Product Owner (maximiza valor e ordena o Product Backlog), Scrum Master (eficácia do Scrum) e Developers (constroem o Incremento). Os artefatos são Product Backlog (Meta do Produto), Sprint Backlog (Meta da Sprint) e Incremento (Definição de Pronto)."
+    },
+    {
+     "id": "u3l3c3",
+     "title": "Scrum: eventos e inspeção",
+     "summary": "A Sprint (até 1 mês) contém os demais eventos: Sprint Planning (define o quê e como), Daily Scrum (15 min para Developers ajustarem o plano diário), Sprint Review (inspeciona o Incremento com stakeholders) e Sprint Retrospective (melhoria do processo da equipe)."
+    },
+    {
+     "id": "u3l3c4",
+     "title": "Kanban: fluxo, limites de WIP e métricas",
+     "summary": "O Kanban visualiza o fluxo de trabalho, limita o trabalho em andamento (WIP) para evitar sobrecarga e usa políticas explícitas. Quando uma coluna atinge o limite de WIP, a equipe investiga o gargalo e colabora. Métricas-chave: lead time, cycle time, vazão e itens bloqueados."
+    },
+    {
+     "id": "u3l3c5",
+     "title": "Extreme Programming (XP) e dívida técnica",
+     "summary": "A XP enfatiza qualidade técnica e feedback rápido: programação em par, propriedade coletiva do código, refatoração (melhorar estrutura interna sem mudar o comportamento externo), TDD e integração contínua. Dívida técnica ocorre ao escolher atalhos conscientes ou não, exigindo pagamento futuro."
+    }
+   ],
+   "questions": [
+    {
+     "id": "u3l3q01",
+     "type": "quick",
+     "topic": "Ágil",
+     "subtopic": "entrega incremental",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: métodos ágeis priorizam entregas incrementais orientadas a valor para colher feedback rápido. Na nova área de investimentos do app, em vez de esperar um ano para lançar tudo junto, a equipe libera primeiro a consulta de saldo em CDB. Essa estratégia busca:",
+     "options": [
+      "Coletar feedback cedo e entregar valor contínuo",
+      "Eliminar planejamento e critérios de qualidade",
+      "Congelar requisitos até o fim do projeto"
+     ],
+     "answer": 0,
+     "explanation": "Liberar incrementos funcionais cedo permite que usuários avaliem o valor real e orientem os próximos passos antes de grandes investimentos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l3q02",
+     "type": "truefalse",
+     "topic": "Ágil",
+     "subtopic": "MVP",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Para testar se os clientes realmente usam recomendações de renda fixa no app antes de construir gráficos avançados, a equipe lança uma versão enxuta funcional apenas com o essencial. Isso caracteriza um Produto Mínimo Viável (MVP).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. O MVP entrega a versão mínima funcional capaz de gerar aprendizado validado sobre a aceitação do produto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l3q03",
+     "type": "quick",
+     "topic": "Ágil",
+     "subtopic": "refinamento",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "No backlog da área de investimentos, surgiu um item grande e vago ('Permitir operar qualquer ativo financeiro'), difícil de estimar e testar. O que a equipe deve fazer no refinamento?",
+     "options": [
+      "Enviar direto para produção sem testes",
+      "Decompor em itens menores e verificáveis",
+      "Remover todos os critérios de aceitação"
+     ],
+     "answer": 1,
+     "explanation": "Itens muito abrangentes (épicos) devem ser decompostos em histórias menores, claras, independentes e verificáveis.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l3q04",
+     "type": "match",
+     "topic": "Ágil",
+     "subtopic": "Manifesto Ágil",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada valor do Manifesto Ágil ao item que ele prioriza mais:",
+     "pairs": [
+      {
+       "left": "Indivíduos e interações",
+       "right": "Mais que processos e ferramentas"
+      },
+      {
+       "left": "Software em funcionamento",
+       "right": "Mais que documentação abrangente"
+      },
+      {
+       "left": "Colaboração com o cliente",
+       "right": "Mais que negociação de contratos"
+      },
+      {
+       "left": "Responder a mudanças",
+       "right": "Mais que seguir um plano rígido"
+      }
+     ],
+     "explanation": "O Manifesto Ágil valoriza mais: indivíduos e interações, software em funcionamento, colaboração com o cliente e responder a mudanças.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l3q05",
+     "type": "case",
+     "topic": "Ágil",
+     "subtopic": "MVP",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Antes de investir meses em integrações complexas de um novo portal de renegociação de dívidas, uma instituição financeira publica uma versão inicial com simulação e envio de proposta, medindo a adesão dos clientes. Essa abordagem corresponde ao conceito de",
+     "options": [
+      "modelo cascata completo.",
+      "descontinuação de sistema legado.",
+      "auditoria de conformidade contábil.",
+      "análise de pontos de função.",
+      "Produto Mínimo Viável (MVP)."
+     ],
+     "answer": 4,
+     "explanation": "Disponibilizar a versão mínima que entrega valor e permite validar hipóteses com usuários reais é a definição de Produto Mínimo Viável (MVP).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q06",
+     "type": "mcq5",
+     "topic": "Ágil",
+     "subtopic": "Manifesto Ágil",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Sobre os princípios e valores do desenvolvimento ágil, assinale a alternativa INCORRETA.",
+     "options": [
+      "O desenvolvimento ágil dispensa planejamento e verificação de qualidade.",
+      "Entregas frequentes de software funcional reduzem riscos de desalinhamento.",
+      "Mudanças de requisitos são bem-vindas quando geram vantagem ao cliente.",
+      "A colaboração diária entre negócio e equipe técnica favorece o produto.",
+      "Itens amplos do backlog são decompostos para facilitar estimativa e teste."
+     ],
+     "answer": 0,
+     "explanation": "Métodos ágeis não eliminam planejamento, documentação útil ou testes; eles adaptam o planejamento continuamente e priorizam entregas funcionais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q07",
+     "type": "quick",
+     "topic": "Scrum",
+     "subtopic": "papéis",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no Scrum, o Product Owner maximiza o valor do produto e ordena o Product Backlog; o Scrum Master apoia a eficácia do time; os Developers constroem o Incremento. No portal de cartões, quem decide a prioridade dos itens do Product Backlog?",
+     "options": [
+      "Scrum Master",
+      "Equipe de infraestrutura",
+      "Product Owner"
+     ],
+     "answer": 2,
+     "explanation": "O Product Owner é o único responsável pela gestão e ordenação do Product Backlog para maximizar o valor entregue.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l3q08",
+     "type": "truefalse",
+     "topic": "Scrum",
+     "subtopic": "artefatos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No portal de cartões, o Sprint Backlog reúne a Meta da Sprint, os itens do Product Backlog selecionados para a Sprint e o plano de execução para entregá-los.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Esses três elementos compõem exatamente o Sprint Backlog no Guia do Scrum.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l3q09",
+     "type": "quick",
+     "topic": "Scrum",
+     "subtopic": "artefatos",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para garantir que qualquer funcionalidade do portal de cartões só seja considerada concluída quando tiver testes passando e revisão feita, qual compromisso acompanha o Incremento?",
+     "options": [
+      "Definição de Pronto (DoD)",
+      "Ata de abertura",
+      "Termo de encerramento"
+     ],
+     "answer": 0,
+     "explanation": "A Definição de Pronto (Definition of Done) é o compromisso formal que descreve os critérios de qualidade exigidos para um Incremento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l3q10",
+     "type": "match",
+     "topic": "Scrum",
+     "subtopic": "artefatos e compromissos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada artefato do Scrum ao seu respectivo compromisso (Guia do Scrum 2020):",
+     "pairs": [
+      {
+       "left": "Product Backlog",
+       "right": "Meta do Produto"
+      },
+      {
+       "left": "Sprint Backlog",
+       "right": "Meta da Sprint"
+      },
+      {
+       "left": "Incremento",
+       "right": "Definição de Pronto (DoD)"
+      },
+      {
+       "left": "Scrum Master",
+       "right": "Eficácia do Scrum e remoção de impedimentos"
+      }
+     ],
+     "explanation": "Product Backlog tem a Meta do Produto; Sprint Backlog tem a Meta da Sprint; Incremento tem a Definição de Pronto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l3q11",
+     "type": "mcq5",
+     "topic": "Scrum",
+     "subtopic": "papéis",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "No framework Scrum, a responsabilidade por maximizar o valor do produto resultante do trabalho do Scrum Team e gerenciar o Product Backlog cabe ao",
+     "options": [
+      "Scrum Master.",
+      "Product Owner.",
+      "Analista de infraestrutura.",
+      "Comitê de mudanças.",
+      "Gerente de portfólio."
+     ],
+     "answer": 1,
+     "explanation": "O Product Owner é responsável por maximizar o valor do produto e gerenciar o Product Backlog (expressar itens, ordená-los e garantir visibilidade).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q12",
+     "type": "case",
+     "topic": "Scrum",
+     "subtopic": "artefatos",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Durante uma Sprint de desenvolvimento de um sistema de pagamentos, os Developers precisam consultar diariamente o objetivo da iteração, os itens selecionados e o plano de ação para atingir esse objetivo. O artefato do Scrum que consolida essas informações é o",
+     "options": [
+      "Product Backlog.",
+      "Incremento.",
+      "Sprint Backlog.",
+      "Termo de abertura.",
+      "Manual de operação."
+     ],
+     "answer": 2,
+     "explanation": "O Sprint Backlog contém a Meta da Sprint (por quê), os itens selecionados do Product Backlog (o quê) e o plano de entrega (como).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q13",
+     "type": "quick",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: Daily Scrum dura 15 minutos para os Developers alinharem o progresso rumo à Meta da Sprint; Sprint Review inspeciona o Incremento com stakeholders; Sprint Retrospective melhora o processo da equipe. No time de cartões, qual evento serve para apresentar o que foi construído aos stakeholders?",
+     "options": [
+      "Daily Scrum",
+      "Sprint Review",
+      "Sprint Retrospective"
+     ],
+     "answer": 1,
+     "explanation": "A Sprint Review ocorre ao final da Sprint para inspecionar o Incremento junto aos stakeholders e adaptar o Product Backlog.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l3q14",
+     "type": "truefalse",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "A Sprint Retrospective do time de cartões tem como objetivo inspecionar como foi a última Sprint em termos de pessoas, interações, processos e ferramentas para planejar melhorias.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Enquanto a Review foca no produto (Incremento), a Retrospective foca na equipe e em como aumentar qualidade e eficácia.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l3q15",
+     "type": "quick",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "A Daily Scrum do time de cartões começou a virar uma reunião de 45 minutos para prestação de contas ao gerente. Qual é a duração máxima (time-box) e o foco correto da Daily Scrum?",
+     "options": [
+      "60 minutos, voltada à diretoria",
+      "2 horas, voltada a contratos",
+      "15 minutos, voltada aos Developers"
+     ],
+     "answer": 2,
+     "explanation": "A Daily Scrum é um evento de no máximo 15 minutos para os Developers inspecionarem o progresso em direção à Meta da Sprint e ajustarem o plano.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l3q16",
+     "type": "order_code",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Ordene cronologicamente os eventos dentro de uma Sprint:",
+     "lines": [
+      "1 - Sprint Planning",
+      "2 - Daily Scrum (diária)",
+      "3 - Sprint Review",
+      "4 - Sprint Retrospective"
+     ],
+     "explanation": "A Sprint inicia com o Sprint Planning, tem Daily Scrums diárias, termina com a Sprint Review (produto) e a Sprint Retrospective (processo).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l3q17",
+     "type": "case",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Ao final de uma iteração de duas semanas, a equipe Scrum reúne-se internamente para analisar gargalos de comunicação, falhas na integração contínua e definir ações práticas de melhoria para o ciclo seguinte. Esse evento é a",
+     "options": [
+      "Sprint Planning.",
+      "Daily Scrum.",
+      "Sprint Review.",
+      "Sprint Retrospective.",
+      "Refinamento de portfólio."
+     ],
+     "answer": 3,
+     "explanation": "A inspeção de processos, ferramentas e interações da equipe para planejar melhorias ocorre na Sprint Retrospective.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q18",
+     "type": "mcq5",
+     "topic": "Scrum",
+     "subtopic": "eventos",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Sobre os eventos do Scrum, é INCORRETO afirmar que",
+     "options": [
+      "a Sprint é o contêiner de todos os demais eventos e dura até um mês.",
+      "a Daily Scrum tem duração máxima de 15 minutos.",
+      "a Sprint Planning define a Meta da Sprint e o plano inicial de entrega.",
+      "a Sprint Retrospective foca em melhorias de qualidade e eficácia do time.",
+      "a Sprint Review proíbe a participação de stakeholders externos ao time."
+     ],
+     "answer": 4,
+     "explanation": "A Sprint Review não é uma reunião apenas interna de prestação de contas burocrática; ela envolve colaboração e feedback com stakeholders sobre o Incremento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q19",
+     "type": "quick",
+     "topic": "Kanban",
+     "subtopic": "WIP",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no Kanban, limites de WIP (trabalho em andamento) evitam acúmulo e revelam gargalos. Na equipe de sustentação, a coluna 'Em validação' atingiu o limite de 3 itens. O que a equipe deve fazer?",
+     "options": [
+      "Investigar o gargalo e ajudar a concluir a validação",
+      "Aumentar o limite de WIP sempre que encher",
+      "Ignorar o limite e iniciar mais cinco tarefas"
+     ],
+     "answer": 0,
+     "explanation": "Quando uma coluna atinge o limite de WIP, novos itens não devem ser empurrados para ela; a equipe investiga o gargalo e colabora para destravar o fluxo.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l3q20",
+     "type": "truefalse",
+     "topic": "Kanban",
+     "subtopic": "fluxo",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Diferente do Scrum, o método Kanban permite fluxo contínuo sem exigir Sprints de duração fixa, mantendo o foco em visualizar o fluxo, limitar o WIP e gerenciar métricas.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. O Kanban opera em fluxo contínuo (puxado), embora possa ser combinado com Scrum quando desejado.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l3q21",
+     "type": "quick",
+     "topic": "Kanban",
+     "subtopic": "métricas",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "A coordenação da sustentação quer medir o tempo médio que um chamado leva desde o início do atendimento efetivo até a conclusão, além de quantos chamados são concluídos por semana. Quais métricas do Kanban são essas?",
+     "options": [
+      "Linhas de código e número de reuniões",
+      "Cycle time e vazão (throughput)",
+      "Tamanho do disco e uso de memória"
+     ],
+     "answer": 1,
+     "explanation": "Cycle time mede o tempo em execução (do início ao fim do trabalho); throughput (vazão) mede a quantidade de itens concluídos por unidade de tempo.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l3q22",
+     "type": "match",
+     "topic": "Kanban",
+     "subtopic": "métricas e conceitos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada termo do Kanban ao seu significado:",
+     "pairs": [
+      {
+       "left": "WIP (Work in Progress)",
+       "right": "Itens iniciados e ainda não concluídos"
+      },
+      {
+       "left": "Lead time",
+       "right": "Tempo total da solicitação até a entrega"
+      },
+      {
+       "left": "Cycle time",
+       "right": "Tempo do início do trabalho até a conclusão"
+      },
+      {
+       "left": "Vazão (Throughput)",
+       "right": "Quantidade de itens entregues por período"
+      }
+     ],
+     "explanation": "WIP é o trabalho em andamento; Lead time vai do pedido à entrega; Cycle time vai do início da execução à entrega; Throughput é a taxa de conclusão.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l3q23",
+     "type": "case",
+     "topic": "Kanban",
+     "subtopic": "WIP",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Em um quadro Kanban de manutenção de sistemas, a coluna de revisão atingiu seu limite máximo de trabalho em andamento (WIP). De acordo com os princípios do Kanban, a conduta mais adequada para a equipe é",
+     "options": [
+      "colaborar para destravar o gargalo na revisão.",
+      "iniciar novas demandas em paralelo na coluna anterior do quadro.",
+      "mover os itens bloqueados direto para concluído sem validação.",
+      "remover permanentemente todos os limites de WIP do quadro.",
+      "suspender a medição de tempo de ciclo e vazão da equipe."
+     ],
+     "answer": 0,
+     "explanation": "Limites de WIP existem para expor gargalos e estimular a colaboração para finalizar itens em aberto antes de puxar novos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q24",
+     "type": "mcq5",
+     "topic": "Kanban",
+     "subtopic": "métricas",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Para avaliar a eficiência do fluxo de trabalho de uma equipe que adota Kanban, são indicadores diretamente adequados",
+     "options": [
+      "quantidade de reuniões mensais e total de páginas de manuais.",
+      "tempo de ciclo, vazão e quantidade de itens bloqueados.",
+      "número de servidores físicos e quantidade de usuários cadastrados.",
+      "linhas de código por desenvolvedor e total de branches abertas.",
+      "horas de treinamento e quantidade de arquivos XML."
+     ],
+     "answer": 1,
+     "explanation": "Tempo de ciclo (cycle time), lead time, vazão (throughput) e quantidade de itens bloqueados medem diretamente a fluidez e previsibilidade da entrega.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q25",
+     "type": "quick",
+     "topic": "XP",
+     "subtopic": "práticas",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: na XP, refatoração melhora a estrutura interna do código sem alterar seu comportamento externo; programação em par coloca dois devs juntos; propriedade coletiva permite que qualquer membro melhore o código. No motor de crédito, a equipe simplificou uma função longa mantendo exatamente os mesmos resultados nos testes. Isso é:",
+     "options": [
+      "Reescrita de requisitos",
+      "Entrega sem testes",
+      "Refatoração"
+     ],
+     "answer": 2,
+     "explanation": "Melhorar o design interno mantendo o comportamento observável intacto é a definição de refatoração.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l3q26",
+     "type": "truefalse",
+     "topic": "XP",
+     "subtopic": "práticas",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No motor de crédito, a prática de programação em par combinada com propriedade coletiva do código ajuda a disseminar conhecimento e reduz a dependência de um único especialista.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Programação em par e propriedade coletiva aumentam o compartilhamento de contexto e a responsabilidade conjunta pela qualidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l3q27",
+     "type": "quick",
+     "topic": "XP",
+     "subtopic": "dívida técnica",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para cumprir uma exigência regulatória com prazo apertado, a equipe do motor de crédito adotou conscientemente uma solução provisória simples, registrando a necessidade de melhoria estrutural depois. Isso caracteriza:",
+     "options": [
+      "Dívida técnica intencional",
+      "Erro de compilação",
+      "Inconsistência referencial"
+     ],
+     "answer": 0,
+     "explanation": "Aceitar uma solução rápida sabendo do custo futuro de refatoração é dívida técnica intencional.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l3q28",
+     "type": "match",
+     "topic": "XP",
+     "subtopic": "práticas",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada prática da Extreme Programming (XP) ao seu benefício principal:",
+     "pairs": [
+      {
+       "left": "Refatoração",
+       "right": "Melhora estrutura interna preservando comportamento"
+      },
+      {
+       "left": "Programação em par",
+       "right": "Revisão contínua e disseminação de conhecimento"
+      },
+      {
+       "left": "Propriedade coletiva",
+       "right": "Qualquer membro pode melhorar qualquer módulo"
+      },
+      {
+       "left": "Integração contínua",
+       "right": "Integrar e testar alterações com alta frequência"
+      }
+     ],
+     "explanation": "Refatoração mantém código limpo; Programação em par revisa em tempo real e espalha conhecimento; Integração contínua reduz conflitos; TDD orienta o design com testes.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l3q29",
+     "type": "mcq5",
+     "topic": "XP",
+     "subtopic": "práticas",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Em comparação com outros métodos ágeis, a Extreme Programming (XP) destaca-se por enfatizar fortemente",
+     "options": [
+      "a eliminação completa de testes automatizados e revisões contínuas.",
+      "a entrega única apenas ao final de contratos anuais sem feedback.",
+      "práticas de engenharia, qualidade e feedback rápido.",
+      "a separação rígida entre quem escreve código e quem pode alterá-lo.",
+      "a substituição integral de código-fonte por fluxogramas manuais."
+     ],
+     "answer": 2,
+     "explanation": "A XP foca em práticas de engenharia de software (TDD, refatoração, programação em par, integração contínua, design simples) e ciclos muito curtos de feedback.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l3q30",
+     "type": "case",
+     "topic": "XP",
+     "subtopic": "dívida técnica",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Para entregar uma funcionalidade urgente antes de um evento comercial, a equipe optou deliberadamente por uma implementação acoplada, planejando refatorar o módulo na iteração seguinte. Essa decisão consciente gera",
+     "options": [
+      "falha de autenticação.",
+      "bloqueio de WIP.",
+      "violação de normalização.",
+      "dívida técnica intencional.",
+      "ausência de requisito funcional."
+     ],
+     "answer": 3,
+     "explanation": "A escolha deliberada de um atalho técnico que demanda retrabalho ou melhoria estrutural futura é chamada de dívida técnica intencional.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l3c5",
+     "level": "prova"
+    }
+   ]
+  },
+  {
+   "id": "u3l4",
+   "order": 4,
+   "title": "Testes e gestão de configuração",
+   "concepts": [
+    {
+     "id": "u3l4c1",
+     "title": "Testes funcionais, não funcionais e níveis de teste",
+     "summary": "Testes funcionais verificam o que o sistema faz; não funcionais verificam como ele se comporta. Os níveis vão do unitário (componente isolado), integração (contratos entre módulos), sistema (ponta a ponta) até aceitação (validação pelo cliente, incluindo alfa e beta)."
+    },
+    {
+     "id": "u3l4c2",
+     "title": "Testes de desempenho, carga e estresse",
+     "summary": "Testes de desempenho medem tempo de resposta e vazão. Testes de carga avaliam o sistema sob o volume esperado ou crescente de uso. Testes de estresse levam o sistema além dos limites normais para identificar o ponto de ruptura e como ele se recupera."
+    },
+    {
+     "id": "u3l4c3",
+     "title": "Testes de segurança e usabilidade",
+     "summary": "Testes de segurança buscam falhas em autenticação, autorização, criptografia e exposição a ataques. Testes de usabilidade avaliam com usuários reais se a interface é fácil de aprender, eficiente e satisfatória."
+    },
+    {
+     "id": "u3l4c4",
+     "title": "Gestão da configuração de software",
+     "summary": "A gestão da configuração controla a evolução do software por meio de identificação de itens de configuração, criação de baselines (linhas de base aprovadas), controle formal de mudanças, versionamento e auditorias."
+    },
+    {
+     "id": "u3l4c5",
+     "title": "Versionamento semântico (SemVer)",
+     "summary": "O versionamento semântico usa o formato MAJOR.MINOR.PATCH. Incrementa-se MAJOR em mudanças incompatíveis na API pública, MINOR ao adicionar funcionalidades compatíveis e PATCH em correções de bugs compatíveis."
+    },
+    {
+     "id": "u3l4c6",
+     "title": "Revisão de código (Code Review)",
+     "summary": "O code review é a inspeção do código por pares antes da integração. Ele encontra defeitos cedo, garante aderência a padrões, espalha conhecimento no time e complementa (sem substituir) os testes automatizados."
+    }
+   ],
+   "questions": [
+    {
+     "id": "u3l4q01",
+     "type": "quick",
+     "topic": "Testes",
+     "subtopic": "níveis",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: teste unitário isola uma função/classe; de integração verifica a comunicação e contratos entre módulos; de sistema testa a aplicação inteira; de aceitação valida com o usuário. No sistema Pix, para verificar se o serviço de pagamento troca dados corretamente com o serviço de saldo, qual nível usar?",
+     "options": [
+      "Teste de integração",
+      "Teste unitário",
+      "Teste de usabilidade"
+     ],
+     "answer": 0,
+     "explanation": "Verificar se componentes distintos trocam mensagens e respeitam contratos entre interfaces é papel do teste de integração.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q02",
+     "type": "truefalse",
+     "topic": "Testes",
+     "subtopic": "níveis",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No sistema Pix, os testes de aceitação verificam se o sistema atende aos critérios de negócio definidos pelo cliente/usuário, podendo envolver testes alfa (em ambiente controlado) e beta (com usuários finais).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Testes de aceitação validam o sistema frente às expectativas de negócio; alfa e beta são formas clássicas de aceitação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q03",
+     "type": "order_code",
+     "topic": "Testes",
+     "subtopic": "níveis",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Ordene os quatro níveis clássicos de teste do escopo menor (mais isolado) ao maior (mais próximo do usuário final):",
+     "lines": [
+      "1 - Teste unitário",
+      "2 - Teste de integração",
+      "3 - Teste de sistema",
+      "4 - Teste de aceitação"
+     ],
+     "explanation": "A progressão clássica de testes vai do unitário (pequenas unidades), passando por integração e sistema, até a aceitação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q04",
+     "type": "match",
+     "topic": "Testes",
+     "subtopic": "níveis e tipos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada nível ou tipo de teste ao seu objetivo:",
+     "pairs": [
+      {
+       "left": "Teste unitário",
+       "right": "Validar função ou classe isoladamente"
+      },
+      {
+       "left": "Teste de integração",
+       "right": "Verificar contratos entre módulos"
+      },
+      {
+       "left": "Teste de sistema",
+       "right": "Avaliar a aplicação completa ponta a ponta"
+      },
+      {
+       "left": "Teste funcional",
+       "right": "Conferir o que o sistema faz (caixa-preta)"
+      }
+     ],
+     "explanation": "Unitário isola unidades; Integração testa interfaces entre módulos; Sistema testa ponta a ponta; Funcional verifica requisitos de negócio.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q05",
+     "type": "case",
+     "topic": "Testes",
+     "subtopic": "integração",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Durante a evolução de um sistema financeiro, a equipe precisa garantir que o módulo de cálculo de tarifas e o módulo de emissão de boletos trocam mensagens no formato combinado e respeitam os contratos de interface. O nível de teste indicado é o",
+     "options": [
+      "teste unitário isolado.",
+      "teste de usabilidade.",
+      "teste de estresse físico.",
+      "teste exclusivamente visual.",
+      "teste de integração."
+     ],
+     "answer": 4,
+     "explanation": "Testes de integração concentram-se na comunicação, troca de dados e contratos entre componentes ou serviços.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q06",
+     "type": "mcq5",
+     "topic": "Testes",
+     "subtopic": "funcionais vs não funcionais",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "A diferença entre testes funcionais e testes não funcionais reside no fato de que",
+     "options": [
+      "funcionais validam o que faz; não funcionais, como se comporta.",
+      "testes funcionais só podem ser manuais e não funcionais só em produção final.",
+      "testes não funcionais dispensam critérios objetivos de medição em homologação.",
+      "testes funcionais verificam apenas a velocidade de rede entre servidores.",
+      "testes não funcionais substituem integralmente a necessidade de testes unitários."
+     ],
+     "answer": 0,
+     "explanation": "Testes funcionais validam as funcionalidades (o que o sistema faz), enquanto os não funcionais avaliam características de qualidade (desempenho, segurança, usabilidade).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q07",
+     "type": "quick",
+     "topic": "Testes",
+     "subtopic": "desempenho, carga e estresse",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: desempenho mede tempo/vazão; carga simula volume esperado de usuários; estresse força além do limite para achar o ponto de ruptura. No portal de pagamentos, a equipe simula 10.000 acessos simultâneos (pico previsto de folha) para ver se mantém tempo de resposta. Esse teste é de:",
+     "options": [
+      "Teste de estresse",
+      "Teste de carga",
+      "Teste unitário"
+     ],
+     "answer": 1,
+     "explanation": "Simular o volume de usuários esperado em operação normal ou de pico previsto caracteriza teste de carga.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q08",
+     "type": "truefalse",
+     "topic": "Testes",
+     "subtopic": "desempenho, carga e estresse",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Ainda no portal de pagamentos, aumentar o tráfego para 50.000 acessos simultâneos (muito acima do previsto) até o servidor cair, para observar como o sistema falha e se recupera, é um teste de estresse.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. O teste de estresse leva o sistema além de sua capacidade normal para encontrar o ponto de ruptura e avaliar resiliência.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q09",
+     "type": "quick",
+     "topic": "Testes",
+     "subtopic": "desempenho",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Se o objetivo no portal de pagamentos é medir especificamente a latência média de uma consulta ao banco e quantas transações por segundo ela suporta antes de ajustar índices, trata-se de:",
+     "options": [
+      "Teste de aceitação",
+      "Teste de usabilidade",
+      "Teste de desempenho"
+     ],
+     "answer": 2,
+     "explanation": "Testes de desempenho avaliam velocidade, tempo de resposta, vazão e consumo de recursos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q10",
+     "type": "match",
+     "topic": "Testes",
+     "subtopic": "não funcionais",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada teste não funcional à pergunta que ele responde:",
+     "pairs": [
+      {
+       "left": "Teste de desempenho",
+       "right": "Qual o tempo de resposta e vazão?"
+      },
+      {
+       "left": "Teste de carga",
+       "right": "Aguenta o volume de pico esperado?"
+      },
+      {
+       "left": "Teste de estresse",
+       "right": "Onde quebra e como se recupera além do limite?"
+      }
+     ],
+     "explanation": "Desempenho mede velocidade e recursos; Carga valida volume esperado; Estresse testa limites extremos e recuperação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q11",
+     "type": "case",
+     "topic": "Testes",
+     "subtopic": "estresse",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe submete uma API de consulta de faturas a um volume de requisições três vezes superior ao máximo previsto em contrato, buscando identificar vazamentos de memória, falhas em cascata e o comportamento na recuperação. Esse procedimento caracteriza um teste de",
+     "options": [
+      "usabilidade.",
+      "estresse.",
+      "aceitação alfa.",
+      "caixa-branca unitário.",
+      "validação ortográfica."
+     ],
+     "answer": 1,
+     "explanation": "Levar o sistema deliberadamente acima dos limites operacionais esperados para observar ruptura e recuperação é teste de estresse.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q12",
+     "type": "mcq5",
+     "topic": "Testes",
+     "subtopic": "carga",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "O tipo de teste não funcional que avalia o comportamento do software sob uma demanda prevista de usuários ou transações simultâneas é o teste de",
+     "options": [
+      "regressão unitária.",
+      "instalação manual.",
+      "carga.",
+      "inspeção de código.",
+      "portabilidade visual."
+     ],
+     "answer": 2,
+     "explanation": "O teste de carga verifica estabilidade, tempos de resposta e uso de recursos dentro dos patamares de demanda esperados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q13",
+     "type": "quick",
+     "topic": "Testes",
+     "subtopic": "segurança e usabilidade",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: teste de segurança busca brechas (injeção, falha de autenticação/autorização); teste de usabilidade observa se usuários reais conseguem usar a interface com facilidade. Na área logada do internet banking, tentar acessar a conta de outro cliente trocando o ID na URL é um teste de:",
+     "options": [
+      "Teste de segurança",
+      "Teste de usabilidade",
+      "Teste de carga"
+     ],
+     "answer": 0,
+     "explanation": "Verificar se controles de autorização impedem acesso indevido a recursos de terceiros é um teste de segurança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q14",
+     "type": "truefalse",
+     "topic": "Testes",
+     "subtopic": "segurança e usabilidade",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Observar cinco correntistas tentando pagar um boleto pela primeira vez na nova interface do internet banking, medindo onde eles travam ou erram, é um exemplo de teste de usabilidade.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Testes de usabilidade avaliam eficácia, eficiência e satisfação de usuários reais ao interagir com o sistema.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q15",
+     "type": "quick",
+     "topic": "Testes",
+     "subtopic": "segurança e usabilidade",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Na área logada, a equipe também executa varreduras para verificar se senhas trafegam cifradas e se formulários resistem a injeção de SQL. Esses testes verificam:",
+     "options": [
+      "Apenas velocidade de compilação",
+      "Requisitos não funcionais de segurança",
+      "Somente estética das cores"
+     ],
+     "answer": 1,
+     "explanation": "Proteção de dados em trânsito e resistência a ataques de injeção pertencem aos testes de segurança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q16",
+     "type": "match",
+     "topic": "Testes",
+     "subtopic": "tipos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe os testes aos seus focos de verificação:",
+     "pairs": [
+      {
+       "left": "Segurança",
+       "right": "Autenticação, autorização e vulnerabilidades"
+      },
+      {
+       "left": "Usabilidade",
+       "right": "Facilidade de aprendizado e uso por pessoas reais"
+      },
+      {
+       "left": "Funcional",
+       "right": "Conformidade com regras e fluxos de negócio"
+      },
+      {
+       "left": "Desempenho",
+       "right": "Tempo de resposta e consumo de recursos"
+      }
+     ],
+     "explanation": "Segurança protege contra vulnerabilidades; Usabilidade avalia experiência do usuário; Funcional valida regras de negócio; Desempenho mede tempo e recursos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q17",
+     "type": "case",
+     "topic": "Testes",
+     "subtopic": "usabilidade",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Antes de liberar um novo aplicativo bancário, a equipe convida clientes com diferentes perfis para executar tarefas como agendar pagamentos e emitir extratos, registrando dificuldades de navegação e tempo gasto. Esse procedimento é um teste de",
+     "options": [
+      "estresse.",
+      "integração de APIs.",
+      "regressão unitária.",
+      "usabilidade.",
+      "controle de configuração."
+     ],
+     "answer": 3,
+     "explanation": "Avaliar facilidade de uso, compreensão e taxa de sucesso em tarefas com usuários representativos é teste de usabilidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q18",
+     "type": "mcq5",
+     "topic": "Testes",
+     "subtopic": "segurança",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Sobre testes de segurança e de usabilidade, assinale a alternativa INCORRETA.",
+     "options": [
+      "Testes de segurança verificam falhas de autenticação e controle de acesso.",
+      "Testes de usabilidade observam dificuldades reais de operação pelos usuários.",
+      "Ambos avaliam atributos não funcionais importantes para a qualidade.",
+      "Testes de segurança ajudam a identificar riscos antes da exposição em produção.",
+      "Testes de usabilidade dispensam qualquer teste de vulnerabilidades e injeção."
+     ],
+     "answer": 4,
+     "explanation": "Testes de usabilidade avaliam a interação humana com a interface; não substituem testes automatizados de vulnerabilidades nem varreduras de segurança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q19",
+     "type": "quick",
+     "topic": "Gestão de configuração",
+     "subtopic": "conceitos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: na gestão da configuração, uma baseline (linha de base) é uma versão formalmente aprovada de artefatos que serve de referência para mudanças futuras. No sistema de agências, após fechar a versão 2.0 homologada, a equipe congela essa referência no repositório. Isso cria uma:",
+     "options": [
+      "Dívida técnica",
+      "História de usuário",
+      "Baseline (linha de base)"
+     ],
+     "answer": 2,
+     "explanation": "Uma baseline registra o estado aprovado de um conjunto de itens de configuração, exigindo controle formal para alterações posteriores.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q20",
+     "type": "truefalse",
+     "topic": "Gestão de configuração",
+     "subtopic": "conceitos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na gestão da configuração do sistema de agências, apenas arquivos de código-fonte são itens de configuração; scripts de banco, arquivos de configuração e documentação ficam de fora.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. Qualquer artefato relevante para construir, implantar e manter o sistema (código, scripts SQL, configurações, testes, documentação) pode ser item de configuração.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q21",
+     "type": "quick",
+     "topic": "Gestão de configuração",
+     "subtopic": "atividades",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Antes de liberar uma atualização do sistema de agências, um auditor confere se os artefatos entregues batem exatamente com o que foi aprovado na baseline. Essa atividade é:",
+     "options": [
+      "Auditoria de configuração",
+      "Elicitação de requisitos",
+      "Refatoração de interface"
+     ],
+     "answer": 0,
+     "explanation": "Verificar se a configuração construída corresponde à registrada e aprovada é a auditoria de configuração.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q22",
+     "type": "match",
+     "topic": "Gestão de configuração",
+     "subtopic": "atividades",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada atividade da gestão da configuração de software à sua função:",
+     "pairs": [
+      {
+       "left": "Identificação de itens",
+       "right": "Definir artefatos sob controle e versionamento"
+      },
+      {
+       "left": "Controle de mudanças",
+       "right": "Avaliar impacto e aprovar alterações na baseline"
+      },
+      {
+       "left": "Relato de status",
+       "right": "Informar versões e situação dos itens"
+      },
+      {
+       "left": "Auditoria de configuração",
+       "right": "Confirmar conformidade entre entrega e baseline"
+      }
+     ],
+     "explanation": "Identificação define e nomeia itens; Controle de mudanças avalia e aprova alterações; Relato de status registra o estado atual; Auditoria verifica conformidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q23",
+     "type": "mcq5",
+     "topic": "Gestão de configuração",
+     "subtopic": "baseline",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "Em gestão da configuração de software, denomina-se baseline (linha de base)",
+     "options": [
+      "uma versão aprovada de artefatos usada como referência.",
+      "qualquer rascunho local ainda não salvo nem revisado no repositório.",
+      "um erro de execução encontrado apenas em ambiente de produção crítica.",
+      "o tempo máximo permitido para resposta de uma consulta SQL no banco.",
+      "a lista completa de usuários cadastrados no diretório corporativo."
+     ],
+     "answer": 0,
+     "explanation": "Baseline é uma especificação ou produto formalmente revisado e aprovado que serve como base para desenvolvimento futuro e só muda por controle formal.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q24",
+     "type": "case",
+     "topic": "Gestão de configuração",
+     "subtopic": "controle de mudanças",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe mantém três versões simultâneas de um software em clientes distintos e precisa saber exatamente quais scripts de banco e bibliotecas compõem cada entrega, além de controlar alterações após a aprovação. A disciplina que assegura esse controle é a",
+     "options": [
+      "análise de usabilidade.",
+      "gestão da configuração de software.",
+      "elicitação por observação direta.",
+      "programação em par.",
+      "modelagem dimensional."
+     ],
+     "answer": 1,
+     "explanation": "Controlar versões, relacionamentos entre artefatos, baselines e mudanças aprovadas é o objetivo central da gestão da configuração de software.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q25",
+     "type": "quick",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: no SemVer (MAJOR.MINOR.PATCH), PATCH sobe em correção compatível, MINOR em nova função compatível e MAJOR em mudança incompatível. A biblioteca de CPF/CNPJ está na versão 1.4.2 e recebe uma correção de bug sem mudar a interface pública. Qual será a nova versão?",
+     "options": [
+      "1.5.0",
+      "1.4.3",
+      "2.0.0"
+     ],
+     "answer": 1,
+     "explanation": "Correção de defeito mantendo compatibilidade com a versão anterior incrementa o terceiro número (PATCH): 1.4.3.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q26",
+     "type": "truefalse",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Se a biblioteca de CPF/CNPJ na versão 1.4.3 ganhar um novo método opcional de formatação, sem quebrar nenhum método existente, a versão deve subir para 1.5.0 (incrementando MINOR e zerando PATCH).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Novas funcionalidades retrocompatíveis incrementam MINOR e zeram o PATCH.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q27",
+     "type": "fill_blank",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Complete a sequência de versionamento semântico após uma alteração que quebra compatibilidade com a API pública da versão 1.5.0:",
+     "code": "Versão atual: 1.5.0\nAlteração: assinatura do método validar() mudou (quebra compatibilidade)\nNova versão: ___",
+     "options": [
+      "1.5.1",
+      "1.6.0",
+      "2.0.0",
+      "2.5.0"
+     ],
+     "answer": 2,
+     "explanation": "Mudanças incompatíveis na interface pública exigem incremento do componente MAJOR (de 1 para 2) e zeram MINOR e PATCH: 2.0.0.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q28",
+     "type": "match",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada parte do versionamento semântico (MAJOR.MINOR.PATCH) ao tipo de mudança correspondente:",
+     "pairs": [
+      {
+       "left": "MAJOR",
+       "right": "Alteração incompatível na interface pública"
+      },
+      {
+       "left": "MINOR",
+       "right": "Nova funcionalidade mantendo compatibilidade"
+      },
+      {
+       "left": "PATCH",
+       "right": "Correção de erro mantendo compatibilidade"
+      },
+      {
+       "left": "Sufixo -rc.1",
+       "right": "Versão de pré-lançamento (release candidate)"
+      }
+     ],
+     "explanation": "MAJOR indica quebra de compatibilidade; MINOR indica novo recurso compatível; PATCH indica correção compatível; sufixo -rc.1 indica pré-lançamento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q29",
+     "type": "case",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma biblioteca interna adota versionamento semântico no padrão MAJOR.MINOR.PATCH e está na versão 2.3.4. Ao remover um parâmetro obrigatório de um método público, tornando a atualização incompatível com clientes atuais, a versão deverá passar para",
+     "options": [
+      "2.3.5.",
+      "2.4.0.",
+      "3.0.0.",
+      "2.4.4.",
+      "3.3.4."
+     ],
+     "answer": 2,
+     "explanation": "Alterações que quebram compatibilidade na API pública incrementam MAJOR e zeram MINOR e PATCH, resultando em 3.0.0.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q30",
+     "type": "mcq5",
+     "topic": "Versionamento semântico",
+     "subtopic": "SemVer",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "No versionamento semântico (SemVer), ao incrementar o componente MINOR de uma versão, deve-se",
+     "options": [
+      "manter o valor anterior de PATCH sem alteração.",
+      "incrementar também o componente MAJOR.",
+      "adicionar obrigatoriamente o sufixo -alpha.",
+      "zerar o componente PATCH e manter MAJOR.",
+      "remover o número de PATCH da etiqueta."
+     ],
+     "answer": 3,
+     "explanation": "Pela especificação do SemVer, ao incrementar MINOR (nova funcionalidade compatível), o campo PATCH deve ser zerado (ex.: 1.2.5 -> 1.3.0).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q31",
+     "type": "quick",
+     "topic": "Revisão de código",
+     "subtopic": "code review",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: o code review inspeciona alterações por colegas antes de integrar à branch principal, buscando defeitos cedo, clareza e compartilhamento de contexto. Na equipe de sistemas, por que abrir pull requests pequenos facilita o code review?",
+     "options": [
+      "Dispensam a execução de testes automatizados",
+      "Impedem que outros desenvolvedores entendam o código",
+      "Permitem análise mais atenta e rápida"
+     ],
+     "answer": 2,
+     "explanation": "Alterações menores reduzem a fadiga do revisor, aceleram a análise e aumentam a chance de detectar erros sutis.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l4q32",
+     "type": "truefalse",
+     "topic": "Revisão de código",
+     "subtopic": "code review",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na equipe de sistemas, como todos os testes unitários passaram no pipeline, a revisão de código torna-se desnecessária.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. Testes verificam o comportamento testado; o code review avalia legibilidade, arquitetura, casos não cobertos por testes e compartilhamento de conhecimento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l4q33",
+     "type": "quick",
+     "topic": "Revisão de código",
+     "subtopic": "boas práticas",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Durante um code review, um revisor encontrou uma falha de validação de entrada. Qual postura segue as boas práticas de revisão?",
+     "options": [
+      "Apontar o risco no código de forma objetiva e sugerir ajuste",
+      "Reprovar sem explicar o motivo",
+      "Aprovar rápido para não atrasar e corrigir em produção"
+     ],
+     "answer": 0,
+     "explanation": "Comentários de code review devem ser objetivos, construtivos e focados no código e nos riscos, nunca em ataques pessoais.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l4q34",
+     "type": "match",
+     "topic": "Revisão de código",
+     "subtopic": "objetivos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada benefício do code review ao que ele proporciona ao processo de software:",
+     "pairs": [
+      {
+       "left": "Detecção precoce de falhas",
+       "right": "Encontrar bugs antes da integração"
+      },
+      {
+       "left": "Disseminação de conhecimento",
+       "right": "Mais pessoas conhecem o módulo alterado"
+      },
+      {
+       "left": "PRs pequenos",
+       "right": "Revisão mais cuidadosa e feedback rápido"
+      },
+      {
+       "left": "Feedback construtivo",
+       "right": "Foco técnico no código, não no autor"
+      }
+     ],
+     "explanation": "Detectar defeitos cedo reduz custo; padronizar mantém manutenibilidade; revisar em pares espalha conhecimento; PRs pequenos melhoram a qualidade da inspeção.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l4q35",
+     "type": "case",
+     "topic": "Revisão de código",
+     "subtopic": "code review",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma equipe de desenvolvimento instituiu revisão de código obrigatória antes do merge na branch principal, usando checklists objetivos e limites de tamanho para pull requests. Essa prática contribui principalmente para",
+     "options": [
+      "eliminar o uso de controle de versão distribuído na equipe.",
+      "substituir completamente testes de carga, estresse e segurança.",
+      "impedir a execução de pipelines automatizados de integração contínua.",
+      "aumentar o acoplamento estrutural entre módulos independentes.",
+      "detectar falhas cedo e disseminar conhecimento."
+     ],
+     "answer": 4,
+     "explanation": "Revisões estruturadas com PRs pequenos detectam defeitos antes da integração, mantêm padrões técnicos e reduzem concentração de conhecimento.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "prova"
+    },
+    {
+     "id": "u3l4q36",
+     "type": "mcq5",
+     "topic": "Revisão de código",
+     "subtopic": "boas práticas",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Entre as práticas abaixo, aquela que NÃO favorece uma revisão de código (code review) eficaz é",
+     "options": [
+      "acumular semanas de código em um único pedido gigante.",
+      "automatizar checagens de estilo antes da revisão humana.",
+      "manter pull requests pequenos e com escopo bem definido.",
+      "usar checklists objetivos focados em legibilidade e riscos.",
+      "escrever comentários respeitosos, claros e acionáveis."
+     ],
+     "answer": 0,
+     "explanation": "Acumular centenas de arquivos num único pull request reduz a atenção do revisor e dificulta a detecção de problemas; o recomendado são entregas pequenas.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l4c6",
+     "level": "prova"
+    }
+   ]
+  },
+  {
+   "id": "u3l5",
+   "order": 5,
+   "title": "Qualidade e rastreabilidade",
+   "concepts": [
+    {
+     "id": "u3l5c1",
+     "title": "ISO/IEC 25010:2024 — Modelo de qualidade de produto",
+     "summary": "A ISO/IEC 25010:2024 define características de qualidade de produto de software, como adequação funcional, eficiência de desempenho, compatibilidade, confiabilidade, segurança (confidencialidade, integridade, autenticidade, responsabilização), manutenibilidade e flexibilidade."
+    },
+    {
+     "id": "u3l5c2",
+     "title": "Rastreabilidade de requisitos e matriz (MRR)",
+     "summary": "Rastreabilidade conecta requisitos à sua origem (para trás) e aos artefatos de projeto, código e teste (para frente). A Matriz de Rastreabilidade de Requisitos (MRR) apoia a análise de impacto de mudanças e garante que nenhum requisito fique sem implementação ou teste."
+    },
+    {
+     "id": "u3l5c3",
+     "title": "Desenvolvimento low-code e no-code",
+     "summary": "Plataformas low-code (com extensão por código) e no-code (visuais) aceleram entregas simples e protótipos. Sem governança, porém, geram riscos de segurança, shadow IT e manutenção; por isso exigem ambientes separados, testes e publicação controlada."
+    },
+    {
+     "id": "u3l5c4",
+     "title": "Documentação técnica e dicionário de dados",
+     "summary": "Documentação técnica eficaz é objetiva, atualizada junto ao código e focada em decisões e contratos. O dicionário de dados descreve metadados de cada campo e entidade (nome, tipo, tamanho, domínio, obrigatoriedade e significado), evitando ambiguidades."
+    },
+    {
+     "id": "u3l5c5",
+     "title": "Métricas de software e Pontos de Função",
+     "summary": "Métricas apoiam estimativa e controle de qualidade. A Análise de Pontos de Função (APF) mede o tamanho funcional do software sob a ótica do usuário (independente de linguagem), usando funções de dados (ALI, AIE) e de transação (EE, SE, CE)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "u3l5q01",
+     "type": "quick",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: na ISO/IEC 25010:2024, Segurança abrange confidencialidade, integridade, não repúdio, responsabilização e autenticidade. No sistema de tesouraria, garantir que apenas autorizados acessem dados sigilosos e que alterações sejam rastreadas pertence à característica:",
+     "options": [
+      "Segurança",
+      "Adequação funcional",
+      "Eficiência de desempenho"
+     ],
+     "answer": 0,
+     "explanation": "Proteger dados contra acesso indevido (confidencialidade), adulteração (integridade) e registrar autoria (responsabilização) compõe Segurança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l5q02",
+     "type": "truefalse",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No sistema de tesouraria, a facilidade com que a equipe consegue corrigir um erro ou adaptar uma regra de cálculo sem quebrar o restante do código está ligada à característica de manutenibilidade.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Manutenibilidade mede a eficácia e eficiência com que um produto pode ser modificado para corrigir, melhorar ou adaptar-se.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l5q03",
+     "type": "quick",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Se o sistema de tesouraria precisa continuar disponível mesmo após queda de um nó e recuperar-se rápido de falhas, qual característica do modelo ISO/IEC 25010:2024 está em foco?",
+     "options": [
+      "Compatibilidade",
+      "Confiabilidade",
+      "Adequação funcional"
+     ],
+     "answer": 1,
+     "explanation": "Tolerância a falhas, disponibilidade e recuperabilidade são subcaracterísticas de Confiabilidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l5q04",
+     "type": "match",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada característica do modelo de qualidade ISO/IEC 25010:2024 ao seu foco:",
+     "pairs": [
+      {
+       "left": "Adequação funcional",
+       "right": "Fornecer funções que atendem às necessidades"
+      },
+      {
+       "left": "Eficiência de desempenho",
+       "right": "Tempos de resposta e uso de recursos"
+      },
+      {
+       "left": "Compatibilidade",
+       "right": "Trocar informações e coexistir com outros sistemas"
+      },
+      {
+       "left": "Manutenibilidade",
+       "right": "Facilidade para corrigir, modificar e testar"
+      }
+     ],
+     "explanation": "Adequação funcional = entrega as funções corretas; Desempenho = tempo e recursos; Compatibilidade = interoperar e coexistir; Manutenibilidade = facilidade de modificação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l5q05",
+     "type": "mcq5",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "No modelo de qualidade de produto da norma ISO/IEC 25010:2024, a característica que engloba confidencialidade, integridade, autenticidade, não repúdio e responsabilização denomina-se",
+     "options": [
+      "adequação funcional.",
+      "segurança.",
+      "eficiência de desempenho.",
+      "compatibilidade.",
+      "flexibilidade."
+     ],
+     "answer": 1,
+     "explanation": "Na ISO/IEC 25010:2024, confidencialidade, integridade, não repúdio, responsabilização, autenticidade e resistência compõem Segurança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q06",
+     "type": "case",
+     "topic": "Qualidade de software",
+     "subtopic": "ISO/IEC 25010:2024",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma aplicação financeira precisa ser instalada em diferentes ambientes de nuvem com mínimo esforço de adaptação e permitir que componentes sejam substituídos facilmente. Segundo a ISO/IEC 25010:2024, essa capacidade está associada à",
+     "options": [
+      "confidencialidade dos registros.",
+      "exatidão funcional dos cálculos.",
+      "flexibilidade / portabilidade.",
+      "autenticidade dos usuários.",
+      "capacidade de resposta em milissegundos."
+     ],
+     "answer": 2,
+     "explanation": "Capacidade de adaptação a diferentes ambientes e de substituição de componentes corresponde à portabilidade/flexibilidade (e modularidade na manutenibilidade).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c1",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q07",
+     "type": "quick",
+     "topic": "Rastreabilidade",
+     "subtopic": "MRR",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: rastreabilidade liga requisitos a origem, código e testes por meio da Matriz de Rastreabilidade de Requisitos (MRR). Quando muda uma norma sobre cálculo de tarifas, como a MRR ajuda a equipe?",
+     "options": [
+      "Impede qualquer alteração em regras legais",
+      "Substitui o banco de dados de produção",
+      "Aponta código e testes afetados pela mudança"
+     ],
+     "answer": 2,
+     "explanation": "A MRR mostra exatamente quais módulos de código, telas e casos de teste estão ligados ao requisito alterado, agilizando a análise de impacto.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l5q08",
+     "type": "truefalse",
+     "topic": "Rastreabilidade",
+     "subtopic": "MRR",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "No projeto de tarifas, manter a Matriz de Rastreabilidade de Requisitos permite verificar também se algum requisito aprovado ficou sem caso de teste correspondente.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. O cruzamento requisito x caso de teste na MRR revela lacunas de cobertura antes da entrega.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l5q09",
+     "type": "quick",
+     "topic": "Rastreabilidade",
+     "subtopic": "direção",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Ao investigar um erro em um caso de teste do módulo de tarifas, o analista consulta qual requisito e qual regra legal deram origem àquele teste. Esse caminho do artefato técnico até a origem é:",
+     "options": [
+      "Rastreabilidade para trás (backward)",
+      "Compilação cruzada",
+      "Entrega contínua"
+     ],
+     "answer": 0,
+     "explanation": "Ir do código ou teste de volta ao requisito e à necessidade de negócio de origem chama-se rastreabilidade para trás (backward).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l5q10",
+     "type": "match",
+     "topic": "Rastreabilidade",
+     "subtopic": "conceitos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe os conceitos de rastreabilidade ao seu papel no gerenciamento de requisitos:",
+     "pairs": [
+      {
+       "left": "Rastreabilidade para frente",
+       "right": "Do requisito até implementação e testes"
+      },
+      {
+       "left": "Rastreabilidade para trás",
+       "right": "Do código ou teste até a origem do requisito"
+      },
+      {
+       "left": "Matriz de Rastreabilidade",
+       "right": "Tabela que cruza requisitos, módulos e testes"
+      },
+      {
+       "left": "Análise de impacto",
+       "right": "Avaliar o que muda ao alterar um requisito"
+      }
+     ],
+     "explanation": "Para frente liga requisito a design/código/teste; Para trás liga código/teste à origem; MRR consolida os vínculos; Análise de impacto estima esforço de mudança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l5q11",
+     "type": "case",
+     "topic": "Rastreabilidade",
+     "subtopic": "MRR",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Em um projeto com alterações frequentes de escopo, o gerente precisa saber rapidamente quais componentes e cenários de teste serão afetados se um requisito de negócio for modificado, além de provar que todos os requisitos foram testados. O instrumento mais adequado é a",
+     "options": [
+      "ata da reunião diária.",
+      "folha de estilo em cascata.",
+      "tabela de particionamento de disco.",
+      "Matriz de Rastreabilidade de Requisitos.",
+      "política de senhas de rede."
+     ],
+     "answer": 3,
+     "explanation": "A Matriz de Rastreabilidade de Requisitos (MRR) relaciona necessidades, requisitos, implementação e testes, apoiando análise de impacto e cobertura.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q12",
+     "type": "mcq5",
+     "topic": "Rastreabilidade",
+     "subtopic": "conceitos",
+     "difficulty": 2,
+     "style": "excecao",
+     "stem": "Em relação à rastreabilidade de requisitos, NÃO é um benefício esperado",
+     "options": [
+      "facilitar a análise de impacto quando um requisito muda.",
+      "identificar requisitos implementados sem cobertura de testes.",
+      "vincular requisitos às necessidades de negócio que os originaram.",
+      "apoiar auditorias de conformidade sobre entregas realizadas.",
+      "proibir definitivamente qualquer alteração após a especificação."
+     ],
+     "answer": 4,
+     "explanation": "A rastreabilidade não impede mudanças de escopo; ela justamente torna mudanças mais seguras ao revelar o impacto e manter o controle.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c2",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q13",
+     "type": "quick",
+     "topic": "Low-code e No-code",
+     "subtopic": "conceitos",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: plataformas no-code permitem criar apps apenas por configuração visual; low-code usa abordagem visual mas permite inserir código customizado; ambas exigem governança e testes. Para automatizar um fluxo simples de férias no RH sem escrever programação, usa-se:",
+     "options": [
+      "Compilador C nativo",
+      "Plataforma no-code",
+      "Assembly de baixo nível"
+     ],
+     "answer": 1,
+     "explanation": "Soluções construídas inteiramente por blocos visuais e configurações, sem programação manual, caracterizam o modelo no-code.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l5q14",
+     "type": "truefalse",
+     "topic": "Low-code e No-code",
+     "subtopic": "governança",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Como as aplicações de RH feitas em low-code são montadas visualmente, a equipe pode publicá-las direto em produção sem ambientes separados, revisão ou testes.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 1,
+     "explanation": "Errado. Mesmo em low-code/no-code há riscos de segurança, acesso a dados e lógica incorreta; é essencial manter ambientes separados, testes e governança.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l5q15",
+     "type": "quick",
+     "topic": "Low-code e No-code",
+     "subtopic": "governança",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Vários departamentos começaram a criar pequenos apps no-code com planilhas sensíveis de empregados sem conhecimento da área de TI ou segurança. Qual risco organizacional isso representa?",
+     "options": [
+      "Aumento automático da velocidade de rede",
+      "Eliminação da necessidade de LGPD",
+      "Shadow IT e exposição de dados sem governança"
+     ],
+     "answer": 2,
+     "explanation": "Aplicações criadas sem supervisão de TI e segurança geram 'shadow IT', expondo dados e dificultando manutenção e conformidade.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l5q16",
+     "type": "match",
+     "topic": "Low-code e No-code",
+     "subtopic": "conceitos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe os conceitos e cuidados do desenvolvimento low-code/no-code:",
+     "pairs": [
+      {
+       "left": "No-code",
+       "right": "Construção visual sem escrita de código"
+      },
+      {
+       "left": "Low-code",
+       "right": "Desenvolvimento visual com extensão em código"
+      },
+      {
+       "left": "Ambientes separados",
+       "right": "Testar em homologação antes da produção"
+      },
+      {
+       "left": "Governança de plataforma",
+       "right": "Controle de acessos, dados e publicação"
+      }
+     ],
+     "explanation": "No-code é puramente visual; Low-code permite extensões em código; Ambientes separados protegem produção; Governança evita shadow IT e vazamentos.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l5q17",
+     "type": "case",
+     "topic": "Low-code e No-code",
+     "subtopic": "governança",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma organização adotou plataformas low-code e no-code para acelerar a criação de formulários e fluxos internos. Para mitigar riscos de vazamento de dados, falhas em regras e indisponibilidade em produção, a medida recomendada é",
+     "options": [
+      "instituir governança, ambientes separados e publicação controlada.",
+      "liberar acesso irrestrito de escrita a todos os bancos corporativos.",
+      "dispensar qualquer validação por ser desenvolvimento visual.",
+      "permitir edição direta na base de produção durante o expediente.",
+      "proibir documentação dos fluxos automatizados."
+     ],
+     "answer": 0,
+     "explanation": "Governança, segregação de ambientes (dev/homologação/produção), controle de acesso a fontes de dados e testes reduzem os riscos do low-code/no-code.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q18",
+     "type": "mcq5",
+     "topic": "Low-code e No-code",
+     "subtopic": "comparação",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "A principal diferença entre plataformas low-code e no-code está no fato de que",
+     "options": [
+      "low-code exige compilação manual em Assembly para cada tela criada.",
+      "low-code aceita código customizado; no-code é só visual.",
+      "no-code é voltado apenas a servidores Linux sem interface gráfica alguma.",
+      "no-code proíbe integração com APIs REST ou fluxos de aprovação internos.",
+      "low-code elimina a necessidade de controle de acesso e governança de dados."
+     ],
+     "answer": 1,
+     "explanation": "Plataformas low-code combinam modelagem visual com possibilidade de escrever código customizado, enquanto no-code foca na criação exclusivamente visual/declarativa.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c3",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q19",
+     "type": "quick",
+     "topic": "Documentação técnica",
+     "subtopic": "dicionário de dados",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: o dicionário de dados cataloga metadados dos elementos de dados (nome, tipo, tamanho, domínio, obrigatoriedade e descrição). No cadastro único de clientes, onde a equipe registra que 'cpf_titular' tem 11 dígitos numéricos obrigatórios e não aceita zeros repetidos?",
+     "options": [
+      "Dicionário de dados",
+      "Diagrama de implantação",
+      "Quadro Kanban"
+     ],
+     "answer": 0,
+     "explanation": "Especificar formato, tipo, tamanho, domínio e significado de cada campo é a função do dicionário de dados.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l5q20",
+     "type": "truefalse",
+     "topic": "Documentação técnica",
+     "subtopic": "boas práticas",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Uma boa prática de documentação técnica no cadastro único é manter decisões arquiteturais e contratos de API versionados próximos ao código, evitando textos longos que repetem o óbvio e envelhecem rápido.",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. Documentação concisa, versionada junto ao código e focada em decisões ('por quê') e contratos permanece útil e atualizada.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l5q21",
+     "type": "quick",
+     "topic": "Documentação técnica",
+     "subtopic": "dicionário de dados",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Duas equipes diferentes usaram o nome 'status_conta' no cadastro único, mas uma gravava 'A/I' e outra '0/1'. O que faltou consultar ou manter atualizado?",
+     "options": [
+      "Teste de estresse de rede",
+      "Dicionário de dados com domínio padronizado",
+      "Gráfico de burndown"
+     ],
+     "answer": 1,
+     "explanation": "Um dicionário de dados compartilhado define o domínio permitido e o significado único de cada atributo entre equipes.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l5q22",
+     "type": "match",
+     "topic": "Documentação técnica",
+     "subtopic": "artefatos",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe cada item de documentação técnica à sua finalidade:",
+     "pairs": [
+      {
+       "left": "Dicionário de dados",
+       "right": "Tipo, tamanho, domínio e descrição de campos"
+      },
+      {
+       "left": "Registro de decisão (ADR)",
+       "right": "Contexto e justificativa de escolhas técnicas"
+      },
+      {
+       "left": "README do repositório",
+       "right": "Como configurar, rodar e testar o projeto"
+      },
+      {
+       "left": "Contrato de API",
+       "right": "Endpoints, parâmetros e formatos de resposta"
+      }
+     ],
+     "explanation": "Dicionário de dados define metadados de campos; ADR registra decisões de arquitetura; README orienta execução local; Contrato de API documenta endpoints.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l5q23",
+     "type": "mcq5",
+     "topic": "Documentação técnica",
+     "subtopic": "dicionário de dados",
+     "difficulty": 2,
+     "style": "literal",
+     "stem": "Na engenharia de software e modelagem de sistemas, o dicionário de dados tem como função principal",
+     "options": [
+      "executar consultas SQL em tempo real no servidor de produção corporativo.",
+      "substituir o sistema de controle de versão Git em equipes de desenvolvimento.",
+      "registrar metadados, tipos e domínios dos campos.",
+      "medir o tempo de resposta de páginas web sob carga elevada de acessos.",
+      "gerenciar permissões de firewall entre sub-redes corporativas isoladas."
+     ],
+     "answer": 2,
+     "explanation": "O dicionário de dados centraliza as definições de entidades e atributos (tipo, tamanho, formato, domínio, obrigatoriedade e descrição).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q24",
+     "type": "case",
+     "topic": "Documentação técnica",
+     "subtopic": "boas práticas",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Ao assumir a manutenção de um sistema legado sem manuais confiáveis, uma nova equipe decide reconstruir a documentação técnica de forma sustentável. A prática mais adequada para evitar que os novos documentos voltem a ficar obsoletos é",
+     "options": [
+      "redigir relatórios impressos descrevendo linha por linha cada função.",
+      "proibir alterações no código enquanto um manual completo não for impresso.",
+      "armazenar especificações apenas em mensagens temporárias de chat.",
+      "versionar documentação objetiva junto ao código e atualizá-la nas entregas.",
+      "substituir comentários de decisão por duplicação do código-fonte."
+     ],
+     "answer": 3,
+     "explanation": "Manter documentação enxuta, focada em arquitetura, contratos e dicionário de dados, versionada no mesmo repositório do código e atualizada nos pull requests.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c4",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q25",
+     "type": "quick",
+     "topic": "Métricas",
+     "subtopic": "Pontos de Função",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Regra: a Análise de Pontos de Função (APF) mede o tamanho funcional percebido pelo usuário, independente da linguagem ou tecnologia. No módulo de relatórios, por que a APF é útil para comparar produtividade entre um módulo em Java e outro em Python?",
+     "options": [
+      "Conta apenas linhas de código em Java",
+      "Depende do modelo do processador do servidor",
+      "Mede tamanho funcional independente da linguagem"
+     ],
+     "answer": 2,
+     "explanation": "Por medir funções entregues ao usuário (dados e transações) e não linhas de código, a APF é independente de linguagem ou plataforma.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "aprender",
+     "step": 1
+    },
+    {
+     "id": "u3l5q26",
+     "type": "truefalse",
+     "topic": "Métricas",
+     "subtopic": "Pontos de Função",
+     "difficulty": 1,
+     "style": "caso_pratico",
+     "stem": "Na Análise de Pontos de Função, uma tabela mantida internamente pelo próprio módulo de relatórios (como 'ParametrosRelatorio') é classificada como Arquivo Lógico Interno (ALI).",
+     "options": [
+      "Certo",
+      "Errado"
+     ],
+     "answer": 0,
+     "explanation": "Certo. ALI representa um grupo logicamente relacionado de dados mantido dentro da fronteira da aplicação avaliada; AIE é referenciado, mas mantido por outra aplicação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "aprender",
+     "step": 2
+    },
+    {
+     "id": "u3l5q27",
+     "type": "quick",
+     "topic": "Métricas",
+     "subtopic": "Pontos de Função",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Quando o módulo de relatórios apenas lê uma tabela mantida por outro sistema (o cadastro de agências) sem alterá-la, como esse grupo de dados é classificado na APF?",
+     "options": [
+      "Arquivo de Interface Externa (AIE)",
+      "Arquivo Lógico Interno (ALI)",
+      "Entrada Externa (EE)"
+     ],
+     "answer": 0,
+     "explanation": "Grupos de dados referenciados pela aplicação, mas mantidos fora dela por outro sistema, são Arquivos de Interface Externa (AIE).",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "praticar",
+     "step": 2
+    },
+    {
+     "id": "u3l5q28",
+     "type": "match",
+     "topic": "Métricas",
+     "subtopic": "Pontos de Função",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Associe os componentes básicos da Análise de Pontos de Função (APF) às suas descrições:",
+     "pairs": [
+      {
+       "left": "ALI (Arquivo Lógico Interno)",
+       "right": "Dados mantidos dentro da aplicação"
+      },
+      {
+       "left": "AIE (Arquivo de Interface Externa)",
+       "right": "Dados mantidos fora, apenas consultados"
+      },
+      {
+       "left": "EE (Entrada Externa)",
+       "right": "Processo que recebe dados e mantém ALI"
+      },
+      {
+       "left": "SE / CE (Saída / Consulta)",
+       "right": "Processos que apresentam dados ao usuário"
+      }
+     ],
+     "explanation": "ALI = dados mantidos internamente; AIE = dados externos apenas referenciados; EE = processo que atualiza ALI; CE = consulta simples sem processamento complexo.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "praticar",
+     "step": 3
+    },
+    {
+     "id": "u3l5q29",
+     "type": "mcq5",
+     "topic": "Métricas",
+     "subtopic": "Pontos de Função",
+     "difficulty": 2,
+     "style": "conceitual",
+     "stem": "Sobre a Análise de Pontos de Função (APF), assinale a alternativa correta.",
+     "options": [
+      "Mede exclusivamente o número de linhas de código compiladas no projeto.",
+      "Só pode ser aplicada após o término completo da etapa de codificação.",
+      "Considera apenas requisitos não funcionais de desempenho em rede local.",
+      "Substitui a execução de testes funcionais e de integração contínua.",
+      "Mede o tamanho funcional sem depender da linguagem."
+     ],
+     "answer": 4,
+     "explanation": "A APF quantifica o tamanho funcional do software com base nas funcionalidades percebidas pelo usuário (ALI, AIE, EE, SE, CE), sem depender da linguagem de programação.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "prova"
+    },
+    {
+     "id": "u3l5q30",
+     "type": "case",
+     "topic": "Métricas",
+     "subtopic": "processo de métricas",
+     "difficulty": 2,
+     "style": "caso_pratico",
+     "stem": "Uma diretoria de TI deseja estimar o tamanho funcional de um novo portal antes de contratar o desenvolvimento, comparando propostas de fornecedores que usam linguagens diferentes. A técnica que oferece uma unidade de medida independente da tecnologia escolhida é a",
+     "options": [
+      "Análise de Pontos de Função (APF).",
+      "contagem de linhas físicas de código.",
+      "medição de uso de CPU em produção.",
+      "inspeção de diagramas de implantação.",
+      "auditoria de logs de acesso."
+     ],
+     "answer": 0,
+     "explanation": "Por medir funcionalidades de negócio (dados e transações) independentemente da linguagem ou framework, a Análise de Pontos de Função permite comparar estimativas entre tecnologias.",
+     "source": "ia",
+     "reviewed": false,
+     "concept": "u3l5c5",
+     "level": "prova"
+    }
+   ]
+  }
+ ]
+}

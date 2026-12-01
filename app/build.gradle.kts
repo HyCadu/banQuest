@@ -146,3 +146,12 @@ val checkProvasPack = tasks.register<Exec>("checkProvasPack") {
 }
 
 tasks.matching { it.name == "check" }.configureEach { dependsOn(validateContent, validateProvas, checkProvasPack) }
+
+// Os testes de conteúdo (ContentTest e outros) leem os pacotes direto de src/main/assets com File, por fora do Gradle.
+// Sem declarar a pasta como entrada, o cache de build reaproveitava um resultado antigo quando só o conteúdo mudava
+// (o CI marcou testDebugUnitTest como FROM-CACHE numa PR que acrescentava um pacote e quebrava o ContentTest).
+tasks.withType<Test>().configureEach {
+    inputs.dir(layout.projectDirectory.dir("src/main/assets"))
+        .withPropertyName("contentAssets")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
