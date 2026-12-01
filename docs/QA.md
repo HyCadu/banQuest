@@ -529,6 +529,17 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 - [ ] As oficiais entram como "FGV · Banestes 2018 · …" e "FGV · Banestes 2023 · …", só depois do conceito que cobram.
       A lição 4 (Negociação) não tem oficial: as questões de prova dela são todas do pacote, com o selo "não revisada".
 
+## U3 Engenharia de software e ágil (`u3`)
+
+**59. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 2 (Programação), a Trilha mostra a Unidade 3 com as 5 lições: Processos de software;
+      Requisitos, UML e BPMN; Scrum, Kanban e XP; Testes e gestão de configuração; Qualidade e rastreabilidade.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "Ciclos de vida: cascata, iterativo e
+      espiral"), depois praticar (associar, escolha rápida, ordenar) e prova.
+- [ ] As oficiais entram depois do conceito que cobram, como "IDECAN · Banestes 2012 · …", "FCC · DPE-RR 2015 · …",
+      "FGV · Banestes 2018 · …" e "Instituto Access · Banestes 2024 · …"; a lição 2 (Requisitos, UML e BPMN) é a que
+      mais tem.
+
 ## O que ainda NÃO existe (não é bug)
 Conteúdo das Unidades 3 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
 PLAN). Questões de prova das unidades sem pacote (por exemplo, Raciocínio de 2024) só aparecem quando a unidade ganhar
