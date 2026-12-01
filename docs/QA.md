@@ -408,7 +408,7 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 
 **46. Nos Gerais (Analista de TI ou Técnico Bancário)**
 - [ ] A Trilha dos Gerais mostra a G2 (Raciocínio lógico e estatística) com a lição 1, Lógica de relações, liberada
-      depois da G1; as lições 2 a 4 continuam "em breve".
+      depois da G1 (as lições 2 a 4 chegaram depois; ver o passo 51).
 - [ ] A lição começa por "Conectivos e tabela-verdade": o exemplo do enunciado mostra a regra antes de pedir a resposta.
 - [ ] Aparecem exercícios de associar (conectivos, equivalências do condicional, operações entre conjuntos) e de escolha
       rápida com cenários de agência (senha, boleto, caixas).
@@ -484,9 +484,41 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 - [ ] Com o TalkBack, a chama é lida como "Chama apagada. Toque duas vezes para acender" e os números são lidos já no
       valor final.
 
+## G2 Raciocínio lógico e estatística — lições 2 a 4
+
+**55. Nos Gerais (Analista de TI ou Técnico Bancário)**
+- [ ] A G2 mostra as quatro lições com conteúdo: Lógica de relações, Aritmética, Proporção e porcentagem e Estatística e
+      contagem. A lição 2 libera depois da 1, e assim por diante; nenhuma aparece mais como "em breve".
+- [ ] Aritmética começa por "Operações e expressões"; Proporção e porcentagem, por "Razão, proporção e escala";
+      Estatística e contagem, por "Média, mediana e moda". O primeiro exercício de cada conceito traz um exemplo
+      resolvido.
+- [ ] Nas questões de prova com alternativas numéricas, os números vêm em ordem crescente.
+- [ ] As oficiais de matemática entram depois do conceito que cobram, por exemplo "FGV · Banestes 2018 · …" (urnas,
+      meia maratona), "IDECAN · Banestes 2012 · …" (saques no caixa) e "Instituto Access · Banestes 2024 · …" (escala do
+      mapa, com 4 alternativas).
+- [ ] Na lição 4, a questão do desvio padrão dos saldos 2, 4, 4 e 6 diz "populacional", e a explicação mostra que 1,63
+      seria o amostral.
+- [ ] Questões com gráfico (curva S da obra, consumo de refrigerantes) aparecem com o gráfico descrito em texto.
+
+## G5 Matemática financeira
+
+**56. Analista de TI (Gerais)**
+- [ ] A G5 (Matemática financeira) mostra as quatro lições com conteúdo: Juros e taxas, Descontos e séries, Amortização
+      e Avaliação de projetos, liberadas em ordem.
+- [ ] Nas questões de prova com conta, as potências e os fatores vêm no enunciado (por exemplo, “Dado 1,1³ = 1,331”) e
+      as alternativas numéricas ficam em ordem crescente.
+- [ ] A lição 4 traz VPL, TIR e capitalização contínua; a questão de exceção diz que a taxa efetiva da contínua é eʳ − 1.
+- [ ] As oficiais de matemática financeira aparecem como "FGV · Banestes 2018 · Técnico Bancário · …", depois do
+      conceito que cobram (por exemplo, a de SAC depois de "Sistema de amortização constante (SAC)").
+
+**57. Técnico Bancário (Específicos)**
+- [ ] A Matemática financeira aparece nos Específicos, depois de Vendas, com só três lições (Juros e taxas, Descontos e
+      séries, Amortização). Avaliação de projetos não aparece.
+- [ ] Concluir a lição 3 (Amortização) libera a unidade seguinte da trilha do Técnico.
+
 ## Unidade 2 do Técnico: Vendas, negociação e atendimento (`u17`)
 
-**55. Técnico Bancário (Específicos)**
+**58. Técnico Bancário (Específicos)**
 - [ ] Depois da Unidade 1 (Conhecimentos bancários), a Trilha mostra a Unidade 2, Vendas, negociação e atendimento, com
       as 5 lições: Atendimento ao cliente, Comportamento do consumidor, Vendas, prospecção e fidelização, Negociação e
       CRM, reclamações e canais digitais.
@@ -498,7 +530,7 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
       A lição 4 (Negociação) não tem oficial: as questões de prova dela são todas do pacote, com o selo "não revisada".
 
 ## O que ainda NÃO existe (não é bug)
-Conteúdo das Unidades 3 a 10, das lições 2 a 4 da G2 e dos Gerais G3 e G4, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
+Conteúdo das Unidades 3 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
 PLAN). Questões de prova das unidades sem pacote (por exemplo, Raciocínio de 2024) só aparecem quando a unidade ganhar
 conteúdo.
 
