@@ -728,3 +728,33 @@ com questões e não só para os simulados.
    pincel do brilho cacheado e valores animados lidos só na fase de desenho; nada roda fora da tela.
 10. **Som novo** `snd_ignite` gerado por `tools/generate_sounds.py` (sopro subindo e acorde); os outros sons não mudaram.
 
+## G2 Raciocínio lógico, lições 2 a 4 (24/11/2026) — a pedido do dono
+
+1. **Fonte de conferência:** a apostila do cargo enviada pelo dono (Apostilas Opção, OP-121NV-26) serviu para conferir
+   definições e métodos de Aritmética, Proporção e porcentagem e Estatística. É material licenciado: fica fora do
+   repositório, e nada dela foi copiado (CLAUDE.md, regra 1).
+2. **Variância:** a apostila usa o denominador n − 1 (amostral); as bancas costumam pedir a populacional (÷ n). O dono
+   decidiu seguir o padrão das bancas: a populacional é a regra do conceito, e a amostral entra só quando a questão a
+   pedir (e como distrator).
+3. **Probabilidade na u12l4:** o edital de Raciocínio não cita probabilidade, mas três oficiais (FGV 2018 Q50, FGV 2021
+   Q35, Access 2024 Q20) já esperavam pela lição. O conceito "Casa dos pombos e chance" cobre só o necessário para elas
+   (casos favoráveis ÷ possíveis, retiradas sem reposição); o resto fica com a `u18` do Técnico.
+4. **Contas e ordem das alternativas:** cada arquivo de origem tem um `assert` por conta e por distrator justificado, e
+   a geração para se um resultado não bater. Nas questões de prova numéricas, as alternativas ficam em ordem crescente,
+   como nas provas; os distratores foram escolhidos para a resposta não ficar sempre no meio.
+5. **Estilo das questões de prova:** nas lições de cálculo, a proporção de casos práticos fica acima dos ~40% do guia
+   (27 de 34). O dono aceitou: o conteúdo segue o edital, e mais prática não atrapalha.
+6. **Probabilidade na u12l4:** o dono confirmou o item 3.
+
+## G5 Matemática financeira (24/11/2026) — a pedido do dono
+
+1. **Capitalização contínua na lição 4:** o plano a punha na lição 1 (Juros e taxas), mas o edital do Técnico não a
+   cita, e a trilha dele usa as lições 1 a 3 da `u15`. Ela foi para a lição 4 (Avaliação de projetos), com VPL e TIR,
+   que são só do Analista. Assim o Técnico não estuda nada fora do edital dele, e o `UnitSlot("u15", lessons = 3)`
+   continua valendo sem mudança de código.
+2. **Sistema misto:** a apostila do cargo trata SACRE e SAM como o mesmo sistema, o que vários autores não fazem. A lição
+   usa só a definição do SAM como média das prestações do SAC e da Price e não cita o SACRE.
+3. **Fonte de conferência:** a mesma apostila (OP-121NV-26), só como referência, fora do repositório e sem cópia. Ela não
+   trata VPL, TIR nem capitalização contínua; a l4 segue as definições correntes.
+4. **Contas:** um `assert` por conta e por distrator justificado em `content/source/u15_*.py`, como na G2; as potências e
+   os fatores vêm dados no enunciado, como nas provas.

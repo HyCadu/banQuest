@@ -9065,6 +9065,7 @@
   {
    "id": "access-banestes-2024-q17",
    "lesson": "u12l2",
+   "concept": "u12l2c2",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "frações",
@@ -9093,6 +9094,7 @@
   {
    "id": "access-banestes-2024-q21",
    "lesson": "u12l2",
+   "concept": "u12l2c3",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "equações",
@@ -9121,6 +9123,7 @@
   {
    "id": "access-banestes-2024-q24",
    "lesson": "u12l2",
+   "concept": "u12l2c2",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "equação do 1º grau",
@@ -9149,6 +9152,7 @@
   {
    "id": "fgv-banestes-2018-q35",
    "lesson": "u12l2",
+   "concept": "u12l2c5",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "tempo",
@@ -9179,6 +9183,7 @@
   {
    "id": "fgv-banestes-2018-q36",
    "lesson": "u12l2",
+   "concept": "u12l2c1",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "média",
@@ -9209,6 +9214,7 @@
   {
    "id": "fgv-banestes-2018-q39",
    "lesson": "u12l2",
+   "concept": "u12l2c4",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "sistema simples",
@@ -9239,6 +9245,7 @@
   {
    "id": "fgv-banestes-2018-q45",
    "lesson": "u12l2",
+   "concept": "u12l2c4",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "equação do 1º grau",
@@ -9269,6 +9276,7 @@
   {
    "id": "fgv-banestes-2018-tb-q41",
    "lesson": "u12l2",
+   "concept": "u12l2c5",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "operações com tempo",
@@ -9299,6 +9307,7 @@
   {
    "id": "fgv-banestes-2018-tb-q45",
    "lesson": "u12l2",
+   "concept": "u12l2c1",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "problemas",
@@ -9329,6 +9338,7 @@
   {
    "id": "fgv-banestes-2018-tb-q48",
    "lesson": "u12l2",
+   "concept": "u12l2c5",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "unidades de volume e massa",
@@ -9359,6 +9369,7 @@
   {
    "id": "fgv-banestes-2021-q26",
    "lesson": "u12l2",
+   "concept": "u12l2c5",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "unidades de área",
@@ -9389,6 +9400,7 @@
   {
    "id": "fgv-banestes-2021-q32",
    "lesson": "u12l2",
+   "concept": "u12l2c3",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "paridade",
@@ -9419,6 +9431,7 @@
   {
    "id": "fgv-banestes-2023-tb-q15",
    "lesson": "u12l2",
+   "concept": "u12l2c5",
    "type": "mcq5",
    "topic": "Geometria",
    "subtopic": "área por subtração",
@@ -9449,6 +9462,7 @@
   {
    "id": "fgv-banestes-2023-tb-q19",
    "lesson": "u12l2",
+   "concept": "u12l2c6",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "dízimas periódicas",
@@ -9479,6 +9493,7 @@
   {
    "id": "idecan-banestes-2012-q10",
    "lesson": "u12l2",
+   "concept": "u12l2c6",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "progressão",
@@ -9508,6 +9523,7 @@
   {
    "id": "idecan-banestes-2012-q12",
    "lesson": "u12l2",
+   "concept": "u12l2c2",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "frações",
@@ -9537,6 +9553,7 @@
   {
    "id": "idecan-banestes-2012-q9",
    "lesson": "u12l2",
+   "concept": "u12l2c4",
    "type": "mcq5",
    "topic": "Aritmética",
    "subtopic": "frações",
@@ -9566,6 +9583,7 @@
   {
    "id": "access-banestes-2024-q22",
    "lesson": "u12l3",
+   "concept": "u12l3c1",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "escala",
@@ -9594,6 +9612,7 @@
   {
    "id": "access-banestes-2024-q23",
    "lesson": "u12l3",
+   "concept": "u12l3c3",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "velocidade média",
@@ -9622,6 +9641,7 @@
   {
    "id": "access-banestes-2024-q26",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "porcentagens sucessivas",
@@ -9650,6 +9670,7 @@
   {
    "id": "access-banestes-2024-q30",
    "lesson": "u12l3",
+   "concept": "u12l3c2",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "divisão proporcional",
@@ -9678,6 +9699,7 @@
   {
    "id": "fgv-banestes-2018-q37",
    "lesson": "u12l3",
+   "concept": "u12l3c1",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "pontos igualmente espaçados",
@@ -9708,6 +9730,7 @@
   {
    "id": "fgv-banestes-2018-q42",
    "lesson": "u12l3",
+   "concept": "u12l3c5",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "acréscimo",
@@ -9738,6 +9761,7 @@
   {
    "id": "fgv-banestes-2018-q43",
    "lesson": "u12l3",
+   "concept": "u12l3c3",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "volume",
@@ -9768,6 +9792,7 @@
   {
    "id": "fgv-banestes-2018-q44",
    "lesson": "u12l3",
+   "concept": "u12l3c3",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "regra de três composta",
@@ -9798,6 +9823,7 @@
   {
    "id": "fgv-banestes-2018-q46",
    "lesson": "u12l3",
+   "concept": "u12l3c5",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "gorjeta",
@@ -9828,6 +9854,7 @@
   {
    "id": "fgv-banestes-2018-tb-q21",
    "lesson": "u12l3",
+   "concept": "u12l3c2",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "grandezas inversamente proporcionais",
@@ -9858,6 +9885,7 @@
   {
    "id": "fgv-banestes-2018-tb-q27",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "variação de partes de um todo",
@@ -9888,6 +9916,7 @@
   {
    "id": "fgv-banestes-2018-tb-q35",
    "lesson": "u12l3",
+   "concept": "u12l3c5",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "lucro e prejuízo",
@@ -9918,6 +9947,7 @@
   {
    "id": "fgv-banestes-2018-tb-q50",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "porcentagem de porcentagem",
@@ -9948,6 +9978,7 @@
   {
    "id": "fgv-banestes-2021-q30",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "tabela de dupla entrada",
@@ -9978,6 +10009,7 @@
   {
    "id": "fgv-banestes-2023-tb-q13",
    "lesson": "u12l3",
+   "concept": "u12l3c1",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "divisão de tempo",
@@ -10008,6 +10040,7 @@
   {
    "id": "fgv-banestes-2023-tb-q14",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "problema com porcentagens",
@@ -10038,6 +10071,7 @@
   {
    "id": "fgv-banestes-2023-tb-q20",
    "lesson": "u12l3",
+   "concept": "u12l3c3",
    "type": "mcq5",
    "topic": "Proporção",
    "subtopic": "velocidade e distância",
@@ -10068,6 +10102,7 @@
   {
    "id": "fgv-banestes-2023-tb-q23",
    "lesson": "u12l3",
+   "concept": "u12l3c4",
    "type": "mcq5",
    "topic": "Porcentagem",
    "subtopic": "conjuntos e porcentagem",
@@ -10098,6 +10133,7 @@
   {
    "id": "access-banestes-2024-q16",
    "lesson": "u12l4",
+   "concept": "u12l4c3",
    "type": "mcq5",
    "topic": "Estatística",
    "subtopic": "leitura de gráficos",
@@ -10126,6 +10162,7 @@
   {
    "id": "access-banestes-2024-q19",
    "lesson": "u12l4",
+   "concept": "u12l4c3",
    "type": "mcq5",
    "topic": "Estatística",
    "subtopic": "tabelas e porcentagem",
@@ -10154,6 +10191,7 @@
   {
    "id": "access-banestes-2024-q20",
    "lesson": "u12l4",
+   "concept": "u12l4c6",
    "type": "mcq5",
    "topic": "Probabilidade",
    "subtopic": "eventos sucessivos",
@@ -10182,6 +10220,7 @@
   {
    "id": "fgv-banestes-2018-q38",
    "lesson": "u12l4",
+   "concept": "u12l4c4",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "eliminatória",
@@ -10212,6 +10251,7 @@
   {
    "id": "fgv-banestes-2018-q49",
    "lesson": "u12l4",
+   "concept": "u12l4c6",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "princípio da casa dos pombos",
@@ -10242,6 +10282,7 @@
   {
    "id": "fgv-banestes-2018-q50",
    "lesson": "u12l4",
+   "concept": "u12l4c6",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "princípio da casa dos pombos",
@@ -10272,6 +10313,7 @@
   {
    "id": "fgv-banestes-2021-q33",
    "lesson": "u12l4",
+   "concept": "u12l4c5",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "anagramas",
@@ -10302,6 +10344,7 @@
   {
    "id": "fgv-banestes-2021-q34",
    "lesson": "u12l4",
+   "concept": "u12l4c1",
    "type": "mcq5",
    "topic": "Estatística",
    "subtopic": "média e mediana",
@@ -10332,6 +10375,7 @@
   {
    "id": "fgv-banestes-2021-q35",
    "lesson": "u12l4",
+   "concept": "u12l4c6",
    "type": "mcq5",
    "topic": "Probabilidade",
    "subtopic": "dados",
@@ -10362,6 +10406,7 @@
   {
    "id": "fgv-banestes-2023-tb-q22",
    "lesson": "u12l4",
+   "concept": "u12l4c4",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "números com condição nos algarismos",
@@ -10392,6 +10437,7 @@
   {
    "id": "fgv-banestes-2023-tb-q25",
    "lesson": "u12l4",
+   "concept": "u12l4c3",
    "type": "mcq5",
    "topic": "Estatística",
    "subtopic": "leitura de gráfico",
@@ -10422,6 +10468,7 @@
   {
    "id": "idecan-banestes-2012-q11",
    "lesson": "u12l4",
+   "concept": "u12l4c5",
    "type": "mcq5",
    "topic": "Contagem",
    "subtopic": "arranjo",
@@ -11525,6 +11572,7 @@
   {
    "id": "fgv-banestes-2018-tb-q22",
    "lesson": "u15l1",
+   "concept": "u15l1c1",
    "type": "mcq5",
    "topic": "Juros simples",
    "subtopic": "juros de mora",
@@ -11555,6 +11603,7 @@
   {
    "id": "fgv-banestes-2018-tb-q24",
    "lesson": "u15l1",
+   "concept": "u15l1c5",
    "type": "mcq5",
    "topic": "Taxas",
    "subtopic": "taxa real",
@@ -11585,6 +11634,7 @@
   {
    "id": "fgv-banestes-2018-tb-q25",
    "lesson": "u15l1",
+   "concept": "u15l1c2",
    "type": "mcq5",
    "topic": "Juros compostos",
    "subtopic": "interpolação de fatores",
@@ -11615,6 +11665,7 @@
   {
    "id": "fgv-banestes-2018-tb-q26",
    "lesson": "u15l1",
+   "concept": "u15l1c4",
    "type": "mcq5",
    "topic": "Taxas",
    "subtopic": "nominal e efetiva",
@@ -11645,6 +11696,7 @@
   {
    "id": "fgv-banestes-2018-tb-q29",
    "lesson": "u15l1",
+   "concept": "u15l1c2",
    "type": "mcq5",
    "topic": "Juros compostos",
    "subtopic": "montante com saque",
@@ -11675,6 +11727,7 @@
   {
    "id": "fgv-banestes-2018-tb-q30",
    "lesson": "u15l1",
+   "concept": "u15l1c4",
    "type": "mcq5",
    "topic": "Juros compostos",
    "subtopic": "rotativo do cartão",
@@ -11705,6 +11758,7 @@
   {
    "id": "fgv-banestes-2018-tb-q33",
    "lesson": "u15l1",
+   "concept": "u15l1c2",
    "type": "mcq5",
    "topic": "Juros compostos",
    "subtopic": "prazo equivalente",
@@ -11735,6 +11789,7 @@
   {
    "id": "fgv-banestes-2018-tb-q39",
    "lesson": "u15l1",
+   "concept": "u15l1c5",
    "type": "mcq5",
    "topic": "Rentabilidade",
    "subtopic": "média ponderada de aplicações",
@@ -11765,6 +11820,7 @@
   {
    "id": "fgv-banestes-2018-tb-q23",
    "lesson": "u15l2",
+   "concept": "u15l2c6",
    "type": "mcq5",
    "topic": "Séries de pagamentos",
    "subtopic": "carência e prestações antecipadas",
@@ -11795,6 +11851,7 @@
   {
    "id": "fgv-banestes-2018-tb-q32",
    "lesson": "u15l2",
+   "concept": "u15l2c1",
    "type": "mcq5",
    "topic": "Desconto",
    "subtopic": "comercial simples",
@@ -11825,6 +11882,7 @@
   {
    "id": "fgv-banestes-2018-tb-q34",
    "lesson": "u15l2",
+   "concept": "u15l2c6",
    "type": "mcq5",
    "topic": "Séries de pagamentos",
    "subtopic": "taxa de série antecipada",
@@ -11855,6 +11913,7 @@
   {
    "id": "fgv-banestes-2018-tb-q36",
    "lesson": "u15l2",
+   "concept": "u15l2c3",
    "type": "mcq5",
    "topic": "Desconto",
    "subtopic": "comercial composto",
@@ -11885,6 +11944,7 @@
   {
    "id": "fgv-banestes-2018-tb-q38",
    "lesson": "u15l2",
+   "concept": "u15l2c3",
    "type": "mcq5",
    "topic": "Desconto",
    "subtopic": "comercial e racional compostos",
@@ -11915,6 +11975,7 @@
   {
    "id": "fgv-banestes-2018-tb-q40",
    "lesson": "u15l2",
+   "concept": "u15l2c1",
    "type": "mcq5",
    "topic": "Desconto",
    "subtopic": "desconto bancário com IOF e taxa",
@@ -11945,6 +12006,7 @@
   {
    "id": "fgv-banestes-2018-tb-q28",
    "lesson": "u15l3",
+   "concept": "u15l3c3",
    "type": "mcq5",
    "topic": "Amortização",
    "subtopic": "Tabela Price",
@@ -11975,6 +12037,7 @@
   {
    "id": "fgv-banestes-2018-tb-q31",
    "lesson": "u15l3",
+   "concept": "u15l3c2",
    "type": "mcq5",
    "topic": "Amortização",
    "subtopic": "SAC",
@@ -12005,6 +12068,7 @@
   {
    "id": "fgv-banestes-2018-tb-q37",
    "lesson": "u15l3",
+   "concept": "u15l3c2",
    "type": "mcq5",
    "topic": "Amortização",
    "subtopic": "SAC",
@@ -12965,6 +13029,7 @@
   {
    "id": "fgv-banestes-2018-tb-q72",
    "lesson": "u17l1",
+   "concept": "u17l1c2",
    "type": "mcq5",
    "topic": "Atendimento",
    "subtopic": "momentos da verdade",
@@ -12995,6 +13060,7 @@
   {
    "id": "fgv-banestes-2018-tb-q74",
    "lesson": "u17l1",
+   "concept": "u17l1c3",
    "type": "mcq5",
    "topic": "Atendimento",
    "subtopic": "satisfação do cliente",
@@ -13025,6 +13091,7 @@
   {
    "id": "fgv-banestes-2018-tb-q77",
    "lesson": "u17l1",
+   "concept": "u17l1c1",
    "type": "mcq5",
    "topic": "Serviços",
    "subtopic": "características dos serviços",
@@ -13055,6 +13122,7 @@
   {
    "id": "fgv-banestes-2018-tb-q80",
    "lesson": "u17l1",
+   "concept": "u17l1c1",
    "type": "mcq5",
    "topic": "Serviços",
    "subtopic": "intangibilidade",
@@ -13085,6 +13153,7 @@
   {
    "id": "fgv-banestes-2023-tb-q57",
    "lesson": "u17l1",
+   "concept": "u17l1c4",
    "type": "mcq5",
    "topic": "Atendimento",
    "subtopic": "boas práticas",
@@ -13115,6 +13184,7 @@
   {
    "id": "fgv-banestes-2023-tb-q59",
    "lesson": "u17l1",
+   "concept": "u17l1c5",
    "type": "mcq5",
    "topic": "Atendimento",
    "subtopic": "etiqueta empresarial",
@@ -13145,6 +13215,7 @@
   {
    "id": "fgv-banestes-2023-tb-q60",
    "lesson": "u17l1",
+   "concept": "u17l1c1",
    "type": "mcq5",
    "topic": "Serviços",
    "subtopic": "serviço como produto",
@@ -13175,6 +13246,7 @@
   {
    "id": "fgv-banestes-2023-tb-q61",
    "lesson": "u17l1",
+   "concept": "u17l1c2",
    "type": "mcq5",
    "topic": "Atendimento",
    "subtopic": "momentos da verdade",
@@ -13205,6 +13277,7 @@
   {
    "id": "fgv-banestes-2018-tb-q75",
    "lesson": "u17l2",
+   "concept": "u17l2c1",
    "type": "mcq5",
    "topic": "Comportamento do consumidor",
    "subtopic": "valor percebido",
@@ -13235,6 +13308,7 @@
   {
    "id": "fgv-banestes-2023-tb-q69",
    "lesson": "u17l2",
+   "concept": "u17l2c2",
    "type": "mcq5",
    "topic": "Valor para o cliente",
    "subtopic": "vantagem competitiva",
@@ -13265,6 +13339,7 @@
   {
    "id": "fgv-banestes-2018-tb-q71",
    "lesson": "u17l3",
+   "concept": "u17l3c1",
    "type": "mcq5",
    "topic": "Vendas",
    "subtopic": "apresentação do produto",
@@ -13295,6 +13370,7 @@
   {
    "id": "fgv-banestes-2018-tb-q76",
    "lesson": "u17l3",
+   "concept": "u17l3c3",
    "type": "mcq5",
    "topic": "Marketing",
    "subtopic": "mix de marketing: promoção",
@@ -13325,6 +13401,7 @@
   {
    "id": "fgv-banestes-2018-tb-q78",
    "lesson": "u17l3",
+   "concept": "u17l3c4",
    "type": "mcq5",
    "topic": "Marketing",
    "subtopic": "variáveis controláveis e incontroláveis",
@@ -13355,6 +13432,7 @@
   {
    "id": "fgv-banestes-2018-tb-q79",
    "lesson": "u17l3",
+   "concept": "u17l3c1",
    "type": "mcq5",
    "topic": "Vendas",
    "subtopic": "conhecimento do produto",
@@ -13385,6 +13463,7 @@
   {
    "id": "fgv-banestes-2023-tb-q62",
    "lesson": "u17l3",
+   "concept": "u17l3c5",
    "type": "mcq5",
    "topic": "Gestão comercial",
    "subtopic": "motivação da equipe",
@@ -13415,6 +13494,7 @@
   {
    "id": "fgv-banestes-2023-tb-q64",
    "lesson": "u17l3",
+   "concept": "u17l3c2",
    "type": "mcq5",
    "topic": "Vendas",
    "subtopic": "pós-venda",
@@ -13445,6 +13525,7 @@
   {
    "id": "fgv-banestes-2023-tb-q65",
    "lesson": "u17l3",
+   "concept": "u17l3c3",
    "type": "mcq5",
    "topic": "Marketing",
    "subtopic": "4 P’s",
@@ -13475,6 +13556,7 @@
   {
    "id": "fgv-banestes-2023-tb-q67",
    "lesson": "u17l3",
+   "concept": "u17l3c4",
    "type": "mcq5",
    "topic": "Gestão comercial",
    "subtopic": "metas de vendas",
@@ -13505,6 +13587,7 @@
   {
    "id": "fgv-banestes-2023-tb-q68",
    "lesson": "u17l3",
+   "concept": "u17l3c5",
    "type": "mcq5",
    "topic": "Gestão comercial",
    "subtopic": "ações motivacionais internas",
@@ -13535,6 +13618,7 @@
   {
    "id": "fgv-banestes-2023-tb-q70",
    "lesson": "u17l3",
+   "concept": "u17l3c4",
    "type": "mcq5",
    "topic": "Planejamento comercial",
    "subtopic": "análise ambiental",
@@ -13565,6 +13649,7 @@
   {
    "id": "fgv-banestes-2023-tb-q56",
    "lesson": "u17l5",
+   "concept": "u17l5c1",
    "type": "mcq5",
    "topic": "CRM",
    "subtopic": "cadastro de clientes",
@@ -13595,6 +13680,7 @@
   {
    "id": "fgv-banestes-2023-tb-q58",
    "lesson": "u17l5",
+   "concept": "u17l5c1",
    "type": "mcq5",
    "topic": "CRM",
    "subtopic": "marketing de relacionamento",
@@ -13625,6 +13711,7 @@
   {
    "id": "fgv-banestes-2023-tb-q63",
    "lesson": "u17l5",
+   "concept": "u17l5c2",
    "type": "mcq5",
    "topic": "Gestão de carteira",
    "subtopic": "segmentação de clientes",
@@ -13655,6 +13742,7 @@
   {
    "id": "fgv-banestes-2023-tb-q66",
    "lesson": "u17l5",
+   "concept": "u17l5c3",
    "type": "mcq5",
    "topic": "Reclamações",
    "subtopic": "reclamação como oportunidade",

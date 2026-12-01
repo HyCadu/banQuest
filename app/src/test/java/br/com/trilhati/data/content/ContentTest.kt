@@ -28,7 +28,7 @@ class ContentTest {
     @Test fun `todos os pacotes embutidos sao validos, por conceitos, e cada questao oficial tem conceito da licao`() {
         val packs = File("src/main/assets/content").listFiles { f -> f.extension == "json" }!!.sortedBy { it.name }
             .map { json.decodeFromString(PackDto.serializer(), it.readText(Charsets.UTF_8)) }
-        assertEquals(listOf("u1", "u11", "u12", "u16", "u2"), packs.map { it.unit.id })
+        assertEquals(listOf("u1", "u11", "u12", "u15", "u16", "u17", "u2"), packs.map { it.unit.id })
         packs.forEach { assertEquals(it.pack, emptyList<String>(), ContentValidator.validate(it)) }
         val exam = parseProvas().toDomain()
         val course = CourseAssembler.assemble(packs.mapNotNull { it.toDomain() }, exam)
@@ -36,18 +36,26 @@ class ContentTest {
         // 0.11.0: + IDECAN Banestes 2012 e Instituto Access Banestes 2024 (U2: 22 + 13; G1: 35 + 20).
         // 0.14.0: + FGV Banestes 2018 e 2023 de Técnico Bancário (G1: + 19 + 11).
         // 0.14.0: Conhecimentos Bancários do Técnico (u16), com as 30 oficiais de bancários das provas de 2018 e 2023.
-        listOf("u2" to 35, "u11" to 85, "u16" to 30).forEach { (id, official) ->
+        // Vendas, negociação e atendimento do Técnico (u17), com as 24 oficiais de vendas das provas de 2018 e 2023.
+        listOf("u2" to 35, "u11" to 85, "u16" to 30, "u17" to 24).forEach { (id, official) ->
             val unit = course.first { it.id == id }
             assertTrue(unit.lessons.all { it.hasContent && it.concepts.isNotEmpty() })
             assertEquals(id, official, unit.lessons.sumOf { l -> l.questions.count { it.isFromExam } })
             unit.lessons.forEach { l -> assertTrue(l.id, l.questions.all { l.concept(it.conceptId) != null }) }
         }
-        // G2 (u12): só a l1 tem pacote por enquanto, com as 26 oficiais de lógica ligadas aos conceitos.
-        val u12l1 = course.first { it.id == "u12" }.lessons.first()
-        assertTrue(u12l1.hasContent && u12l1.concepts.size == 7)
-        assertEquals(26, u12l1.questions.count { it.isFromExam })
-        assertTrue(u12l1.questions.all { u12l1.concept(it.conceptId) != null })
-        assertTrue(course.filter { it.id !in setOf("u1", "u2", "u11", "u12", "u16") }.none { it.hasContent })
+        // G2 (u12) completa: l1 Lógica (7 conceitos, 26 oficiais), l2 Aritmética (6, 17), l3 Proporção e porcentagem
+        // (5, 18) e l4 Estatística e contagem (6, 12), todas as oficiais ligadas a um conceito da lição.
+        val u12 = course.first { it.id == "u12" }.lessons
+        assertEquals(listOf(7, 6, 5, 6), u12.map { it.concepts.size })
+        assertEquals(listOf(26, 17, 18, 12), u12.map { l -> l.questions.count { it.isFromExam } })
+        u12.forEach { l -> assertTrue(l.id, l.hasContent && l.questions.all { l.concept(it.conceptId) != null }) }
+        // G5 (u15) Matemática financeira: l1 Juros e taxas (5 conceitos, 8 oficiais), l2 Descontos e séries (6, 6),
+        // l3 Amortização (4, 3) e l4 Avaliação de projetos (4, nenhuma oficial ainda).
+        val u15 = course.first { it.id == "u15" }.lessons
+        assertEquals(listOf(5, 6, 4, 4), u15.map { it.concepts.size })
+        assertEquals(listOf(8, 6, 3, 0), u15.map { l -> l.questions.count { it.isFromExam } })
+        u15.forEach { l -> assertTrue(l.id, l.hasContent && l.questions.all { l.concept(it.conceptId) != null }) }
+        assertTrue(course.filter { it.id !in setOf("u1", "u2", "u11", "u12", "u15", "u16", "u17") }.none { it.hasContent })
     }
 
     @Test fun `unidade 1 tem 5 licoes por conceitos, a primeira com 50 exercicios e as outras com 30`() {
