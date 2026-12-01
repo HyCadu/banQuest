@@ -1,6 +1,6 @@
 # Versões estáveis conferidas em 15/11/2026 (Google Maven / Maven Central).
 [versions]
-agp = "9.5.1"
+agp = "9.5.3"
 kotlin = "2.4.0"
 ksp = "2.3.14"
 hilt = "2.60.1"
