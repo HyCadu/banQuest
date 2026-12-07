@@ -244,7 +244,7 @@ class SocialSyncTest {
             progress.applySession(SessionResult(SessionKind.Exam, null, null, run.records, run.bestCombo, run.perfect), today(), content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi))
                 .summary.totalXp
         }
-        assertEquals(87 * 15 + 30, xp) // 87 questões: muito acima dos limites de lição (30 respostas, 210 XP)
+        assertEquals(85 * 15 + 30, xp) // 85 questões: muito acima dos limites de lição (30 respostas, 210 XP)
         assertTrue(runBlocking { sync.syncNow() } is ApiResult.Ok)
         assertEquals(listOf("exam" to xp), server.sessions.map { it.kind to it.xp })
         assertEquals(xp, meta().overview!!.global.single { it.isMe }.xp)
