@@ -1723,7 +1723,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l1c4"
     },
     {
       "id": "access-banestes-2024-q57",
@@ -1792,7 +1793,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l1c1"
     },
     {
       "id": "access-banestes-2024-q59",
@@ -1859,7 +1861,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l1c3"
     },
     {
       "id": "access-banestes-2024-q61",
@@ -1962,7 +1965,8 @@
       "reviewed": false,
       "flags": [
         "fora_do_edital"
-      ]
+      ],
+      "concept": "u4l2c4"
     },
     {
       "id": "access-banestes-2024-q64",
@@ -2233,7 +2237,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l4c2"
     },
     {
       "id": "access-banestes-2024-q72",

@@ -3471,6 +3471,7 @@
   {
    "id": "access-banestes-2024-q56",
    "lesson": "u4l1",
+   "concept": "u4l1c4",
    "type": "mcq5",
    "topic": "Desenvolvimento web",
    "subtopic": "AJAX",
@@ -3499,6 +3500,7 @@
   {
    "id": "access-banestes-2024-q58",
    "lesson": "u4l1",
+   "concept": "u4l1c1",
    "type": "mcq5",
    "topic": "HTML",
    "subtopic": "formulários",
@@ -3527,6 +3529,7 @@
   {
    "id": "access-banestes-2024-q60",
    "lesson": "u4l1",
+   "concept": "u4l1c3",
    "type": "mcq5",
    "topic": "CSS",
    "subtopic": "@font-face",
@@ -3555,6 +3558,7 @@
   {
    "id": "fcc-teresina-2016-q36",
    "lesson": "u4l1",
+   "concept": "u4l1c1",
    "type": "case",
    "topic": "CSS",
    "subtopic": "seletores",
@@ -3585,6 +3589,7 @@
   {
    "id": "fgv-banestes-2018-q77",
    "lesson": "u4l1",
+   "concept": "u4l1c2",
    "type": "mcq5",
    "topic": "CSS",
    "subtopic": "seletores",
@@ -3616,6 +3621,7 @@
   {
    "id": "fgv-banestes-2021-q39",
    "lesson": "u4l1",
+   "concept": "u4l1c4",
    "type": "mcq5",
    "topic": "JavaScript",
    "subtopic": "DOM",
@@ -3647,6 +3653,7 @@
   {
    "id": "fgv-banestes-2021-q40",
    "lesson": "u4l1",
+   "concept": "u4l1c4",
    "type": "mcq5",
    "topic": "Web",
    "subtopic": "Ajax",
@@ -3677,6 +3684,7 @@
   {
    "id": "fgv-banestes-2021-q44",
    "lesson": "u4l1",
+   "concept": "u4l1c4",
    "type": "mcq5",
    "topic": "Web",
    "subtopic": "XMLHttpRequest",
@@ -3707,6 +3715,7 @@
   {
    "id": "fgv-banestes-2021-q45",
    "lesson": "u4l1",
+   "concept": "u4l1c2",
    "type": "mcq5",
    "topic": "CSS",
    "subtopic": "seletores",
@@ -3737,6 +3746,7 @@
   {
    "id": "fgv-banestes-2021-q54",
    "lesson": "u4l1",
+   "concept": "u4l1c5",
    "type": "code_output",
    "topic": "JavaScript",
    "subtopic": "closures e iteradores",
@@ -3768,6 +3778,7 @@
   {
    "id": "idecan-banestes-2012-q32",
    "lesson": "u4l1",
+   "concept": "u4l1c1",
    "type": "mcq5",
    "topic": "HTML",
    "subtopic": "tabelas",
@@ -3797,6 +3808,7 @@
   {
    "id": "fgv-banestes-2018-q75",
    "lesson": "u4l2",
+   "concept": "u4l2c1",
    "type": "mcq5",
    "topic": "Mobile",
    "subtopic": "componentes Android",
@@ -3827,6 +3839,7 @@
   {
    "id": "fgv-banestes-2021-q56",
    "lesson": "u4l2",
+   "concept": "u4l2c1",
    "type": "mcq5",
    "topic": "jQuery",
    "subtopic": "seletores e eventos",
@@ -3856,129 +3869,9 @@
    }
   },
   {
-   "id": "fcc-dperr-2015-q47",
-   "lesson": "u4l3",
-   "type": "mcq5",
-   "topic": "Web services",
-   "subtopic": "WSDL 1.1",
-   "difficulty": 2,
-   "style": "literal",
-   "stem": "Em aplicações que utilizam web services, um documento WSDL descreve o serviço, especificando seu local, métodos de acesso etc. O elemento que descreve as operações que podem ser realizadas é o",
-   "options": [
-    "<portType>",
-    "<message>",
-    "<binding>",
-    "<method>",
-    "<typeMethod>"
-   ],
-   "answer": 0,
-   "explanation": "Na WSDL 1.1, o elemento <portType> descreve o conjunto de operações abstratas do serviço (na WSDL 2.0 ele virou <interface>). <message> descreve os dados trocados, e <binding> diz o protocolo e o formato usados.",
-   "source": "prova_real",
-   "reviewed": false,
-   "ref": {
-    "banca": "FCC",
-    "orgao": "DPE-RR",
-    "ano": 2015,
-    "cargo": "Analista de Sistemas",
-    "prova": "Caderno B02, Tipo 001",
-    "numero": 47,
-    "gabarito": "nao_confirmado"
-   }
-  },
-  {
-   "id": "fcc-teresina-2016-q22",
-   "lesson": "u4l3",
-   "type": "mcq5",
-   "topic": "Web services",
-   "subtopic": "SOAP sobre HTTP",
-   "difficulty": 2,
-   "style": "conceitual",
-   "stem": "A figura abaixo apresenta a estrutura de uma informação empacotada em SOAP (caixas, de fora para dentro).\nNa figura, as camadas identificadas por (I), (II) e (III), são, correta e respectivamente,",
-   "code": "HTTP Request\n└ (I)\n   └ XML Syntax\n      └ (II)\n         └ (III)\n            └ SOAP Body Block\n               └ Textual Integer: 0x0ABC",
-   "options": [
-    "SMTP Body − XML Body e SOAP Envelope",
-    "XML Request − XML Body e SOAP Envelope",
-    "HTTP Body − SOAP Envelope e SOAP Body",
-    "XML Request − SOAP Envelope e SOAP Body",
-    "HTTP Body − XML Body e SOAP Envelope"
-   ],
-   "answer": 2,
-   "explanation": "Uma mensagem SOAP enviada por HTTP vai no corpo da requisição HTTP (I). Dentro dele, o documento XML tem o SOAP Envelope (II), que contém o SOAP Body (III), onde ficam os blocos com os dados da chamada.",
-   "source": "prova_real",
-   "reviewed": false,
-   "ref": {
-    "banca": "FCC",
-    "orgao": "Prefeitura de Teresina",
-    "ano": 2016,
-    "cargo": "Técnico de Nível Superior – Analista de Sistemas",
-    "prova": "Caderno P27, Tipo 001",
-    "numero": 22,
-    "gabarito": "preliminar"
-   }
-  },
-  {
-   "id": "fgv-banestes-2018-q76",
-   "lesson": "u4l3",
-   "type": "mcq5",
-   "topic": "Web services",
-   "subtopic": "SOAP",
-   "difficulty": 2,
-   "style": "conceitual",
-   "stem": "Sobre a implementação de serviços web com padrão SOAP, analise as afirmativas a seguir.\nI. As mensagens SOAP são documentos XML.\nII. A dependência do SOAP ao protocolo de transporte HTTP é uma restrição para implementação deste padrão.\nIII. O padrão é inadequado para troca de informações em uma plataforma descentralizada e distribuída.\nEstá correto o que se afirma em:",
-   "options": [
-    "somente I",
-    "somente II",
-    "somente III",
-    "somente I e II",
-    "I, II e III."
-   ],
-   "answer": 0,
-   "explanation": "Mensagens SOAP são documentos XML (I). O SOAP não depende do HTTP: pode trafegar por outros transportes, como SMTP ou JMS (II errada). E ele foi pensado justamente para troca de informação em ambientes distribuídos e descentralizados (III errada).",
-   "source": "prova_real",
-   "reviewed": false,
-   "ref": {
-    "banca": "FGV",
-    "orgao": "Banestes",
-    "ano": 2018,
-    "cargo": "Analista de Tecnologia da Informação – Desenvolvimento de Sistemas",
-    "prova": "Tipo 1",
-    "numero": 76,
-    "gabarito": "definitivo"
-   }
-  },
-  {
-   "id": "fgv-banestes-2018-q78",
-   "lesson": "u4l3",
-   "type": "mcq5",
-   "topic": "Web services",
-   "subtopic": "WSDL 2.0",
-   "difficulty": 2,
-   "style": "literal",
-   "stem": "A WSDL (Web Services Description Language), versão 2.0, estabelece um conjunto de componentes que são utilizados para descrever coletivamente um web service. O componente da WSDL por meio do qual se define o endpoint no qual o web service pode ser acessado é:",
-   "options": [
-    "binding",
-    "interface",
-    "service",
-    "types",
-    "header."
-   ],
-   "answer": 2,
-   "explanation": "Na WSDL 2.0, o componente service reúne os endpoints, ou seja, os endereços onde o serviço pode ser acessado. Interface descreve as operações, binding diz o formato e o protocolo, e types define os tipos de dados.",
-   "source": "prova_real",
-   "reviewed": false,
-   "ref": {
-    "banca": "FGV",
-    "orgao": "Banestes",
-    "ano": 2018,
-    "cargo": "Analista de Tecnologia da Informação – Desenvolvimento de Sistemas",
-    "prova": "Tipo 1",
-    "numero": 78,
-    "gabarito": "definitivo"
-   }
-  },
-  {
    "id": "fgv-banestes-2018-q86",
    "lesson": "u4l3",
+   "concept": "u4l3c2",
    "type": "case",
    "topic": "HTTP",
    "subtopic": "códigos de status",
@@ -4009,6 +3902,7 @@
   {
    "id": "fgv-banestes-2021-q42",
    "lesson": "u4l3",
+   "concept": "u4l3c2",
    "type": "mcq5",
    "topic": "HTTP",
    "subtopic": "métodos",
@@ -4039,6 +3933,7 @@
   {
    "id": "access-banestes-2024-q71",
    "lesson": "u4l4",
+   "concept": "u4l4c2",
    "type": "mcq5",
    "topic": "Usabilidade",
    "subtopic": "avaliação",
@@ -4067,6 +3962,7 @@
   {
    "id": "fcc-dperr-2015-q39",
    "lesson": "u4l4",
+   "concept": "u4l4c4",
    "type": "mcq5",
    "topic": "Acessibilidade",
    "subtopic": "e-MAG",
@@ -4097,6 +3993,7 @@
   {
    "id": "fcc-dperr-2015-q40",
    "lesson": "u4l4",
+   "concept": "u4l4c4",
    "type": "mcq5",
    "topic": "Acessibilidade",
    "subtopic": "imagens",
@@ -4127,6 +4024,7 @@
   {
    "id": "fcc-teresina-2016-q21",
    "lesson": "u4l5",
+   "concept": "u4l5c1",
    "type": "mcq5",
    "topic": "Arquitetura",
    "subtopic": "camadas",

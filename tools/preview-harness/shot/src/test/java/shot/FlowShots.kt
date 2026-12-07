@@ -226,7 +226,7 @@ class FlowShots {
         ExerciseState.Match(listOf(2, 0, 1), solved = setOf(0), selectedLeft = 1)))
 
     @Test fun sExam() = session("s_exam.png", examPlaying("fgv-banestes-2021-q48", ExerciseState.Choice(1)))
-    @Test fun sExamPreliminary() = session("s_exam_preliminar.png", examPlaying("fcc-teresina-2016-q22", ExerciseState.Choice(2)))
+    @Test fun sExamPreliminary() = session("s_exam_preliminar.png", examPlaying("fcc-teresina-2016-q21", ExerciseState.Choice(2)))
     @Test fun sExamFeedback() {
         val q = examQuestion("fgv-banestes-2018-q64")
         val wrong = (q.answer + 1) % 5
