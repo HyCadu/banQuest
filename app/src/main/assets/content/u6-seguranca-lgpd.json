@@ -1,0 +1,3448 @@
+{
+  "schema": 1,
+  "pack": "u6-seguranca-lgpd",
+  "version": 1,
+  "unit": {
+    "id": "u6",
+    "order": 6,
+    "title": "Segurança da informação e LGPD",
+    "editalTopics": [
+      "ABNT NBR ISO/IEC 27001:2024, 27002:2022, 27005:2023 e 27017:2016",
+      "Defesa em profundidade, Zero Trust e gestão de riscos",
+      "Criptografia simétrica, assimétrica, hash, certificados, assinatura digital e SSL/TLS",
+      "Controle de acesso: autenticação, autorização, auditoria, RBAC, MFA, IAM, SSO, OAuth 2.0 e OIDC",
+      "Proteção de redes, segurança Wi-Fi (EAP, WPA/2/3), VPN, ZTNA, malware e DoS/DDoS",
+      "SOC, SIEM, EDR, ABNT NBR ISO/IEC 27035-1:2023, NIST SP 800-61 Rev. 3 e OWASP Top 10:2021",
+      "LGPD (Lei nº 13.709/2018): fundamentos, princípios, bases legais, Poder Público, direitos, agentes, ANPD, anonimização e pseudonimização"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "u6l1",
+      "order": 1,
+      "title": "Conceitos e gestão de riscos",
+      "concepts": [
+        {
+          "id": "u6l1c1",
+          "title": "Princípios de Segurança: CID, autenticidade e não repúdio",
+          "summary": "Confidencialidade garante acesso só a autorizados; Integridade assegura que a informação não foi alterada indevidamente; Disponibilidade mantém o acesso quando necessário. Autenticidade confirma a origem e Não Repúdio impede que o autor negue a autoria."
+        },
+        {
+          "id": "u6l1c2",
+          "title": "Normas ABNT NBR ISO/IEC 27001:2024 e 27002:2022",
+          "summary": "A ISO/IEC 27001:2024 define requisitos para estabelecer, implementar, manter e melhorar continuamente um Sistema de Gestão de Segurança da Informação (SGSI). A ISO/IEC 27002:2022 fornece orientações de controles organizacionais, de pessoas, físicos e tecnológicos."
+        },
+        {
+          "id": "u6l1c3",
+          "title": "Gestão de riscos — ABNT NBR ISO/IEC 27005:2023",
+          "summary": "A ISO/IEC 27005:2023 orienta o processo contínuo de gestão de riscos de segurança: definição de contexto e critérios, identificação de ativos, ameaças e vulnerabilidades, análise, avaliação e tratamento (modificar, reter, evitar ou compartilhar o risco)."
+        },
+        {
+          "id": "u6l1c4",
+          "title": "Defesa em profundidade e Zero Trust",
+          "summary": "Defesa em profundidade aplica múltiplas camadas independentes de segurança (perímetro, rede, host, aplicação e dados). Zero Trust parte da premissa de nunca confiar por padrão, exigindo verificação explícita de identidade, contexto e menor privilégio a cada acesso."
+        },
+        {
+          "id": "u6l1c5",
+          "title": "Segurança em nuvem — ABNT NBR ISO/IEC 27017:2016",
+          "summary": "A ISO/IEC 27017:2016 traz diretrizes de controles de segurança específicos para serviços em nuvem, detalhando a responsabilidade compartilhada entre o provedor de nuvem (infraestrutura física/plataforma) e o cliente (dados, acessos e configurações)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l1q01",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "Princípios",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Confidencialidade protege contra acesso não autorizado; Integridade protege contra alteração indevida; Disponibilidade garante o sistema no ar quando preciso. No sistema de folha do banco, um atacante alterou o valor de uma transferência sem permissão, quebrando a Integridade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Modificação não autorizada de dados viola diretamente o princípio da Integridade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l1q02",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "Princípios",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No mesmo sistema de folha do banco, um arquivo sigiloso com salários vazou para a internet, mas ninguém alterou os valores. Qual princípio foi violado?",
+          "options": [
+            "Confidencialidade.",
+            "Disponibilidade.",
+            "Não repúdio."
+          ],
+          "answer": 0,
+          "explanation": "Exposição de informação restrita a pessoas não autorizadas viola a Confidencialidade. Integridade e disponibilidade não foram o foco do vazamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l1q03",
+          "type": "match",
+          "topic": "Segurança",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os princípios de segurança aplicados ao sistema de folha do banco.",
+          "pairs": [
+            {
+              "left": "Confidencialidade",
+              "right": "Acesso restrito apenas a usuários autorizados"
+            },
+            {
+              "left": "Integridade",
+              "right": "Garantia de que os dados não foram adulterados"
+            },
+            {
+              "left": "Disponibilidade",
+              "right": "Sistema acessível no momento em que é necessário"
+            },
+            {
+              "left": "Não repúdio",
+              "right": "Impossibilidade de o autor negar a operação"
+            }
+          ],
+          "explanation": "Cada princípio protege uma dimensão distinta: sigilo (confidencialidade), exatidão (integridade), acesso contínuo (disponibilidade) e prova de autoria (não repúdio).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l1q04",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No sistema de folha do banco, uma queda prolongada do servidor que impede o RH de consultar os dados viola principalmente o princípio da Disponibilidade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Indisponibilidade de serviço ou informação para usuários autorizados compromete a Disponibilidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l1q05",
+          "type": "mcq5",
+          "topic": "Segurança",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "O princípio da segurança da informação que impede que o emissor de uma transação eletrônica negue posteriormente tê-la realizado denomina-se:",
+          "options": [
+            "não repúdio.",
+            "disponibilidade contínua dos sistemas.",
+            "redundância geográfica entre regiões.",
+            "anonimização irreversível de dados.",
+            "confidencialidade simétrica de chaves."
+          ],
+          "answer": 0,
+          "explanation": "Não repúdio (ou irretratabilidade) garante prova de autoria para que o autor não possa negar a ação. Os demais termos tratam de acesso, cópia, privacidade ou sigilo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c1",
+          "level": "prova"
+        },
+        {
+          "id": "u6l1q06",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27001 e 27002",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a ABNT NBR ISO/IEC 27001:2024 estabelece os requisitos do Sistema de Gestão de Segurança da Informação (SGSI), enquanto a ABNT NBR ISO/IEC 27002:2022 detalha controles de referência. No projeto de governança do banco, a equipe usa a 27001:2024 para estruturar o SGSI e a 27002:2022 como guia de controles. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A 27001 especifica os requisitos certificáveis do SGSI e a 27002 fornece o catálogo orientativo de controles.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l1q07",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "ISO 27001 e 27002",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No projeto de governança do banco, a equipe busca estruturar um Sistema de Gestão de Segurança da Informação (SGSI) com melhoria contínua. Qual norma define os requisitos desse sistema?",
+          "options": [
+            "OWASP Top 10:2021.",
+            "ABNT NBR ISO/IEC 27001:2024.",
+            "ABNT NBR ISO/IEC 27017:2016."
+          ],
+          "answer": 1,
+          "explanation": "A ABNT NBR ISO/IEC 27001:2024 define os requisitos para estabelecer, implementar, manter e melhorar um SGSI.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l1q08",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "ISO 27001 e 27002",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Segundo a ABNT NBR ISO/IEC 27002:2022 no projeto de governança do banco, os controles de segurança são organizados em quatro temas. Qual opção lista esses temas?",
+          "options": [
+            "Hardware, Software, Rede e Banco de Dados.",
+            "Desenvolvimento, Homologação, Produção e Backup.",
+            "Organizacionais, de Pessoas, Físicos e Tecnológicos."
+          ],
+          "answer": 2,
+          "explanation": "A edição de 2022 da ISO/IEC 27002 reorganizou os controles em quatro temas: organizacionais, de pessoas, físicos e tecnológicos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l1q09",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27001 e 27002",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No projeto de governança do banco, a ABNT NBR ISO/IEC 27002:2022 é a norma de requisitos obrigatórios para certificação formal do SGSI, substituindo a 27001:2024.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A norma certificável de requisitos do SGSI é a ISO/IEC 27001:2024; a 27002:2022 é um código de prática/guia de controles.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l1q10",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27005",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na ABNT NBR ISO/IEC 27005:2023, o processo de gestão de riscos inclui definição de contexto, processo de avaliação de riscos (identificação, análise e avaliação) e tratamento do risco. No comitê de riscos do banco, a equipe mapeou ativos, ameaças e vulnerabilidades antes de decidir quais controles aplicar. Isso segue a 27005:2023.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Identificar ativos, ameaças, vulnerabilidades e consequências faz parte da identificação de riscos prevista na ISO/IEC 27005:2023.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l1q11",
+          "type": "order_code",
+          "topic": "Segurança",
+          "subtopic": "ISO 27005",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene as etapas principais do processo de gestão de riscos de segurança conforme a ABNT NBR ISO/IEC 27005:2023 no comitê do banco.",
+          "lines": [
+            "1. Estabelecimento do contexto e critérios de risco",
+            "2. Identificação de riscos (ativos, ameaças e vulnerabilidades)",
+            "3. Análise de riscos (probabilidade e consequências)",
+            "4. Avaliação de riscos (comparação com os critérios)",
+            "5. Tratamento do risco (modificar, reter, evitar ou compartilhar)"
+          ],
+          "explanation": "Na ISO/IEC 27005:2023, primeiro define-se o contexto; depois realiza-se identificação, análise e avaliação dos riscos; por fim, decide-se o tratamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l1q12",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "ISO 27005",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No comitê de riscos do banco, após avaliar um risco baixo cujo custo de mitigação supera o impacto possível, a diretoria decidiu documentar e aceitar o risco. Qual opção de tratamento foi escolhida?",
+          "options": [
+            "Reter (aceitar) o risco.",
+            "Evitar o risco encerrando o serviço.",
+            "Compartilhar (transferir) o risco com seguradora."
+          ],
+          "answer": 0,
+          "explanation": "Reter o risco significa aceitá-lo conscientemente dentro do apetite a risco da organização após análise.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l1q13",
+          "type": "mcq5",
+          "topic": "Segurança",
+          "subtopic": "ISO 27005",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "De acordo com a ABNT NBR ISO/IEC 27005:2023, o processo de avaliação de riscos (risk assessment) é composto sequencialmente pelas atividades de:",
+          "options": [
+            "tratamento, aceitação e comunicação de incidentes.",
+            "identificação, análise e avaliação de riscos.",
+            "criptografia, backup e restauração de sistemas.",
+            "auditoria física, inventário e descarte de ativos.",
+            "detecção, contenção e erradicação de malware."
+          ],
+          "answer": 1,
+          "explanation": "O processo de avaliação de riscos na ISO/IEC 27005:2023 compreende identificação, análise e avaliação de riscos, antecedendo o tratamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l1q14",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "Defesa em profundidade e Zero Trust",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Defesa em profundidade usa várias camadas independentes (se o firewall falhar, o WAF, a segmentação e a criptografia ainda protegem); Zero Trust nunca confia automaticamente só porque o usuário está na rede interna. Na arquitetura do banco, exigir MFA e autorização por requisição mesmo dentro da rede corporativa aplica Zero Trust.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Zero Trust elimina a confiança implícita baseada na localização de rede, exigindo verificação explícita a cada acesso.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l1q15",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "Defesa em profundidade e Zero Trust",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na arquitetura do banco, por que adotar Defesa em profundidade em vez de confiar apenas em um único firewall de borda?",
+          "options": [
+            "Para economizar energia elétrica desligando controles internos.",
+            "Porque se uma camada falhar ou for contornada, outras camadas continuam contendo o ataque.",
+            "Para permitir que todos os usuários tenham perfil de administrador."
+          ],
+          "answer": 1,
+          "explanation": "Defesa em profundidade reduz o risco de ponto único de falha ao combinar controles em rede, endpoints, aplicações e dados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l1q16",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "Zero Trust",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual princípio complementa a verificação explícita no modelo Zero Trust da arquitetura do banco?",
+          "options": [
+            "Compartilhamento da mesma senha administrativa entre toda a equipe.",
+            "Confiança irrestrita para qualquer dispositivo conectado via cabo.",
+            "Acesso de menor privilégio (conceder apenas o mínimo necessário para a tarefa)."
+          ],
+          "answer": 2,
+          "explanation": "Zero Trust apoia-se em verificar explicitamente, usar acesso de menor privilégio e assumir violação (assume breach).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l1q17",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "Zero Trust",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No modelo Zero Trust aplicado à arquitetura do banco, qualquer conexão originada da rede interna da matriz é considerada confiável por padrão, dispensando autenticação adicional.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O lema do Zero Trust é 'nunca confie, sempre verifique' (never trust, always verify), independentemente da origem na rede.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l1q18",
+          "type": "case",
+          "topic": "Segurança",
+          "subtopic": "Zero Trust",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma organização substituiu o modelo tradicional de perímetro — no qual dispositivos na rede local acessavam sistemas internos livremente — por autenticação contínua, verificação de postura do dispositivo e acesso restrito por aplicação conforme o menor privilégio. Essa arquitetura caracteriza:",
+          "options": [
+            "segurança por obscuridade.",
+            "monocultura de perímetro único.",
+            "Zero Trust.",
+            "anonimização de dados.",
+            "entrega contínua sem testes."
+          ],
+          "answer": 2,
+          "explanation": "Substituir confiança implícita de rede por verificação explícita de identidade/dispositivo e menor privilégio define a arquitetura Zero Trust.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l1q19",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27017",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a ABNT NBR ISO/IEC 27017:2016 orienta controles de segurança em serviços de nuvem e esclarece responsabilidades entre provedor e cliente. Ao contratar máquinas virtuais em nuvem (IaaS), o provedor protege o datacenter físico, mas o cliente continua responsável por configurar firewall de rede, sistema operacional e dados. Isso segue a 27017:2016.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. No modelo de responsabilidade compartilhada da ISO/IEC 27017:2016, em IaaS o cliente gerencia SO, configurações de rede virtual, aplicações e dados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l1q20",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "ISO 27017",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Ao contratar serviço em nuvem segundo a ABNT NBR ISO/IEC 27017:2016, quem é responsável por classificar os dados armazenados e definir quem pode acessá-los?",
+          "options": [
+            "Sempre o cliente do serviço de nuvem.",
+            "Exclusivamente o fabricante do cabo de rede.",
+            "Ninguém, pois dados em nuvem são sempre públicos."
+          ],
+          "answer": 0,
+          "explanation": "Em qualquer modelo de nuvem (IaaS, PaaS ou SaaS), a classificação dos dados e a gestão das identidades/permissões dos usuários permanecem sob responsabilidade do cliente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l1q21",
+          "type": "quick",
+          "topic": "Segurança",
+          "subtopic": "ISO 27017",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em qual norma a equipe de nuvem do banco encontra diretrizes específicas de controles de segurança para provedores e clientes de computação em nuvem?",
+          "options": [
+            "ABNT NBR 14565:2019.",
+            "ABNT NBR ISO/IEC 27017:2016.",
+            "IEEE 802.3af."
+          ],
+          "answer": 1,
+          "explanation": "A ABNT NBR ISO/IEC 27017:2016 trata especificamente de controles de segurança da informação para serviços em nuvem baseados na família 27002.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l1q22",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27017",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ao migrar um sistema para a nuvem pública, o provedor assume integralmente a segurança das senhas dos usuários e dos dados da aplicação, isentando o cliente de qualquer controle.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A segurança em nuvem segue o modelo de responsabilidade compartilhada: o cliente sempre responde por seus dados, acessos e configurações sob seu controle.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l1q23",
+          "type": "mcq5",
+          "topic": "Segurança",
+          "subtopic": "ISO 27017",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Segundo as diretrizes de segurança em nuvem da ABNT NBR ISO/IEC 27017:2016, a proteção das informações em serviços de computação em nuvem baseia-se no princípio de que:",
+          "options": [
+            "o cliente transfere toda a responsabilidade legal e técnica para o provedor de nuvem.",
+            "apenas o provedor precisa manter inventário de ativos e gestão de incidentes.",
+            "a segurança só é necessária em ambientes locais, sendo dispensável na nuvem pública.",
+            "provedor e cliente compartilham responsabilidades de segurança conforme o modelo contratado.",
+            "dados armazenados em nuvem não exigem criptografia nem controle de acesso."
+          ],
+          "answer": 3,
+          "explanation": "A ISO/IEC 27017:2016 enfatiza a clara definição e divisão das responsabilidades de segurança entre provedor e cliente de serviços em nuvem.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c5",
+          "level": "prova"
+        },
+        {
+          "id": "u6l1q24",
+          "type": "truefalse",
+          "topic": "Segurança",
+          "subtopic": "ISO 27005",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No comitê de riscos do banco, após tratar um risco modificando controles, o risco residual resultante deve ser reavaliado e aprovado pela gestão.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Na ISO/IEC 27005:2023, o risco residual após o tratamento é comparado aos critérios e formalmente aceito ou tratado novamente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l1c3",
+          "level": "praticar",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "u6l2",
+      "order": 2,
+      "title": "Criptografia e certificados",
+      "concepts": [
+        {
+          "id": "u6l2c1",
+          "title": "Criptografia simétrica",
+          "summary": "Na criptografia simétrica (ex.: AES), a mesma chave secreta cifra e decifra a mensagem. É muito rápida e indicada para grandes volumes de dados (como criptografia de disco), mas exige um canal seguro para distribuir a chave entre as partes."
+        },
+        {
+          "id": "u6l2c2",
+          "title": "Criptografia assimétrica",
+          "summary": "Na criptografia assimétrica (ex.: RSA), usa-se um par de chaves matematicamente ligadas: pública e privada. Para sigilo, cifra-se com a chave pública do destinatário e só ele decifra com sua chave privada. Resolve a distribuição de chaves, mas é mais lenta."
+        },
+        {
+          "id": "u6l2c3",
+          "title": "Funções de hash criptográfico",
+          "summary": "Uma função de hash (ex.: SHA-256) transforma dados de qualquer tamanho em um resumo de tamanho fixo. É unidirecional (não recupera o texto original) e qualquer alteração mínima muda o hash, sendo ideal para verificar integridade."
+        },
+        {
+          "id": "u6l2c4",
+          "title": "Certificados e assinaturas digitais",
+          "summary": "Na assinatura digital, o emissor aplica sua chave privada sobre o hash do documento, garantindo autenticidade, integridade e não repúdio; qualquer pessoa valida com a chave pública. O certificado digital vincula a chave pública a uma identidade por meio de uma Autoridade Certificadora (AC)."
+        },
+        {
+          "id": "u6l2c5",
+          "title": "SSL/TLS e HTTPS",
+          "summary": "O protocolo TLS (sucessor do SSL) protege a comunicação em rede (como HTTPS) garantindo confidencialidade, integridade e autenticação por certificados digitais. Usa criptografia assimétrica no handshake para negociar chaves e simétrica para os dados da sessão."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l2q01",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Simétrica",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: criptografia simétrica usa a mesma chave para cifrar e decifrar e é muito rápida para grandes volumes. Para cifrar 2 TB de backups do cofre do banco com AES-256, usa-se criptografia simétrica.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Algoritmos simétricos como o AES têm alto desempenho e são o padrão para cifrar grandes volumes de dados e discos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l2q02",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Simétrica",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No backup do cofre do banco usando apenas criptografia simétrica, qual é o principal desafio operacional?",
+          "options": [
+            "Compartilhar com segurança a chave secreta única entre quem cifra e quem decifra.",
+            "O arquivo cifrado dobra de tamanho a cada segundo.",
+            "Não conseguir decifrar o arquivo mesmo tendo a chave."
+          ],
+          "answer": 0,
+          "explanation": "Como a mesma chave cifra e decifra, qualquer pessoa que interceptar essa chave durante a entrega poderá ler todos os dados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l2q03",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Simétrica",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em uma comunicação simétrica entre duas agências, se 10 agências precisarem conversar em pares secretos distintos, por que o gerenciamento de chaves fica complexo?",
+          "options": [
+            "Porque algoritmos simétricos só funcionam em redes sem fio.",
+            "Porque cada par precisa de uma chave secreta compartilhada distinta.",
+            "Porque a chave pública precisa ser trocada a cada byte enviado."
+          ],
+          "answer": 1,
+          "explanation": "Em criptografia simétrica pura, N participantes exigem N*(N-1)/2 chaves secretas diferentes para manter pares isolados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l2q04",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Simétrica",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cofre de backups do banco, a criptografia simétrica é muito mais lenta que a assimétrica para cifrar arquivos de gigabytes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A criptografia simétrica é ordens de grandeza mais rápida que a assimétrica, sendo a escolha ideal para grandes volumes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l2q05",
+          "type": "mcq5",
+          "topic": "Criptografia",
+          "subtopic": "Simétrica",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Sobre a criptografia simétrica, é correto afirmar que ela:",
+          "options": [
+            "utiliza chaves distintas para cifrar e decifrar, dispensando qualquer segredo compartilhado.",
+            "é utilizada exclusivamente para validar certificados em Autoridades Certificadoras.",
+            "gera um resumo irreversível de tamanho fixo apenas para verificar integridade de arquivos.",
+            "elimina completamente a necessidade de proteger a chave secreta utilizada na operação.",
+            "emprega a mesma chave secreta para cifragem e decifragem, oferecendo alto desempenho."
+          ],
+          "answer": 4,
+          "explanation": "Criptografia simétrica usa uma única chave secreta compartilhada para cifrar e decifrar, com ótimo desempenho para grandes volumes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c1",
+          "level": "prova"
+        },
+        {
+          "id": "u6l2q06",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Assimétrica",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na criptografia assimétrica, para enviar uma mensagem sigilosa a Ana, cifra-se com a chave pública de Ana, e só Ana consegue decifrar com sua chave privada. No envio de remessas para a matriz, a agência cifra com a chave pública da matriz para garantir que só a matriz leia. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Confidencialidade com criptografia assimétrica usa a chave pública do destinatário para cifrar e a chave privada dele para decifrar.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l2q07",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Assimétrica",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No envio de remessas para a matriz, qual chave a matriz NUNCA deve divulgar a ninguém?",
+          "options": [
+            "Sua chave pública.",
+            "O algoritmo utilizado (ex.: RSA).",
+            "Sua chave privada."
+          ],
+          "answer": 2,
+          "explanation": "A chave pública pode e deve ser distribuída livremente; a chave privada deve permanecer sob guarda exclusiva do seu titular.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l2q08",
+          "type": "match",
+          "topic": "Criptografia",
+          "subtopic": "Assimétrica",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os mecanismos criptográficos do envio de remessas ao seu uso típico.",
+          "pairs": [
+            {
+              "left": "Criptografia simétrica (AES)",
+              "right": "Cifrar rapidamente grandes arquivos com chave única"
+            },
+            {
+              "left": "Criptografia assimétrica (RSA)",
+              "right": "Trocar chaves ou cifrar com par pública/privada"
+            },
+            {
+              "left": "Função hash (SHA-256)",
+              "right": "Gerar resumo fixo para checar integridade"
+            }
+          ],
+          "explanation": "Na prática (criptografia híbrida), usa-se assimétrica para trocar chaves ou assinar, simétrica para cifrar os dados e hash para integridade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l2q09",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Hash",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: uma função de hash é unidirecional (não permite reverter para o arquivo original) e gera saída de tamanho fixo. Ao calcular o SHA-256 de um instalador do banco, se um único bit do arquivo for alterado, o hash resultante muda completamente.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O efeito avalanche garante que qualquer alteração mínima nos dados produza um hash totalmente diferente, permitindo detectar corrupção ou adulteração.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l2q10",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Hash",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Um colega pediu para 'descriptografar' o hash SHA-256 de um instalador do banco para recuperar o código original. Por que isso não é possível?",
+          "options": [
+            "Porque funções de hash são unidirecionais e não preservam o conteúdo original.",
+            "Porque o SHA-256 só funciona em imagens JPEG.",
+            "Porque falta apenas informar a chave pública do instalador."
+          ],
+          "answer": 0,
+          "explanation": "Hash não é criptografia reversível: ele gera um resumo de tamanho fixo sem possibilidade matemática de reconstruir a entrada original.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l2q11",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Hash",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ao armazenar senhas de usuários no banco de dados do sistema, por que se grava o hash (com salt) em vez da senha em texto puro ou cifrada reversivelmente?",
+          "options": [
+            "Para diminuir o tamanho do endereço IP do usuário.",
+            "Para que ninguém (nem administradores) consiga ler a senha original, validando apenas pelo hash.",
+            "Para permitir que o usuário receba sua senha antiga por e-mail em texto puro."
+          ],
+          "answer": 1,
+          "explanation": "Guardar hash com salt impede a recuperação da senha original em caso de vazamento do banco; na autenticação, calcula-se o hash da senha digitada e compara-se.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l2q12",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Hash",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "O tamanho da saída de uma função hash como SHA-256 cresce proporcionalmente ao tamanho do arquivo de entrada (um arquivo de 1 GB gera um hash muito maior que um de 1 KB).",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Toda função hash criptográfica gera uma saída de tamanho fixo (ex.: 256 bits no SHA-256), independentemente do tamanho da entrada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l2q13",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Assinatura digital",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: para assinar digitalmente um contrato, calcula-se o hash do documento e cifra-se esse hash com a chave PRIVADA do remetente; o destinatário confere usando a chave PÚBLICA do remetente. No contrato digital do banco, a diretoria assina com sua chave privada e os clientes validam com a chave pública da diretoria. Isso garante autenticidade, integridade e não repúdio.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Como só o titular possui a chave privada, a validação bem-sucedida com a chave pública prova autoria, integridade do documento e não repúdio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l2q14",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Certificado digital",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No contrato digital do banco, como o cliente confia que a chave pública realmente pertence ao banco e não a um impostor?",
+          "options": [
+            "Porque chaves públicas não precisam de nenhuma validação de identidade.",
+            "Porque o cliente digita a chave privada do banco no navegador.",
+            "Por meio de um Certificado Digital assinado por uma Autoridade Certificadora (AC) confiável."
+          ],
+          "answer": 2,
+          "explanation": "O certificado digital (ex.: padrão X.509) associa uma chave pública à identidade do titular, sendo assinado por uma Autoridade Certificadora.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l2q15",
+          "type": "order_code",
+          "topic": "Criptografia",
+          "subtopic": "Assinatura digital",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene as etapas para assinar digitalmente e verificar um contrato do banco.",
+          "lines": [
+            "1. Emissor calcula o hash do contrato",
+            "2. Emissor cifra o hash com sua chave privada (assinatura)",
+            "3. Destinatário recebe o contrato e a assinatura",
+            "4. Destinatário calcula o hash do contrato recebido e decifra a assinatura com a chave pública do emissor",
+            "5. Se os hashes forem iguais, a assinatura é válida"
+          ],
+          "explanation": "Assina-se o resumo (hash) com a chave privada para eficiência e valida-se comparando o hash recalculado com o hash extraído pela chave pública.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l2q16",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "Assinatura digital",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "A assinatura digital tradicional de um contrato do banco (sem cifrar o conteúdo do documento) garante confidencialidade do texto?",
+          "options": [
+            "Não; ela garante autenticidade, integridade e não repúdio, mas o texto continua legível se não for cifrado.",
+            "Sim; qualquer arquivo assinado fica automaticamente ilegível para todos.",
+            "Não; ela garante apenas disponibilidade do servidor web."
+          ],
+          "answer": 0,
+          "explanation": "Assinatura digital prova autoria e integridade; para manter o conteúdo sigiloso, é preciso também cifrar o documento (ex.: com a chave pública do destinatário).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l2q17",
+          "type": "case",
+          "topic": "Criptografia",
+          "subtopic": "Assinatura digital",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Um analista precisa enviar um relatório financeiro garantindo ao destinatário que o arquivo foi realmente emitido por ele e não sofreu alterações no trajeto, sem se preocupar com sigilo. Para isso, ele deve:",
+          "options": [
+            "aplicar assinatura digital utilizando sua chave privada sobre o hash do relatório.",
+            "cifrar o relatório apenas com sua própria chave pública de rede.",
+            "compactar o arquivo em formato ZIP padrão sem senha de proteção.",
+            "enviar o relatório em texto puro sem certificado digital nem resumo hash.",
+            "usar apenas criptografia simétrica com chave pública compartilhada entre todos."
+          ],
+          "answer": 0,
+          "explanation": "Assinar digitalmente com a chave privada do emissor sobre o hash do documento garante autenticidade, integridade e não repúdio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l2q18",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "TLS",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o TLS usa criptografia assimétrica e certificados no handshake inicial para autenticar o servidor e combinar uma chave de sessão, e depois usa criptografia simétrica para trafegar os dados rapidamente. Ao acessar o internet banking via HTTPS, o navegador usa TLS desse modo híbrido.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O TLS combina o melhor dos dois mundos: assimétrica no handshake para autenticação e acordo de chaves, e simétrica na troca de dados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l2q19",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "TLS",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No acesso ao internet banking via HTTPS, o que o navegador verifica no certificado TLS enviado pelo servidor?",
+          "options": [
+            "Apenas se o site usa imagens em formato PNG.",
+            "Se o certificado foi assinado por uma AC confiável, está dentro da validade e corresponde ao domínio acessado.",
+            "Se a senha do usuário tem menos de 4 caracteres."
+          ],
+          "answer": 1,
+          "explanation": "O navegador valida cadeia de confiança (AC), prazo de validade, domínio (SAN/CN) e status de revogação do certificado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l2q20",
+          "type": "quick",
+          "topic": "Criptografia",
+          "subtopic": "TLS",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que o TLS não usa criptografia assimétrica em 100% dos pacotes de dados do internet banking após o handshake?",
+          "options": [
+            "Porque o HTTPS proíbe chaves simétricas.",
+            "Porque criptografia assimétrica não funciona sobre TCP/IP.",
+            "Porque criptografia assimétrica é muito mais lenta e custosa para grandes volumes de tráfego."
+          ],
+          "answer": 2,
+          "explanation": "A criptografia simétrica negociada no handshake permite cifrar o fluxo contínuo da sessão com baixa latência e baixo uso de CPU.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l2q21",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "TLS",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "O protocolo TLS protege exclusivamente a disponibilidade do servidor web contra quedas de energia, não oferecendo confidencialidade nem integridade aos dados em trânsito.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O TLS garante confidencialidade, integridade e autenticação na comunicação em trânsito.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l2q22",
+          "type": "truefalse",
+          "topic": "Criptografia",
+          "subtopic": "Assimétrica",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No envio de remessas para a matriz, se a agência cifrar um arquivo com a chave privada da própria matriz (que ela não possui), a operação falha porque a chave privada é sigilosa.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Quem envia usa a chave pública do destinatário para cifrar; apenas o destinatário detém sua chave privada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l2q23",
+          "type": "mcq5",
+          "topic": "Criptografia",
+          "subtopic": "Certificados e Hash",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre criptografia, funções hash e certificados digitais, todas as afirmações abaixo estão corretas, EXCETO:",
+          "options": [
+            "a função hash gera resumo de tamanho fixo e é unidirecional para verificação de integridade.",
+            "a função hash criptográfica permite descriptografar o resumo para recuperar o texto original.",
+            "a criptografia simétrica usa a mesma chave secreta para cifrar e decifrar grandes volumes.",
+            "o protocolo TLS combina handshake assimétrico com troca simétrica de dados na sessão.",
+            "o certificado digital vincula uma chave pública a uma identidade por meio de Autoridade Certificadora."
+          ],
+          "answer": 1,
+          "explanation": "Funções hash são unidirecionais (mão única), não permitindo reverter o resumo para recuperar os dados originais.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l2q24",
+          "type": "case",
+          "topic": "Criptografia",
+          "subtopic": "Assimétrica e Simétrica",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Dois servidores precisam trocar arquivos grandes pela internet sem terem combinado previamente uma senha secreta. A solução padrão adotada por protocolos como o TLS consiste em:",
+          "options": [
+            "cifrar todos os gigabytes de dados usando exclusivamente criptografia assimétrica RSA.",
+            "enviar os arquivos em texto puro acompanhados apenas de um resumo criptográfico MD5.",
+            "negociar uma chave de sessão via criptografia assimétrica e cifrar os dados com chave simétrica.",
+            "compartilhar a chave privada secreta do servidor com todos os clientes na primeira conexão.",
+            "substituir toda a criptografia por compactação ZIP sem senha no servidor web."
+          ],
+          "answer": 2,
+          "explanation": "A criptografia híbrida usa assimétrica no início para trocar a chave de sessão com segurança e simétrica para cifrar o volume de dados com rapidez.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l2c5",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u6l3",
+      "order": 3,
+      "title": "Controle de acesso e identidade",
+      "concepts": [
+        {
+          "id": "u6l3c1",
+          "title": "Autenticação, Autorização e Auditoria (AAA)",
+          "summary": "Autenticação verifica quem é o usuário; Autorização define o que ele pode fazer após autenticado; Auditoria (Accounting) registra as ações realizadas para rastreabilidade e investigação."
+        },
+        {
+          "id": "u6l3c2",
+          "title": "MFA e RBAC",
+          "summary": "MFA (Autenticação Multifator) exige dois ou mais fatores distintos: algo que você sabe (senha), algo que você tem (token/app) ou algo que você é (biometria). RBAC (Controle de Acesso Baseado em Papéis) atribui permissões a papéis (ex.: Analista, Gerente) e associa usuários a esses papéis."
+        },
+        {
+          "id": "u6l3c3",
+          "title": "IAM e SSO",
+          "summary": "IAM (Identity and Access Management) centraliza o ciclo de vida de identidades, provisionamento e políticas de acesso. SSO (Single Sign-On) permite que o usuário faça login uma única vez e acesse vários sistemas integrados sem redigitar credenciais."
+        },
+        {
+          "id": "u6l3c4",
+          "title": "OAuth 2.0",
+          "summary": "OAuth 2.0 é um framework de autorização delegada: permite que um aplicativo acesse recursos do usuário em outro serviço usando tokens de acesso com escopo limitado, sem que o aplicativo conheça ou armazene a senha do usuário."
+        },
+        {
+          "id": "u6l3c5",
+          "title": "OpenID Connect (OIDC)",
+          "summary": "OpenID Connect (OIDC) é uma camada de identidade/autenticação construída sobre o OAuth 2.0. Além do Access Token, o OIDC emite um ID Token (em formato JWT) com informações verificadas sobre quem é o usuário autenticado."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l3q01",
+          "type": "truefalse",
+          "topic": "Controle de acesso",
+          "subtopic": "AAA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Autenticação responde 'quem é você?'; Autorização responde 'o que você pode fazer?'; Auditoria registra 'o que você fez'. No portal interno do banco, validar login e senha é Autenticação, checar se o usuário pode aprovar crédito é Autorização, e gravar o registro da aprovação no log é Auditoria.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Esses são exatamente os três pilares do modelo AAA (Authentication, Authorization, Accounting/Auditing).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l3q02",
+          "type": "match",
+          "topic": "Controle de acesso",
+          "subtopic": "AAA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe cada etapa do modelo AAA no portal interno do banco à sua pergunta-chave.",
+          "pairs": [
+            {
+              "left": "Autenticação",
+              "right": "Quem está tentando acessar o sistema?"
+            },
+            {
+              "left": "Autorização",
+              "right": "Quais operações essa conta pode executar?"
+            },
+            {
+              "left": "Auditoria",
+              "right": "O que foi feito, por quem e em que horário?"
+            }
+          ],
+          "explanation": "Autenticação confirma identidade, Autorização aplica permissões e Auditoria mantém trilhas de log para conformidade e investigação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l3q03",
+          "type": "quick",
+          "topic": "Controle de acesso",
+          "subtopic": "AAA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No portal interno do banco, um usuário logou corretamente, mas recebeu erro HTTP 403 Forbidden ao tentar abrir a tela de auditoria. Qual etapa bloqueou o acesso?",
+          "options": [
+            "Autorização.",
+            "Criptografia de disco.",
+            "Autenticação."
+          ],
+          "answer": 0,
+          "explanation": "O usuário já foi autenticado (identidade confirmada), mas não tem permissão para aquele recurso — falha de Autorização (403).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l3q04",
+          "type": "truefalse",
+          "topic": "Controle de acesso",
+          "subtopic": "AAA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No portal interno do banco, a etapa de Auditoria (Accounting) dispensa qualquer registro de horários ou ações, servindo apenas para validar a senha inicial.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Auditoria registra eventos, acessos e ações com usuário e timestamp para rastreabilidade e prestação de contas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l3q05",
+          "type": "truefalse",
+          "topic": "Controle de acesso",
+          "subtopic": "MFA e RBAC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: MFA exige pelo menos dois fatores de categorias diferentes (saber, ter, ser). No acesso ao cofre de senhas da equipe, pedir senha (algo que sabe) + código do aplicativo autenticador no celular (algo que tem) configura MFA.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Senha (conhecimento) + token TOTP no celular (posse) pertencem a categorias distintas, formando MFA válido.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l3q06",
+          "type": "quick",
+          "topic": "Controle de acesso",
+          "subtopic": "MFA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No cofre de senhas da equipe, pedir uma senha e depois uma 'pergunta secreta' (nome do primeiro animal) conta como Autenticação Multifator (MFA)?",
+          "options": [
+            "Sim, porque são duas telas diferentes.",
+            "Não, porque ambos são da mesma categoria (algo que você sabe).",
+            "Sim, porque a pergunta secreta é biometria."
+          ],
+          "answer": 1,
+          "explanation": "Dois itens da mesma categoria ('algo que você sabe') não formam MFA verdadeiro; é necessário combinar categorias distintas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l3q07",
+          "type": "quick",
+          "topic": "Controle de acesso",
+          "subtopic": "RBAC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cofre de senhas da equipe, em vez de dar permissões individuais para cada um dos 200 funcionários, o administrador criou os papéis 'Leitor', 'Operador' e 'Auditor'. Qual modelo de controle de acesso foi aplicado?",
+          "options": [
+            "Single Sign-On.",
+            "Anonimização.",
+            "RBAC (Role-Based Access Control)."
+          ],
+          "answer": 2,
+          "explanation": "RBAC agrupa permissões em papéis (roles) alinhados às funções do negócio, simplificando administração e auditoria.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l3q08",
+          "type": "truefalse",
+          "topic": "Controle de acesso",
+          "subtopic": "RBAC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No modelo RBAC, quando um funcionário muda de setor, basta trocar o papel associado à sua conta em vez de revisar dezenas de permissões avulsas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Essa é uma das principais vantagens do RBAC: desacoplar permissões técnicas dos usuários individuais por meio de papéis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l3q09",
+          "type": "mcq5",
+          "topic": "Controle de acesso",
+          "subtopic": "MFA e RBAC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Um sistema corporativo combina a verificação de senha, o uso de token físico USB e a atribuição de permissões de acesso por meio de perfis funcionais como 'Analista' e 'Gerente'. Os dois mecanismos descritos são, respectivamente:",
+          "options": [
+            "SSO e OAuth 2.0.",
+            "SIEM e EDR.",
+            "WAF e DMZ.",
+            "MFA e RBAC.",
+            "DNS e DHCP."
+          ],
+          "answer": 3,
+          "explanation": "Senha + token físico combinam fatores distintos (MFA), e permissões agrupadas em perfis funcionais caracterizam RBAC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c2",
+          "level": "prova"
+        },
+        {
+          "id": "u6l3q10",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "IAM e SSO",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: IAM gerencia todo o ciclo de vida das identidades e acessos; SSO permite que o colaborador autentique-se uma vez e acesse vários sistemas corporativos. Na intranet do banco, o colaborador faz login uma vez pela manhã e abre o RH, o e-mail e o sistema de chamados sem redigitar senha. Isso é SSO.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Single Sign-On (SSO) propaga a sessão autenticada entre múltiplas aplicações confiáveis integradas ao provedor de identidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l3q11",
+          "type": "quick",
+          "topic": "Identidade",
+          "subtopic": "IAM e SSO",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na intranet do banco, um colaborador foi desligado da empresa. Com um IAM centralizado, qual é o ganho imediato de segurança?",
+          "options": [
+            "Revogar a identidade central bloqueia o acesso a todos os sistemas integrados rapidamente.",
+            "O colaborador mantém acesso permanente sem precisar de senha.",
+            "Cada sistema passa a usar uma rede Wi-Fi aberta."
+          ],
+          "answer": 0,
+          "explanation": "Centralizar identidades no IAM evita contas órfãs esquecidas em sistemas isolados quando alguém muda de área ou é desligado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l3q12",
+          "type": "quick",
+          "topic": "Identidade",
+          "subtopic": "IAM e SSO",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Além de comodidade para o usuário, por que o SSO reduz riscos na intranet do banco?",
+          "options": [
+            "Elimina a necessidade de HTTPS nos sistemas internos.",
+            "Diminui a fadiga de senhas (menos senhas fracas anotadas) e centraliza políticas como MFA no provedor de identidade.",
+            "Garante que todos os sistemas compartilhem o mesmo banco de dados financeiro."
+          ],
+          "answer": 1,
+          "explanation": "Com SSO, o usuário protege uma conta principal forte (com MFA) em vez de criar dezenas de senhas fracas repetidas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l3q13",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "IAM e SSO",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na intranet do banco, o uso de SSO significa que todos os usuários têm exatamente as mesmas permissões administrativas em todos os sistemas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. SSO trata da autenticação única; as permissões de cada usuário em cada sistema continuam sendo controladas por autorização (como RBAC).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l3q14",
+          "type": "case",
+          "topic": "Identidade",
+          "subtopic": "IAM e SSO",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma instituição financeira possui 18 sistemas internos com cadastros separados, gerando demora para desativar contas de ex-funcionários e multiplicação de senhas fracas. A solução que centraliza o ciclo de vida das contas e permite login único entre as aplicações é a implantação de:",
+          "options": [
+            "algoritmo de hash MD5 legado sem salt.",
+            "antispam de borda integrado com DMZ.",
+            "cabeamento estruturado metálico categoria 6a.",
+            "blue/green deployment em banco de dados legado.",
+            "IAM integrado com Single Sign-On (SSO)."
+          ],
+          "answer": 4,
+          "explanation": "IAM centraliza provisionamento e desprovisionamento de contas, enquanto o SSO oferece autenticação única e unificada entre os sistemas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l3q15",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: OAuth 2.0 é um protocolo de AUTORIZAÇÃO delegada por tokens com escopo limitado, sem entregar a senha do usuário ao aplicativo terceiro. No aplicativo de finanças pessoais, o cliente autoriza o app a ler apenas seu extrato bancário via OAuth 2.0 sem digitar a senha do banco dentro do app terceiro. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O cliente autentica-se diretamente no servidor de autorização do banco, que emite um Access Token limitado ao escopo consentido.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l3q16",
+          "type": "quick",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No aplicativo de finanças pessoais integrado via OAuth 2.0, o que o token de acesso (Access Token) com escopo 'read:extrato' impede que o app faça?",
+          "options": [
+            "Enviar requisições usando HTTPS.",
+            "Ler o próprio extrato autorizado pelo cliente.",
+            "Executar transferências financeiras fora do escopo autorizado."
+          ],
+          "answer": 2,
+          "explanation": "O escopo (scope) no OAuth 2.0 restringe exatamente quais operações o token pode realizar na API de recursos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l3q17",
+          "type": "order_code",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene o fluxo básico de autorização delegada (Authorization Code) do OAuth 2.0 no aplicativo de finanças pessoais.",
+          "lines": [
+            "1. App redireciona o usuário para o servidor de autorização do banco",
+            "2. Usuário faz login no banco e aprova o escopo solicitado",
+            "3. Banco redireciona de volta com um código de autorização",
+            "4. Backend do app troca o código por um Access Token",
+            "5. App usa o Access Token para consultar a API de extrato"
+          ],
+          "explanation": "No fluxo Authorization Code, o usuário consente no servidor de autorização, o app recebe um código temporário e o backend troca pelo Access Token.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l3q18",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No OAuth 2.0, o aplicativo terceiro precisa armazenar a senha do usuário em texto puro para poder renovar o acesso à API.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O OAuth 2.0 existe justamente para evitar o compartilhamento de senhas com terceiros, usando Access Tokens e Refresh Tokens.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l3q19",
+          "type": "mcq5",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "O framework padrão de mercado projetado especificamente para autorização delegada, permitindo que aplicações obtenham acesso limitado a recursos HTTP mediante tokens sem receber a senha do usuário, é o:",
+          "options": [
+            "OAuth 2.0.",
+            "IPsec.",
+            "SNMPv3.",
+            "WPA3.",
+            "SMTP."
+          ],
+          "answer": 0,
+          "explanation": "OAuth 2.0 é o padrão de autorização delegada por tokens com escopos limitados. Os demais são protocolos de rede, gerência, Wi-Fi e e-mail.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l3q20",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "OIDC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: OAuth 2.0 cuida apenas de autorização; OpenID Connect (OIDC) adiciona a camada de autenticação/identidade em cima do OAuth 2.0, entregando um ID Token (JWT). No portal de parceiros do banco, usar 'Entrar com conta corporativa' recebendo nome e e-mail verificados no ID Token usa OIDC.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. OIDC estende o OAuth 2.0 justamente para autenticar o usuário e fornecer claims de identidade padronizadas no ID Token (JWT).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l3q21",
+          "type": "quick",
+          "topic": "Identidade",
+          "subtopic": "OIDC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No portal de parceiros do banco, qual token emitido pelo OpenID Connect (OIDC) traz as informações de identidade do usuário autenticado em formato JWT?",
+          "options": [
+            "ID Token.",
+            "Dockerfile.",
+            "Salt Token."
+          ],
+          "answer": 0,
+          "explanation": "Enquanto o OAuth 2.0 emite o Access Token para chamar APIs, o OIDC adiciona o ID Token (JWT assinado) com a identidade do usuário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l3q22",
+          "type": "match",
+          "topic": "Identidade",
+          "subtopic": "OAuth 2.0 e OIDC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os padrões de identidade usados no portal de parceiros do banco.",
+          "pairs": [
+            {
+              "left": "OAuth 2.0",
+              "right": "Autorização delegada para acessar APIs via Access Token"
+            },
+            {
+              "left": "OpenID Connect (OIDC)",
+              "right": "Camada de autenticação sobre OAuth 2.0 com ID Token"
+            },
+            {
+              "left": "JWT (ID Token)",
+              "right": "Token assinado contendo claims de identidade do usuário"
+            }
+          ],
+          "explanation": "OAuth 2.0 autoriza acesso a recursos; OIDC autentica quem é o usuário usando ID Tokens em formato JWT.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l3q23",
+          "type": "truefalse",
+          "topic": "Identidade",
+          "subtopic": "OIDC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No portal de parceiros, o OpenID Connect (OIDC) é incompatível com o OAuth 2.0 e exige substituir completamente a infraestrutura de tokens.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O OIDC é construído diretamente como uma camada fina sobre o OAuth 2.0.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l3q24",
+          "type": "mcq5",
+          "topic": "Identidade",
+          "subtopic": "OIDC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ao implementar autenticação federada ('Entrar com...') sobre o fluxo do OAuth 2.0, o protocolo que padroniza a emissão de um ID Token em formato JWT contendo a identidade do usuário é o:",
+          "options": [
+            "SNMP.",
+            "OpenID Connect (OIDC).",
+            "IMAP.",
+            "BGP.",
+            "DHCP."
+          ],
+          "answer": 1,
+          "explanation": "O OpenID Connect (OIDC) é a camada de autenticação sobre o OAuth 2.0 que entrega o ID Token (JWT) com a identidade verificada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l3c5",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u6l4",
+      "order": 4,
+      "title": "Proteção de redes e ataques",
+      "concepts": [
+        {
+          "id": "u6l4c1",
+          "title": "Firewall, DMZ, Proxy e NAC",
+          "summary": "Firewall filtra tráfego por regras de rede/estado; DMZ (zona desmilitarizada) isola servidores expostos à internet da rede interna; Proxy intermedia conexões e aplica políticas; NAC (Network Access Control) valida a postura do dispositivo antes de liberá-lo na rede."
+        },
+        {
+          "id": "u6l4c2",
+          "title": "WAF, UTM, IDS, IPS e monitoramento de tráfego",
+          "summary": "WAF protege aplicações web/HTTP (ex.: SQL Injection, XSS); UTM unifica várias funções de segurança em um equipamento; IDS apenas detecta e alerta sobre intrusões (passivo); IPS detecta e bloqueia ativamente o tráfego malicioso em linha."
+        },
+        {
+          "id": "u6l4c3",
+          "title": "Segurança em redes sem fio (EAP, WPA, WPA2 e WPA3)",
+          "summary": "WPA substituiu o frágil WEP; WPA2 consolidou o padrão AES-CCMP; WPA3 trouxe proteção reforçada contra ataques de dicionário offline (SAE) e sigilo avançado. EAP permite autenticação robusta (802.1X) com servidor RADIUS em redes corporativas."
+        },
+        {
+          "id": "u6l4c4",
+          "title": "VPN, VPN-SSL e ZTNA",
+          "summary": "VPN cria túneis criptografados sobre redes públicas (IPsec ou VPN-SSL via navegador/TLS). Enquanto VPN tradicional costuma dar acesso amplo à sub-rede, ZTNA (Zero Trust Network Access) concede acesso granular apenas às aplicações autorizadas após verificar identidade e dispositivo."
+        },
+        {
+          "id": "u6l4c5",
+          "title": "Malware, antivírus e antispam",
+          "summary": "Malwares incluem vírus, worms (autopropagáveis), trojans (disfarçados de programas legítimos), ransomware (sequestro/cifragem de dados) e backdoors (portas ocultas de acesso). Antivírus/antimalware e antispam protegem endpoints e caixas de e-mail contra essas ameaças."
+        },
+        {
+          "id": "u6l4c6",
+          "title": "Ataques de rede: DoS, DDoS, IP Spoofing e Buffer Overflow",
+          "summary": "DoS/DDoS sobrecarregam recursos para derrubar a disponibilidade (DDoS usa múltiplas origens/botnets). IP Spoofing falsifica o endereço IP de origem nos pacotes. Buffer Overflow grava dados além do limite do buffer em memória, podendo executar código arbitrário."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l4q01",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "DMZ e Firewall",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a DMZ fica entre a rede externa (internet) e a rede interna protegida, hospedando servidores públicos (como servidor web) para que, se invadidos, não deem acesso direto ao banco interno. Na topologia da matriz, o portal público fica na DMZ e o banco de dados na rede interna. Isso segue a boa prática.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Isolar serviços expostos na DMZ contém o raio de ação caso um servidor público seja comprometido.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q02",
+          "type": "match",
+          "topic": "Proteção de redes",
+          "subtopic": "Controles de rede",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os elementos de proteção da topologia da matriz às suas funções.",
+          "pairs": [
+            {
+              "left": "Firewall",
+              "right": "Filtra pacotes e conexões por regras entre zonas"
+            },
+            {
+              "left": "DMZ",
+              "right": "Sub-rede isolada para servidores acessíveis da internet"
+            },
+            {
+              "left": "Proxy",
+              "right": "Intermedia requisições de usuários controlando acesso e cache"
+            },
+            {
+              "left": "NAC",
+              "right": "Verifica conformidade do dispositivo antes de entrar na rede"
+            }
+          ],
+          "explanation": "Cada controle atua num ponto: firewall separa zonas, DMZ isola serviços públicos, proxy intermedia tráfego de saída/entrada e NAC valida endpoints.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l4q03",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "NAC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Um notebook pessoal sem antivírus atualizado foi plugado na tomada de rede da matriz. Qual solução bloqueia esse dispositivo ou o joga numa VLAN de quarentena?",
+          "options": [
+            "NAC (Network Access Control).",
+            "Servidor DNS recursivo.",
+            "Criptografia simétrica AES."
+          ],
+          "answer": 0,
+          "explanation": "O NAC autentica e avalia a conformidade (antivírus, patches) do equipamento antes de conceder acesso à rede corporativa.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q04",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "WAF, IDS e IPS",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: IDS (Intrusion Detection System) detecta e gera alertas sem bloquear o tráfego; IPS (Intrusion Prevention System) atua em linha e pode bloquear o ataque automaticamente. No datacenter do banco, o equipamento que apenas envia alertas ao SOC sem derrubar pacotes é um IDS.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. IDS é passivo (monitora e alerta); IPS é ativo em linha (detecta e bloqueia/descarta pacotes maliciosos).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q05",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "WAF",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No datacenter do banco, um atacante enviou uma tentativa de SQL Injection dentro de um formulário HTTPS na porta 443. Qual controle inspeciona a camada HTTP/aplicação para bloquear esse ataque?",
+          "options": [
+            "Roteador BGP.",
+            "WAF (Web Application Firewall).",
+            "Cabeamento categoria 6a."
+          ],
+          "answer": 1,
+          "explanation": "Firewalls tradicionais de rede filtram portas/IPs (liberando a 443), enquanto o WAF analisa requisições HTTP/HTTPS buscando ataques web como SQLi e XSS.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q06",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "UTM e IPS",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em uma agência pequena do banco, a equipe instalou um único appliance que combina firewall, IPS, antivírus de borda e filtro web. Como é chamado esse tipo de equipamento?",
+          "options": [
+            "Servidor DHCP.",
+            "Switch não gerenciável.",
+            "UTM (Unified Threat Management)."
+          ],
+          "answer": 2,
+          "explanation": "UTM (Gerenciamento Unificado de Ameaças) consolida múltiplas funções de segurança de rede em um único equipamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l4q07",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "Wi-Fi",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na segurança Wi-Fi, WEP é obsoleto; WPA2 usa AES-CCMP; WPA3 reforça a troca de chaves contra ataques de dicionário offline; EAP permite autenticação individual corporativa (802.1X). Na rede sem fio das agências, usar WPA3-Enterprise com EAP evita compartilhar uma única senha fixa entre todos os funcionários.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. No modo Enterprise com EAP/802.1X, cada usuário autentica-se com credenciais individuais ou certificados em vez de uma PSK compartilhada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q08",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "Wi-Fi",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na auditoria das redes Wi-Fi das agências, qual padrão oferece maior proteção contra ataques de dicionário offline na autenticação por senha?",
+          "options": [
+            "WPA3.",
+            "WPA2 com TKIP.",
+            "WEP com chave estática."
+          ],
+          "answer": 0,
+          "explanation": "O WPA3 substitui o handshake PSK vulnerável a captura offline pelo protocolo SAE (Simultaneous Authentication of Equals), bloqueando ataques de dicionário offline.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q09",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "Wi-Fi",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na rede Wi-Fi das agências, o padrão EAP é um protocolo de cabeamento de fibra óptica monomodo, sem relação com autenticação em redes sem fio.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. EAP (Extensible Authentication Protocol) é o framework de autenticação usado com IEEE 802.1X em redes com fio e Wi-Fi Enterprise.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q10",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "VPN e ZTNA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: VPN-SSL estabelece túnel seguro via TLS (muitas vezes pelo navegador, sem cliente pesado), enquanto ZTNA libera acesso granular apenas a aplicações específicas após validar identidade e dispositivo. No trabalho remoto do banco, migrar de VPN ampla para ZTNA impede que um usuário remoto enxergue toda a rede interna.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. ZTNA aplica o princípio de menor privilégio por aplicação, evitando movimento lateral pela sub-rede interna.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q11",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "VPN e ZTNA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual é a principal diferença entre uma VPN corporativa tradicional e o modelo ZTNA no trabalho remoto?",
+          "options": [
+            "A VPN-SSL não usa criptografia; o ZTNA envia tudo em texto aberto.",
+            "A VPN tradicional costuma colocar o usuário dentro da rede inteira; o ZTNA concede acesso apenas às aplicações autorizadas.",
+            "O ZTNA exige que o usuário trabalhe presencialmente no datacenter."
+          ],
+          "answer": 1,
+          "explanation": "VPN tradicional opera no nível de rede (acesso amplo após login), ao passo que ZTNA opera por aplicação com verificação contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l4q12",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "Malware",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Ransomware cifra arquivos e exige resgate; Worm se propaga pela rede sozinho; Trojan (cavalo de troia) se disfarça de software legítimo; Backdoor abre acesso oculto contornando a autenticação. Se um programa falso de calculadora instala acesso remoto oculto no PC do analista, há Trojan e Backdoor.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O disfarce legítimo caracteriza o Trojan, e o acesso remoto oculto caracteriza o Backdoor.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q13",
+          "type": "match",
+          "topic": "Proteção de redes",
+          "subtopic": "Malware",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os tipos de malware identificados no laboratório de segurança do banco.",
+          "pairs": [
+            {
+              "left": "Ransomware",
+              "right": "Cifra dados da vítima e cobra resgate pela chave"
+            },
+            {
+              "left": "Worm",
+              "right": "Propaga-se automaticamente pela rede sem hospedeiro"
+            },
+            {
+              "left": "Trojan",
+              "right": "Disfarça-se de programa útil para executar ação maliciosa"
+            },
+            {
+              "left": "Backdoor",
+              "right": "Permite retorno oculto contornando a autenticação normal"
+            }
+          ],
+          "explanation": "Cada malware tem comportamento característico: ransomware sequestra dados, worm se auto-replica na rede, trojan engana o usuário e backdoor mantém acesso secreto.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l4q14",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "Antispam",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Por que o filtro antispam é considerado uma defesa importante contra ransomware e phishing no banco?",
+          "options": [
+            "Porque aumenta a velocidade do protocolo WPA3.",
+            "Porque substitui o firewall e o backup offline.",
+            "Porque barra e-mails maliciosos com anexos infectados e links falsos antes que cheguem aos usuários."
+          ],
+          "answer": 2,
+          "explanation": "Grande parte das infecções corporativas começa por e-mail (phishing/anexos); o antispam reduz a superfície de ataque na caixa de entrada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q15",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "DoS e DDoS",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: DoS (Denial of Service) derruba a disponibilidade usando uma origem; DDoS (Distributed DoS) usa milhares de máquinas comprometidas (botnet) ao mesmo tempo. Quando o portal do banco fica fora do ar por enxurrada de tráfego vinda de 50 mil IPs diferentes, trata-se de DDoS.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Ataque distribuído a partir de múltiplas origens simultâneas visando esgotar banda, conexões ou CPU é um DDoS.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c6",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l4q16",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "Ataques",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No portal do banco, um atacante enviou pacotes com endereço IP de origem falsificado para simular que vinham de um servidor confiável. Qual ataque é esse?",
+          "options": [
+            "IP Spoofing.",
+            "Ransomware.",
+            "Shift-left."
+          ],
+          "answer": 0,
+          "explanation": "IP Spoofing consiste em forjar o endereço IP de origem no cabeçalho do pacote para mascarar identidade ou explorar confiança baseada em IP.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c6",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q17",
+          "type": "case",
+          "topic": "Proteção de redes",
+          "subtopic": "Proteção de redes",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma empresa deseja posicionar seu servidor web acessível ao público de forma isolada da rede interna corporativa e, ao mesmo tempo, contar com um equipamento em linha capaz de bloquear automaticamente pacotes maliciosos detectados por assinaturas. Os recursos indicados são, respectivamente:",
+          "options": [
+            "NAC e IDS.",
+            "VPN-SSL e antispam.",
+            "DMZ e IPS.",
+            "Proxy reverso e WEP.",
+            "Ransomware e WAF."
+          ],
+          "answer": 2,
+          "explanation": "A DMZ isola servidores expostos da rede interna, e o IPS atua em linha bloqueando automaticamente intrusões (ao contrário do IDS, que só alerta).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c2",
+          "level": "prova"
+        },
+        {
+          "id": "u6l4q18",
+          "type": "mcq5",
+          "topic": "Proteção de redes",
+          "subtopic": "Wi-Fi",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre a segurança em redes sem fio corporativas, todas as afirmações abaixo estão corretas, EXCETO:",
+          "options": [
+            "o padrão WPA2 utiliza criptografia forte baseada em AES-CCMP na camada sem fio.",
+            "o uso de credenciais individuais em modo Enterprise melhora muito a rastreabilidade.",
+            "o padrão WPA3 reforça a proteção contra ataques de dicionário offline com SAE.",
+            "o protocolo WEP é recomendado atualmente como padrão mais seguro que o WPA3.",
+            "o protocolo EAP permite autenticação individual de usuários corporativos via 802.1X."
+          ],
+          "answer": 3,
+          "explanation": "O WEP possui falhas criptográficas graves conhecidas há décadas e é obsoleto/inseguro, jamais sendo mais seguro que WPA2 ou WPA3.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l4q19",
+          "type": "case",
+          "topic": "Proteção de redes",
+          "subtopic": "VPN e ZTNA",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Após um incidente em que um notebook remoto infectado se conectou via VPN tradicional e alcançou diversos servidores da rede interna, a equipe decidiu adotar uma solução em que o usuário remoto recebe acesso apenas à aplicação específica autorizada, mediante verificação contínua de identidade e postura do dispositivo. Essa abordagem denomina-se:",
+          "options": [
+            "WEP compartilhado.",
+            "IP Spoofing.",
+            "Buffer Overflow.",
+            "IDS passivo.",
+            "ZTNA (Zero Trust Network Access)."
+          ],
+          "answer": 4,
+          "explanation": "ZTNA substitui o acesso amplo à rede da VPN tradicional por acesso granular por aplicação com base em identidade e postura do dispositivo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l4q20",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "Proxy",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na topologia da matriz, o Proxy de saída pode inspecionar URLs acessadas pelos funcionários e bloquear domínios maliciosos conhecidos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O proxy intermedia requisições HTTP/HTTPS dos usuários, aplicando filtragem de conteúdo, cache e registro de logs.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q21",
+          "type": "mcq5",
+          "topic": "Proteção de redes",
+          "subtopic": "Firewall e NAC",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "O controle de segurança responsável por verificar a postura de conformidade de um dispositivo (como antivírus ativo e sistema atualizado) antes de liberar seu acesso à rede corporativa é o:",
+          "options": [
+            "NAC (Network Access Control).",
+            "WAF (Web Application Firewall).",
+            "DDoS (Distributed Denial of Service).",
+            "DNS (Domain Name System).",
+            "SMTP (Simple Mail Transfer Protocol)."
+          ],
+          "answer": 0,
+          "explanation": "O NAC avalia identidade e conformidade do endpoint antes de autorizar a conexão na rede.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c1",
+          "level": "prova"
+        },
+        {
+          "id": "u6l4q22",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "IDS e IPS",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No datacenter do banco, um IDS passivo bloqueia automaticamente todos os pacotes de ataque antes que cheguem ao servidor.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Quem bloqueia ativamente em linha é o IPS; o IDS apenas detecta e gera alertas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q23",
+          "type": "match",
+          "topic": "Proteção de redes",
+          "subtopic": "Wi-Fi",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os padrões de segurança sem fio das agências às suas características.",
+          "pairs": [
+            {
+              "left": "WEP",
+              "right": "Padrão legado e frágil, não deve ser usado"
+            },
+            {
+              "left": "WPA2",
+              "right": "Consolidou criptografia AES-CCMP em redes Wi-Fi"
+            },
+            {
+              "left": "WPA3",
+              "right": "Protege contra ataques de dicionário offline com SAE"
+            }
+          ],
+          "explanation": "WEP é obsoleto; WPA2 trouxe AES-CCMP; WPA3 aprimorou a troca de chaves contra ataques offline.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l4q24",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "VPN-SSL",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No trabalho remoto do banco, qual vantagem prática da VPN-SSL em relação à VPN IPsec tradicional para acesso via navegador?",
+          "options": [
+            "Envia todas as senhas sem nenhuma criptografia.",
+            "Usa TLS na porta 443, atravessando firewalls de hotéis e redes externas com facilidade.",
+            "Dispensa autenticação de usuário."
+          ],
+          "answer": 1,
+          "explanation": "VPN-SSL utiliza TLS sobre TCP/443, facilitando o acesso remoto seguro sem exigir regras especiais em redes de terceiros.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q25",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "ZTNA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No trabalho remoto do banco, o modelo ZTNA concede acesso irrestrito a toda a sub-rede interna assim que o usuário conecta.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. ZTNA concede acesso granular somente às aplicações autorizadas para aquele usuário e dispositivo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q26",
+          "type": "truefalse",
+          "topic": "Proteção de redes",
+          "subtopic": "Malware",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No laboratório de segurança, um Worm precisa que o usuário clique num arquivo executável hospedeiro para se replicar, nunca se propagando sozinho pela rede.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Ao contrário do vírus clássico, o worm é autônomo e se propaga automaticamente pela rede explorando vulnerabilidades.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l4q27",
+          "type": "quick",
+          "topic": "Proteção de redes",
+          "subtopic": "Buffer Overflow",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No portal do banco, um programa em C grava 500 bytes em um vetor de 100 bytes sem checar o limite, sobrescrevendo memória vizinha. Qual falha é essa?",
+          "options": [
+            "Antispam.",
+            "IP Spoofing.",
+            "Buffer Overflow."
+          ],
+          "answer": 2,
+          "explanation": "Buffer Overflow ocorre quando dados excedem a capacidade alocada de um buffer em memória, podendo corromper dados ou executar código arbitrário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c6",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l4q28",
+          "type": "match",
+          "topic": "Proteção de redes",
+          "subtopic": "Ataques",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os ataques de rede às suas definições no portal do banco.",
+          "pairs": [
+            {
+              "left": "DDoS",
+              "right": "Saturação de serviço por múltiplas origens simultâneas"
+            },
+            {
+              "left": "IP Spoofing",
+              "right": "Falsificação do endereço IP de origem nos pacotes"
+            },
+            {
+              "left": "Buffer Overflow",
+              "right": "Escrita além do limite de memória alocada"
+            }
+          ],
+          "explanation": "DDoS visa indisponibilidade distribuída; IP Spoofing forja origem; Buffer Overflow explora falta de checagem de limites em memória.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l4c6",
+          "level": "praticar",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "u6l5",
+      "order": 5,
+      "title": "Monitoramento e resposta a incidentes",
+      "concepts": [
+        {
+          "id": "u6l5c1",
+          "title": "SOC, SIEM e correlação de logs",
+          "summary": "O SOC (Security Operations Center) monitora e responde a ameaças 24x7. O SIEM centraliza logs de firewalls, servidores e aplicações, aplicando regras de correlação para detectar padrões suspeitos que passariam despercebidos em logs isolados."
+        },
+        {
+          "id": "u6l5c2",
+          "title": "EDR e segurança de endpoints",
+          "summary": "EDR (Endpoint Detection and Response) monitora continuamente processos, memória e comportamento em estações e servidores. Além de detectar ameaças avançadas sem assinatura fixa, permite isolar remotamente um host comprometido."
+        },
+        {
+          "id": "u6l5c3",
+          "title": "Gestão de incidentes — ABNT NBR ISO/IEC 27035-1:2023",
+          "summary": "A ISO/IEC 27035-1:2023 apresenta princípios e fases para gestão de incidentes de segurança: planejar e preparar, detectar e relatar, avaliar e decidir, responder (conter, erradicar, recuperar) e aprender lições."
+        },
+        {
+          "id": "u6l5c4",
+          "title": "Gestão de incidentes — NIST SP 800-61 Rev. 3",
+          "summary": "O NIST SP 800-61 Rev. 3 integra a gestão de incidentes de cibersegurança às funções do Cybersecurity Framework (CSF) 2.0: Governar (Govern), Identificar (Identify), Proteger (Protect), Detectar (Detect), Responder (Respond) e Recuperar (Recover)."
+        },
+        {
+          "id": "u6l5c5",
+          "title": "Segurança de APIs e web — OWASP Top 10:2021",
+          "summary": "O OWASP Top 10:2021 lista os riscos mais críticos em aplicações web e APIs, com destaque para Quebra de Controle de Acesso (A01, #1), Falhas Criptográficas (A02), Injeção (A03) e Falhas de Identificação e Autenticação (A07)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l5q01",
+          "type": "truefalse",
+          "topic": "Monitoramento",
+          "subtopic": "SOC e SIEM",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o SIEM coleta logs de múltiplas fontes e correlaciona eventos para gerar alertas acionáveis no SOC. No SOC do banco, o SIEM cruzou 50 falhas de login no AD seguidas de um login bem-sucedido às 3h da manhã e gerou alerta crítico. Isso exemplifica correlação de logs.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Correlacionar eventos de origens distintas no tempo permite identificar ataques em andamento que eventos isolados não revelariam.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l5q02",
+          "type": "quick",
+          "topic": "Monitoramento",
+          "subtopic": "SOC e SIEM",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No SOC do banco, qual é o papel principal da plataforma SIEM?",
+          "options": [
+            "Centralizar, normalizar e correlacionar logs para detecção de ameaças e conformidade.",
+            "Substituir todos os desenvolvedores de software.",
+            "Criptografar cabos de fibra óptica."
+          ],
+          "answer": 0,
+          "explanation": "O SIEM consolida logs heterogêneos, aplica correlação e alimenta o time do SOC com alertas e trilhas de investigação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l5q03",
+          "type": "quick",
+          "topic": "Monitoramento",
+          "subtopic": "SOC e SIEM",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que o SIEM do banco normaliza formatos diferentes de logs (firewall, Linux, aplicação web) antes de correlacionar?",
+          "options": [
+            "Para apagar os logs originais em menos de 1 segundo.",
+            "Para que campos como IP de origem, usuário e timestamp possam ser comparados de forma uniforme nas regras.",
+            "Para transformar arquivos JSON em imagens."
+          ],
+          "answer": 1,
+          "explanation": "Sem normalização, cada fornecedor usa nomes de campos diferentes, dificultando regras de correlação cruzada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l5q04",
+          "type": "truefalse",
+          "topic": "Monitoramento",
+          "subtopic": "SOC e SIEM",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No SOC do banco, a correlação de logs analisa apenas uma linha de log isolada por vez, sem relacionar eventos de sistemas diferentes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A essência da correlação no SIEM é justamente relacionar múltiplos eventos no tempo e entre diferentes fontes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l5q05",
+          "type": "mcq5",
+          "topic": "Monitoramento",
+          "subtopic": "SOC e SIEM",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Em operações de cibersegurança, a solução responsável por coletar, normalizar e correlacionar logs e eventos de segurança provenientes de diversos ativos da rede é denominada:",
+          "options": [
+            "WAF.",
+            "SIEM.",
+            "RBAC.",
+            "VPN-SSL.",
+            "OIDC."
+          ],
+          "answer": 1,
+          "explanation": "SIEM (Security Information and Event Management) centraliza e correlaciona eventos e logs para o SOC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c1",
+          "level": "prova"
+        },
+        {
+          "id": "u6l5q06",
+          "type": "truefalse",
+          "topic": "Monitoramento",
+          "subtopic": "EDR",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: EDR monitora comportamento em tempo real nos endpoints e permite ações de resposta como isolar a máquina comprometida da rede. Na estação de trabalho do caixa infectada por script suspeito, o analista usou o EDR para isolar o host em segundos. Isso é função típica do EDR.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Além de telemetria comportamental, o EDR oferece contenção rápida (isolamento de host, encerramento de processos) diretamente no endpoint.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l5q07",
+          "type": "quick",
+          "topic": "Monitoramento",
+          "subtopic": "EDR",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na estação de trabalho do caixa, qual vantagem o EDR traz em relação a um antivírus tradicional baseado apenas em assinaturas conhecidas?",
+          "options": [
+            "Substitui a necessidade de senhas de usuários.",
+            "Dispensa o sistema operacional da máquina.",
+            "Detecta comportamentos suspeitos em execução (como ataques sem arquivo) e auxilia na investigação e contenção."
+          ],
+          "answer": 2,
+          "explanation": "O EDR analisa telemetria contínua de processos, rede e registro, identificando técnicas anômalas mesmo sem assinatura prévia.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l5q08",
+          "type": "quick",
+          "topic": "Monitoramento",
+          "subtopic": "EDR",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Quando o EDR isola uma estação de trabalho do caixa comprometida, qual é o objetivo imediato?",
+          "options": [
+            "Impedir movimentação lateral e exfiltração mantendo acesso de gestão do SOC para investigar.",
+            "Formatar o servidor de banco de dados central.",
+            "Desativar o HTTPS de toda a empresa."
+          ],
+          "answer": 0,
+          "explanation": "O isolamento de rede no EDR corta comunicações comuns da máquina para conter o ataque, preservando canal seguro com o console de resposta.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l5q09",
+          "type": "truefalse",
+          "topic": "Monitoramento",
+          "subtopic": "EDR",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na estação de trabalho do caixa, o EDR atua exclusivamente na borda da internet como roteador BGP, não instalando agente nem monitorando processos do endpoint.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. EDR (Endpoint Detection and Response) opera exatamente nos endpoints (estações e servidores).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l5q10",
+          "type": "truefalse",
+          "topic": "Incidentes",
+          "subtopic": "ISO 27035",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a ABNT NBR ISO/IEC 27035-1:2023 organiza a gestão de incidentes desde o planejamento e preparação até detecção/relato, avaliação/decisão, resposta e lições aprendidas. Após conter um incidente no banco, a equipe documentou o que falhou para melhorar controles futuros. Isso corresponde à fase de lições aprendidas da 27035-1:2023.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Registrar lições aprendidas fecha o ciclo da ISO/IEC 27035-1:2023 para aprimorar a preparação e reduzir recorrências.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l5q11",
+          "type": "order_code",
+          "topic": "Incidentes",
+          "subtopic": "ISO 27035",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene o fluxo lógico de gestão de incidentes conforme a ABNT NBR ISO/IEC 27035-1:2023 no time de resposta do banco.",
+          "lines": [
+            "1. Planejar e preparar (política, equipe e planos)",
+            "2. Detectar e relatar eventos de segurança",
+            "3. Avaliar o evento e decidir se é incidente",
+            "4. Responder (conter, erradicar e recuperar)",
+            "5. Aprender lições e atualizar controles"
+          ],
+          "explanation": "A ISO/IEC 27035-1:2023 estrutura a gestão em preparação, detecção/relato, avaliação/decisão, resposta e aprendizado contínuo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l5q12",
+          "type": "quick",
+          "topic": "Incidentes",
+          "subtopic": "ISO 27035",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na ABNT NBR ISO/IEC 27035-1:2023, qual a diferença entre um 'evento de segurança' e um 'incidente de segurança'?",
+          "options": [
+            "Evento só acontece em hardware; incidente só acontece em papel.",
+            "Todo incidente parte de um ou mais eventos, mas só vira incidente quando há probabilidade significativa de comprometer operações ou segurança.",
+            "Não há nenhuma diferença; os termos são sinônimos absolutos."
+          ],
+          "answer": 1,
+          "explanation": "Na avaliação e decisão, nem todo evento anômalo se confirma como incidente relevante que exige resposta formal.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l5q13",
+          "type": "mcq5",
+          "topic": "Incidentes",
+          "subtopic": "ISO 27035",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "De acordo com os princípios da ABNT NBR ISO/IEC 27035-1:2023, após a contenção e recuperação de um incidente de segurança da informação, a etapa fundamental para retroalimentar a preparação e evitar recorrência é:",
+          "options": [
+            "a exclusão definitiva e imediata de todos os logs de auditoria.",
+            "a suspensão completa do processo corporativo de gestão de riscos.",
+            "a análise pós-incidente e o registro de lições aprendidas.",
+            "a substituição imediata de todas as senhas por chaves públicas.",
+            "o desligamento permanente da equipe dedicada de resposta (CSIRT)."
+          ],
+          "answer": 2,
+          "explanation": "As lições aprendidas permitem revisar políticas, controles, playbooks e treinamentos com base na experiência real do incidente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l5q14",
+          "type": "truefalse",
+          "topic": "Incidentes",
+          "subtopic": "NIST SP 800-61 Rev. 3",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o NIST SP 800-61 Rev. 3 alinha a gestão de incidentes às seis funções do Cybersecurity Framework (CSF) 2.0: Governar, Identificar, Proteger, Detectar, Responder e Recuperar. No plano do banco atualizado para a Rev. 3, governança e gestão de riscos fazem parte contínua do ciclo de incidentes. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Na Rev. 3, o NIST integrou a resposta a incidentes diretamente às funções do CSF 2.0, dando destaque à função transversal Governar.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l5q15",
+          "type": "match",
+          "topic": "Incidentes",
+          "subtopic": "NIST SP 800-61 Rev. 3",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe funções do CSF 2.0 aplicadas à gestão de incidentes no NIST SP 800-61 Rev. 3.",
+          "pairs": [
+            {
+              "left": "Governar",
+              "right": "Definir papéis, políticas e estratégia de resposta"
+            },
+            {
+              "left": "Detectar",
+              "right": "Identificar anomalias e confirmar possíveis incidentes"
+            },
+            {
+              "left": "Responder",
+              "right": "Conter, analisar e mitigar o incidente em curso"
+            },
+            {
+              "left": "Recuperar",
+              "right": "Restaurar sistemas e serviços afetados com segurança"
+            }
+          ],
+          "explanation": "O NIST SP 800-61 Rev. 3 organiza recomendações de resposta a incidentes dentro das funções do CSF 2.0.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l5q16",
+          "type": "quick",
+          "topic": "Incidentes",
+          "subtopic": "NIST SP 800-61 Rev. 3",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No plano de incidentes do banco alinhado ao NIST SP 800-61 Rev. 3, qual função adicionada pelo CSF 2.0 orienta prioridades, papéis e tomada de decisão em todas as demais?",
+          "options": [
+            "Compilar.",
+            "Criptografar.",
+            "Governar (Govern)."
+          ],
+          "answer": 2,
+          "explanation": "Governar (Govern) é a função transversal do CSF 2.0 incorporada pelo NIST SP 800-61 Rev. 3 para guiar políticas, papéis e gestão de riscos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l5q17",
+          "type": "mcq5",
+          "topic": "Incidentes",
+          "subtopic": "NIST SP 800-61 Rev. 3",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "O guia NIST SP 800-61 Rev. 3 estrutura as recomendações de gestão de incidentes de segurança cibernética em alinhamento direto com as funções do Cybersecurity Framework (CSF) 2.0, que são:",
+          "options": [
+            "Filtrar, Bloquear, Alertar, Isolar e Descartar.",
+            "Cifrar, Assinar, Hashear, Autenticar e Auditar.",
+            "Planejar, Codificar, Compilar, Testar e Implantar.",
+            "Governar, Identificar, Proteger, Detectar, Responder e Recuperar.",
+            "Coletar, Anonimizar, Pseudonimizar, Reter e Eliminar."
+          ],
+          "answer": 3,
+          "explanation": "As seis funções do NIST CSF 2.0 adotadas pelo NIST SP 800-61 Rev. 3 são Governar, Identificar, Proteger, Detectar, Responder e Recuperar.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l5q18",
+          "type": "truefalse",
+          "topic": "Segurança de APIs e Web",
+          "subtopic": "OWASP Top 10:2021",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no OWASP Top 10:2021, a categoria #1 é Quebra de Controle de Acesso (Broken Access Control), como quando um usuário troca o ID na URL (/api/conta/102) e lê dados de outro cliente. Validar autorização no servidor a cada requisição corrige essa falha.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Confiar apenas no ID enviado pelo cliente sem checar se o usuário autenticado é dono do recurso é um exemplo clássico de Broken Access Control.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l5q19",
+          "type": "quick",
+          "topic": "Segurança de APIs e Web",
+          "subtopic": "OWASP Top 10:2021",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Em uma API do banco, consultas SQL eram montadas concatenando strings digitadas pelo usuário em vez de usar consultas parametrizadas. A qual risco do OWASP Top 10:2021 isso corresponde?",
+          "options": [
+            "Injeção (Injection).",
+            "Backup redundante.",
+            "Balanceamento de carga."
+          ],
+          "answer": 0,
+          "explanation": "Concatenar entrada não confiável em comandos SQL ou SO permite ataques de Injeção (A03 no OWASP Top 10:2021); consultas parametrizadas previnem o problema.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l5q20",
+          "type": "match",
+          "topic": "Segurança de APIs e Web",
+          "subtopic": "OWASP Top 10:2021",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os riscos do OWASP Top 10:2021 às falhas encontradas na auditoria da API do banco.",
+          "pairs": [
+            {
+              "left": "Quebra de Controle de Acesso",
+              "right": "Alterar o ID na URL exibe dados de outro cliente"
+            },
+            {
+              "left": "Falhas Criptográficas",
+              "right": "Trafegar senhas ou dados sensíveis sem TLS"
+            },
+            {
+              "left": "Injeção",
+              "right": "Concatenar entrada do usuário direto em query SQL"
+            }
+          ],
+          "explanation": "No OWASP Top 10:2021, A01 trata de controle de acesso, A02 de falhas criptográficas e A03 de injeção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l5q21",
+          "type": "truefalse",
+          "topic": "Segurança de APIs e Web",
+          "subtopic": "OWASP Top 10:2021",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na API do banco, validar o controle de acesso apenas no front-end (escondendo botões na interface) é suficiente para evitar Broken Access Control do OWASP Top 10:2021.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Um atacante pode chamar a API diretamente via curl ou proxy; o controle de acesso deve ser imposto sempre no back-end.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l5q22",
+          "type": "case",
+          "topic": "Segurança de APIs e Web",
+          "subtopic": "OWASP Top 10:2021",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Durante testes em uma API bancária, verificou-se que um cliente autenticado conseguia consultar e alterar o endereço de outros correntistas apenas trocando o número da conta no corpo JSON da requisição. Segundo o OWASP Top 10:2021, essa vulnerabilidade enquadra-se em:",
+          "options": [
+            "Falhas de Design Inseguro de Hardware em servidor.",
+            "Excesso de Redundância de instâncias em nuvem pública.",
+            "Indisponibilidade por Cabeamento estruturado de rede.",
+            "Falsificação de DNS Recursivo na borda corporativa.",
+            "Quebra de Controle de Acesso (Broken Access Control)."
+          ],
+          "answer": 4,
+          "explanation": "Permitir que um usuário acesse ou modifique objetos de terceiros por falta de verificação de autorização no servidor caracteriza Quebra de Controle de Acesso (A01).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c5",
+          "level": "prova"
+        },
+        {
+          "id": "u6l5q23",
+          "type": "mcq5",
+          "topic": "Monitoramento",
+          "subtopic": "EDR",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre soluções de EDR (Endpoint Detection and Response) em ambientes corporativos, todas as afirmações abaixo estão corretas, EXCETO:",
+          "options": [
+            "substituem o firewall de borda e o roteamento BGP na interligação de datacenters.",
+            "permitem isolar remotamente da rede um endpoint comprometido durante a contenção.",
+            "auxiliam a investigação forense com telemetria detalhada de eventos locais.",
+            "detectam atividades anômalas mesmo quando não há assinatura fixa prévia.",
+            "monitoram continuamente processos e comportamentos suspeitos em estações e servidores."
+          ],
+          "answer": 0,
+          "explanation": "EDR atua nos endpoints (estações e servidores), não substituindo firewalls de perímetro nem protocolos de roteamento como BGP.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c2",
+          "level": "prova"
+        },
+        {
+          "id": "u6l5q24",
+          "type": "truefalse",
+          "topic": "Incidentes",
+          "subtopic": "ISO 27035",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na gestão de incidentes conforme a ABNT NBR ISO/IEC 27035-1:2023, a preparação e os planos de resposta devem ser definidos antes que o incidente ocorra.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Planejar e preparar (políticas, equipe CSIRT, ferramentas e planos) precede a detecção e resposta.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l5q25",
+          "type": "truefalse",
+          "topic": "Incidentes",
+          "subtopic": "NIST SP 800-61 Rev. 3",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No NIST SP 800-61 Rev. 3, a função Recuperar (Recover) cuida de restaurar sistemas e serviços afetados após um incidente, mantendo a comunicação com partes interessadas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Recuperar (Recover) no CSF 2.0 e NIST SP 800-61 Rev. 3 foca a restauração segura de operações e capacidades.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l5c4",
+          "level": "praticar",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "u6l6",
+      "order": 6,
+      "title": "LGPD",
+      "concepts": [
+        {
+          "id": "u6l6c1",
+          "title": "Fundamentos e conceitos da LGPD",
+          "summary": "A LGPD (Lei nº 13.709/2018) protege dados pessoais (informação relacionada a pessoa natural identificada ou identificável). Dados pessoais sensíveis (origem racial, saúde, biometria, convicção religiosa etc.) recebem proteção mais rigorosa. Dados anonimizados não são considerados pessoais, salvo se o processo for reversível."
+        },
+        {
+          "id": "u6l6c2",
+          "title": "Princípios do tratamento de dados",
+          "summary": "O tratamento na LGPD deve observar a boa-fé e princípios como: finalidade (propósito legítimo e específico), adequação (compatibilidade com a finalidade), necessidade (limitação ao mínimo necessário), transparência, segurança, prevenção e responsabilização."
+        },
+        {
+          "id": "u6l6c3",
+          "title": "Bases legais e tratamento pelo Poder Público",
+          "summary": "Todo tratamento exige uma base legal (como consentimento, cumprimento de obrigação legal, execução de contrato, proteção ao crédito ou legítimo interesse). O Poder Público pode tratar dados para execução de políticas públicas, observando finalidade pública, transparência e indicação de encarregado."
+        },
+        {
+          "id": "u6l6c4",
+          "title": "Direitos dos titulares, agentes e ANPD",
+          "summary": "O titular tem direitos como confirmação de existência, acesso, correção, eliminação e portabilidade. Os agentes de tratamento são o Controlador (toma decisões sobre o tratamento) e o Operador (executa em nome do controlador). O Encarregado (DPO) faz a ponte com titulares e a ANPD (autoridade fiscalizadora)."
+        },
+        {
+          "id": "u6l6c5",
+          "title": "Anonimização e pseudonimização",
+          "summary": "Anonimização remove a possibilidade de associação direta ou indireta ao indivíduo com meios técnicos razoáveis e irreversíveis. Pseudonimização substitui identificadores por um pseudônimo, mantendo possível a reidentificação por meio de informação adicional guardada separadamente — logo, dados pseudonimizados continuam sendo dados pessoais."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u6l6q01",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Conceitos",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: dado pessoal identifica ou torna identificável uma pessoa natural; dado pessoal sensível envolve saúde, biometria, origem racial, convicção religiosa ou opinião política. No cadastro de clientes do banco, a digital biométrica usada no app é um dado pessoal sensível.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Dados biométricos vinculados a uma pessoa natural são classificados pela LGPD como dados pessoais sensíveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l6q02",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Conceitos",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No cadastro de clientes do banco, dados cadastrais de uma pessoa jurídica (CNPJ e razão social da empresa) são protegidos como dados pessoais pela LGPD?",
+          "options": [
+            "Não; a LGPD protege dados de pessoas naturais (pessoas físicas).",
+            "Sim, porque empresas também são pessoas naturais.",
+            "Sim, apenas se a empresa tiver mais de 100 funcionários."
+          ],
+          "answer": 0,
+          "explanation": "A LGPD define dado pessoal como informação relacionada a pessoa natural identificada ou identificável, não abrangendo dados exclusivamente de pessoas jurídicas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l6q03",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Conceitos",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cadastro de clientes do banco, além da biometria, qual outro dado abaixo é classificado como dado pessoal sensível na LGPD?",
+          "options": [
+            "CEP comercial da agência bancária.",
+            "Dado referente à saúde ou à filiação sindical do cliente.",
+            "Número de protocolo público sem vínculo com pessoa."
+          ],
+          "answer": 1,
+          "explanation": "A LGPD inclui saúde, vida sexual, dado genético/biométrico, origem racial/étnica, convicção religiosa, opinião política e filiação a sindicato como sensíveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l6q04",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Conceitos",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cadastro de clientes do banco, a LGPD aplica-se apenas a dados armazenados em meios digitais, não alcançando fichas em papel.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A LGPD protege dados pessoais tratados em qualquer meio, inclusive em meio físico/papel.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l6q05",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Princípios",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o princípio da finalidade exige propósito legítimo, específico e informado; o da necessidade limita o tratamento ao mínimo necessário. No formulário de abertura de conta do banco, pedir religião e tipo sanguíneo quando não há nenhuma relação com a conta viola o princípio da necessidade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Coletar dados excessivos e impertinentes para a finalidade informada viola o princípio da necessidade (minimização).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l6q06",
+          "type": "match",
+          "topic": "LGPD",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os princípios da LGPD aplicados ao formulário de abertura de conta.",
+          "pairs": [
+            {
+              "left": "Finalidade",
+              "right": "Propósitos legítimos, específicos e informados ao titular"
+            },
+            {
+              "left": "Necessidade",
+              "right": "Limitação da coleta ao mínimo estritamente indispensável"
+            },
+            {
+              "left": "Transparência",
+              "right": "Informações claras e acessíveis sobre o tratamento"
+            },
+            {
+              "left": "Segurança",
+              "right": "Medidas técnicas e administrativas contra acessos indevidos"
+            }
+          ],
+          "explanation": "Esses princípios orientam todo o ciclo de tratamento de dados pessoais na LGPD.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l6q07",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No formulário de abertura de conta, o banco coletou o telefone para envio de código de segurança, mas depois usou o número para telemarketing não informado ao cliente. Qual princípio foi violado?",
+          "options": [
+            "Princípio da anonimização obrigatória.",
+            "Princípio da disponibilidade de rede.",
+            "Princípio da finalidade (e adequação)."
+          ],
+          "answer": 2,
+          "explanation": "Usar dados para finalidade incompatível com a originalmente informada ao titular viola finalidade e adequação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l6q08",
+          "type": "mcq5",
+          "topic": "LGPD",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Na Lei Geral de Proteção de Dados Pessoais (LGPD), o princípio que determina a limitação do tratamento ao mínimo necessário para a realização de suas finalidades, com abrangência dos dados pertinentes, proporcionais e não excessivos, é o da:",
+          "options": [
+            "livre iniciativa.",
+            "necessidade.",
+            "portabilidade.",
+            "não discriminação tributária.",
+            "irretratabilidade."
+          ],
+          "answer": 1,
+          "explanation": "O princípio da necessidade exige coletar e tratar apenas o mínimo estritamente pertinente e proporcional à finalidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c2",
+          "level": "prova"
+        },
+        {
+          "id": "u6l6q09",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Bases legais",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o consentimento é apenas uma das bases legais da LGPD; existem outras, como cumprimento de obrigação legal/regulatória, execução de contrato e proteção ao crédito. Quando o banco mantém dados fiscais de clientes para atender exigência legal do Banco Central, não precisa pedir consentimento para essa obrigação.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O tratamento amparado por cumprimento de obrigação legal ou regulatória independe de consentimento do titular.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l6q10",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Poder Público",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Um órgão público trata dados pessoais dos cidadãos para executar uma política pública prevista em lei. Segundo a LGPD, esse tratamento:",
+          "options": [
+            "é permitido para atendimento de sua finalidade pública, com transparência e indicação de encarregado.",
+            "é sempre proibido pela LGPD, mesmo com previsão legal.",
+            "dispensa qualquer medida de segurança da informação."
+          ],
+          "answer": 0,
+          "explanation": "A LGPD permite ao Poder Público tratar dados para execução de políticas públicas e competências legais, exigindo transparência e encarregado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l6q11",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Bases legais",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Quando o tratamento no banco se apoia na base legal do consentimento, o titular tem o direito de:",
+          "options": [
+            "nunca mais alterar sua decisão após o primeiro clique.",
+            "revogar o consentimento a qualquer momento por procedimento gratuito e facilitado.",
+            "exigir que o banco pague indenização automática por cada consulta."
+          ],
+          "answer": 1,
+          "explanation": "Na LGPD, o consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, de forma gratuita e facilitada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l6q12",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Bases legais",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na LGPD, o consentimento do titular é a única base legal existente para autorizar o tratamento de dados pessoais.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A LGPD prevê várias bases legais além do consentimento, como obrigação legal, execução de contrato, legítimo interesse e proteção ao crédito.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l6q13",
+          "type": "case",
+          "topic": "LGPD",
+          "subtopic": "Bases legais",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Um ex-cliente solicitou a exclusão imediata de todos os seus registros de movimentação financeira, mas a legislação tributária e bancária obriga a instituição a guardar esses registros por prazo determinado. À luz da LGPD, a instituição:",
+          "options": [
+            "deve apagar imediatamente os dados, descumprindo a lei tributária.",
+            "deve transferir os dados para acesso público na internet.",
+            "pode conservar os dados para cumprimento de obrigação legal ou regulatória.",
+            "só pode manter os dados se o cliente assinar novo consentimento pago.",
+            "precisa encerrar suas atividades por conflito normativo."
+          ],
+          "answer": 2,
+          "explanation": "A LGPD autoriza expressamente a conservação de dados pessoais após o término do tratamento para cumprimento de obrigação legal ou regulatória pelo controlador.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c3",
+          "level": "prova"
+        },
+        {
+          "id": "u6l6q14",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Agentes e ANPD",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o Controlador decide sobre o tratamento de dados; o Operador realiza o tratamento em nome do controlador; o Encarregado (DPO) atua como canal de comunicação entre controlador, titulares e a ANPD. Quando o banco contrata uma empresa de nuvem para processar extratos seguindo suas ordens, o banco é o Controlador e a empresa contratada é a Operadora.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Quem toma as decisões referentes ao tratamento é o Controlador; quem executa o tratamento em nome dele é o Operador.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l6q15",
+          "type": "match",
+          "topic": "LGPD",
+          "subtopic": "Agentes e ANPD",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os papéis definidos pela LGPD no ecossistema de tratamento de dados do banco.",
+          "pairs": [
+            {
+              "left": "Controlador",
+              "right": "Compete as decisões sobre o tratamento dos dados"
+            },
+            {
+              "left": "Operador",
+              "right": "Executa o tratamento em nome do controlador"
+            },
+            {
+              "left": "Encarregado",
+              "right": "Canal de comunicação com titulares e a ANPD"
+            },
+            {
+              "left": "ANPD",
+              "right": "Órgão fiscalizador, regulador e sancionador da LGPD"
+            }
+          ],
+          "explanation": "Controlador e Operador são os agentes de tratamento; o Encarregado faz a interface com titulares e com a ANPD.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l6q16",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Direitos do titular",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Um cliente do banco identificou que seu endereço cadastrado está errado e pediu atualização. A LGPD garante ao titular o direito de:",
+          "options": [
+            "alteração unilateral do saldo da conta corrente.",
+            "acesso irrestrito aos dados bancários de outros clientes.",
+            "correção de dados incompletos, inexatos ou desatualizados."
+          ],
+          "answer": 2,
+          "explanation": "A LGPD assegura ao titular o direito de corrigir dados incompletos, inexatos ou desatualizados junto ao controlador.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l6q17",
+          "type": "mcq5",
+          "topic": "LGPD",
+          "subtopic": "Agentes",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Nos termos da LGPD (Lei nº 13.709/2018), a pessoa indicada pelo controlador e operador para atuar como canal de comunicação entre o controlador, os titulares dos dados e a Autoridade Nacional de Proteção de Dados (ANPD) é o:",
+          "options": [
+            "titular.",
+            "auditor externo.",
+            "procurador fiscal.",
+            "encarregado.",
+            "administrador de rede."
+          ],
+          "answer": 3,
+          "explanation": "O encarregado (equivalente ao DPO) é o responsável por atender titulares e comunicar-se com a ANPD, além de orientar funcionários sobre boas práticas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c4",
+          "level": "prova"
+        },
+        {
+          "id": "u6l6q18",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Anonimização e pseudonimização",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a anonimização é irreversível com meios técnicos razoáveis (deixa de ser dado pessoal); a pseudonimização troca o nome/CPF por um código, mas permite reidentificar a pessoa usando uma tabela separada (continua sendo dado pessoal). Se a equipe de BI substituiu o CPF por um código cuja chave fica guardada no servidor de chaves, aplicou pseudonimização.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Havendo informação adicional mantida separadamente que permita vincular o código de volta ao titular, o tratamento é pseudonimização.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u6l6q19",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Anonimização e pseudonimização",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na base da equipe de BI, um conjunto de dados passou por pseudonimização (com chave de ligação guardada em outro banco). Esses dados saem do escopo da LGPD?",
+          "options": [
+            "Não; dados pseudonimizados continuam sendo dados pessoais sujeitos à LGPD.",
+            "Sim; qualquer troca de nome por número torna o dado público e livre da LGPD.",
+            "Sim, desde que o arquivo esteja salvo em formato CSV."
+          ],
+          "answer": 0,
+          "explanation": "Como a reidentificação permanece possível com a informação adicional, dados pseudonimizados continuam sendo dados pessoais sob a LGPD.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u6l6q20",
+          "type": "quick",
+          "topic": "LGPD",
+          "subtopic": "Anonimização e pseudonimização",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na equipe de BI, quando um dado realmente anonimizado volta a ser tratado como dado pessoal pela LGPD?",
+          "options": [
+            "Nunca, mesmo que seja trivial descobrir quem é a pessoa.",
+            "Quando o processo de anonimização puder ser revertido com meios técnicos razoáveis e custos próprios.",
+            "Apenas quando o arquivo for impresso em papel."
+          ],
+          "answer": 1,
+          "explanation": "A LGPD determina que dados anonimizados não são considerados pessoais, salvo quando o processo ao qual foram submetidos for revertido utilizando exclusivamente meios próprios ou com esforços razoáveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u6l6q21",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Anonimização e pseudonimização",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na LGPD, anonimização e pseudonimização são sinônimos perfeitos, pois ambas impedem qualquer possibilidade de reidentificação.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Anonimização perde a possibilidade de associação ao indivíduo; pseudonimização mantém a possibilidade de associação mediante informação adicional separada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l6q22",
+          "type": "mcq5",
+          "topic": "LGPD",
+          "subtopic": "Conceitos",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "À luz da LGPD (Lei nº 13.709/2018), são classificados como dados pessoais sensíveis todos os abaixo, EXCETO:",
+          "options": [
+            "dado referente à saúde ou à vida sexual do titular.",
+            "dado genético ou biométrico vinculado a pessoa natural.",
+            "dado sobre convicção religiosa ou opinião política.",
+            "dado sobre origem racial ou étnica do indivíduo.",
+            "razão social e número de CNPJ de pessoa jurídica."
+          ],
+          "answer": 4,
+          "explanation": "Razão social e CNPJ referem-se a pessoa jurídica, não sendo dados pessoais nem dados pessoais sensíveis na LGPD.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c1",
+          "level": "prova"
+        },
+        {
+          "id": "u6l6q23",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Princípios",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No formulário de abertura de conta, o princípio da transparência garante ao titular informações claras, precisas e facilmente acessíveis sobre a realização do tratamento.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A transparência na LGPD assegura clareza ao titular sobre como seus dados são tratados e quem são os agentes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u6l6q24",
+          "type": "truefalse",
+          "topic": "LGPD",
+          "subtopic": "Agentes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na LGPD, o Operador é quem toma as decisões estratégicas sobre a finalidade do tratamento, enquanto o Controlador apenas obedece às ordens do Operador.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. É o inverso: o Controlador decide sobre o tratamento; o Operador realiza o tratamento em nome do controlador.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u6l6c4",
+          "level": "praticar",
+          "step": 2
+        }
+      ]
+    }
+  ]
+}

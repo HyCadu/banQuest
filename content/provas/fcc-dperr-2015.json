@@ -146,7 +146,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l2c5"
     },
     {
       "id": "fcc-dperr-2015-q35",
@@ -181,7 +182,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l2c3"
     },
     {
       "id": "fcc-dperr-2015-q36",
@@ -835,7 +837,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l3c1"
     },
     {
       "id": "fcc-dperr-2015-q54",
@@ -870,7 +873,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l3c1"
     },
     {
       "id": "fcc-dperr-2015-q55",
