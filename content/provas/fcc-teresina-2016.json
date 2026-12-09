@@ -152,7 +152,8 @@
       "reviewed": false,
       "flags": [
         "versao_citada_anterior"
-      ]
+      ],
+      "concept": "u6l1c2"
     },
     {
       "id": "fcc-teresina-2016-q25",
@@ -189,7 +190,8 @@
       "reviewed": false,
       "flags": [
         "versao_citada_anterior"
-      ]
+      ],
+      "concept": "u6l1c2"
     },
     {
       "id": "fcc-teresina-2016-q26",
@@ -296,7 +298,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l4c6"
     },
     {
       "id": "fcc-teresina-2016-q29",
@@ -331,7 +334,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l4c6"
     },
     {
       "id": "fcc-teresina-2016-q30",
@@ -541,7 +545,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u6l2c2"
     },
     {
       "id": "fcc-teresina-2016-q36",
