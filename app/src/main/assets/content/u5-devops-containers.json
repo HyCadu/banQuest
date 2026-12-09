@@ -1,0 +1,2588 @@
+{
+  "schema": 1,
+  "pack": "u5-devops-containers",
+  "version": 1,
+  "unit": {
+    "id": "u5",
+    "order": 5,
+    "title": "DevOps e containers",
+    "editalTopics": [
+      "Integração contínua (CI), entrega contínua (CD) e pipelines de build, teste e deploy",
+      "Infraestrutura como código (IaC) e automação de testes de regressão",
+      "Containers, imagens, Docker, clusters, Kubernetes e Rancher",
+      "Estratégias de implantação: blue/green deployment e canary releases",
+      "Observabilidade (logs, métricas e traces), monitoramento contínuo e DevSecOps"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "u5l1",
+      "order": 1,
+      "title": "CI/CD e infraestrutura como código",
+      "concepts": [
+        {
+          "id": "u5l1c1",
+          "title": "Integração Contínua (CI)",
+          "summary": "Na Integração Contínua (CI), desenvolvedores integram alterações com frequência ao ramo principal. Cada integração dispara automaticamente build e testes unitários para detectar conflitos e falhas cedo, reduzindo o custo de correção."
+        },
+        {
+          "id": "u5l1c2",
+          "title": "Entrega Contínua (CD) vs Implantação Contínua",
+          "summary": "Na Entrega Contínua (Continuous Delivery), o software passa por todos os testes e fica pronto para ir a produção mediante aprovação manual. Na Implantação Contínua (Continuous Deployment), toda alteração aprovada nos testes vai automaticamente para produção."
+        },
+        {
+          "id": "u5l1c3",
+          "title": "Pipelines de build, teste e deploy",
+          "summary": "Uma pipeline organiza estágios sequenciais (build, testes, empacotamento e deploy) com princípio fail-fast: se um estágio falha, os seguintes não rodam. O artefato gerado no build é reutilizado entre ambientes sem recompilação."
+        },
+        {
+          "id": "u5l1c4",
+          "title": "Infraestrutura como Código (IaC)",
+          "summary": "IaC descreve servidores, redes e bancos em arquivos versionados no Git, garantindo ambientes reproduzíveis. Modelos declarativos definem o estado final desejado e permitem idempotência (aplicar o mesmo código várias vezes produz o mesmo resultado)."
+        },
+        {
+          "id": "u5l1c5",
+          "title": "Automação de testes de regressão",
+          "summary": "Testes de regressão verificam se mudanças recentes quebraram funcionalidades que já funcionavam. Automatizá-los na pipeline evita verificações manuais lentas e garante confiança a cada novo commit."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u5l1q01",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na Integração Contínua (CI), integrar código pequeno e frequente com build automático detecta erros mais cedo do que juntar tudo só no fim do mês. No projeto de pagamentos do banco, a equipe decidiu fazer merge diário na branch principal com testes automáticos a cada push. Essa prática aplica Integração Contínua.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Integrar alterações com frequência e disparar build e testes automatizados a cada envio é exatamente a essência da Integração Contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l1q02",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No mesmo projeto de pagamentos, um desenvolvedor trabalhou 3 semanas isolado numa branch sem integrar com o time. Ao tentar fazer merge na véspera da entrega, surgiram dezenas de conflitos. Qual prática de CI teria evitado esse problema?",
+          "options": [
+            "Integrar alterações pequenas com alta frequência na branch principal.",
+            "Desativar os testes unitários para acelerar o envio.",
+            "Fazer deploy direto em produção sem revisão nem build."
+          ],
+          "answer": 0,
+          "explanation": "Integrar alterações pequenas frequentemente reduz o acúmulo de divergências e expõe conflitos logo no início. Desativar testes ou pular o build piora a qualidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l1q03",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na esteira do módulo de pagamentos, o build quebrou após um commit. Segundo as boas práticas de Integração Contínua, qual deve ser a prioridade imediata da equipe?",
+          "options": [
+            "Ignorar a falha e continuar enviando alterações na mesma branch.",
+            "Corrigir o build quebrado antes de empilhar novos commits.",
+            "Apagar os testes que falharam para a esteira ficar verde."
+          ],
+          "answer": 1,
+          "explanation": "Manter o ramo principal saudável é regra central da CI: quando o build quebra, corrigi-lo tem prioridade para não mascarar outros defeitos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l1q04",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em Integração Contínua no projeto de pagamentos, o servidor de CI só deve rodar os testes quando um gerente solicitar manualmente antes da virada de versão.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Na CI, a execução de build e testes é disparada automaticamente a cada integração (commit/pull request), sem depender de acionamento manual esporádico.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l1q05",
+          "type": "mcq5",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "No contexto de DevOps, o principal objetivo da prática de Integração Contínua (CI) é:",
+          "options": [
+            "integrar código com frequência e validar cada mudança com build e testes automatizados.",
+            "eliminar a necessidade de controle de versão distribuído no desenvolvimento.",
+            "substituir o ambiente de homologação diretamente pelo ambiente de produção.",
+            "garantir que todas as alterações sejam implantadas automaticamente sem aprovação.",
+            "impedir que mais de um desenvolvedor atue simultaneamente no mesmo repositório."
+          ],
+          "answer": 0,
+          "explanation": "CI consiste em integrar alterações frequentemente e validá-las com build e testes automatizados. Controle de versão continua essencial, homologação não é eliminada, implantação automática sem aprovação descreve Continuous Deployment, e CI favorece trabalho paralelo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q06",
+          "type": "case",
+          "topic": "DevOps",
+          "subtopic": "CI",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma equipe mantém um sistema bancário em repositório Git único, mas cada desenvolvedor só integra suas alterações a cada 15 dias, enfrentando longas sessões de resolução de conflitos e falhas tardias. Ao adotar Integração Contínua, a mudança mais alinhada à prática é:",
+          "options": [
+            "aumentar o intervalo de integração para 30 dias com revisão presencial em grupo.",
+            "realizar integrações diárias pequenas com execução automática de build e testes.",
+            "proibir a execução de testes automatizados locais antes do envio ao servidor.",
+            "manter cópias separadas do projeto fora do controle de versão centralizado.",
+            "adiar a execução de testes unitários para a fase posterior à implantação."
+          ],
+          "answer": 1,
+          "explanation": "Integrações frequentes (ao menos diárias) com build e testes automáticos reduzem conflitos e detectam defeitos rapidamente. As demais opções agravam o isolamento e o feedback tardio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c1",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q07",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na Entrega Contínua (Continuous Delivery), o pacote passa pelos testes automáticos e aguarda um clique de aprovação para ir a produção; na Implantação Contínua (Continuous Deployment), vai sem intervenção humana. No portal de crédito do banco, o gerente de negócios aprova manualmente a ida para produção após a esteira verde. Isso caracteriza Entrega Contínua.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Quando o artefato está sempre pronto para produção após os testes, mas a publicação exige aprovação manual, trata-se de Entrega Contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l1q08",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No mesmo portal de crédito, a equipe removeu o portão de aprovação manual: qualquer commit que passe por todos os testes automatizados é publicado imediatamente em produção. Qual prática passou a ser usada?",
+          "options": [
+            "Integração manual em lote.",
+            "Entrega Contínua (Continuous Delivery).",
+            "Implantação Contínua (Continuous Deployment)."
+          ],
+          "answer": 2,
+          "explanation": "Sem intervenção humana até a produção, a prática é Implantação Contínua. Na Entrega Contínua ainda existe a decisão/aprovação manual de release.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l1q09",
+          "type": "match",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione cada prática do fluxo do portal de crédito à sua característica principal.",
+          "pairs": [
+            {
+              "left": "Integração Contínua (CI)",
+              "right": "Merge frequente com build e testes automáticos"
+            },
+            {
+              "left": "Entrega Contínua",
+              "right": "Artefato pronto, mas deploy em produção exige aprovação"
+            },
+            {
+              "left": "Implantação Contínua",
+              "right": "Publicação automática em produção após testes verdes"
+            }
+          ],
+          "explanation": "CI foca integração e validação contínua; Entrega Contínua mantém o pacote liberável com portão manual; Implantação Contínua automatiza até o deploy em produção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l1q10",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Para adotar Implantação Contínua no portal de crédito com segurança, qual requisito é indispensável?",
+          "options": [
+            "Ter suíte de testes automatizados abrangente e confiável na esteira.",
+            "Confiar apenas em testes manuais exploratórios após o deploy.",
+            "Reunir todas as mudanças do trimestre num único pacote."
+          ],
+          "answer": 0,
+          "explanation": "Como não há revisão humana antes da produção na Implantação Contínua, a qualidade depende diretamente de testes automatizados confiáveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l1q11",
+          "type": "mcq5",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "A diferença essencial entre Entrega Contínua (Continuous Delivery) e Implantação Contínua (Continuous Deployment) reside no fato de que, na Entrega Contínua:",
+          "options": [
+            "não há execução automatizada de testes unitários ou de integração na esteira.",
+            "o código-fonte não é versionado em repositório compartilhado pela equipe.",
+            "a ida para o ambiente de produção depende de decisão ou aprovação manual.",
+            "os artefatos implantáveis são gerados manualmente apenas uma vez por semestre.",
+            "o deploy ocorre diretamente da máquina do desenvolvedor via transferência FTP."
+          ],
+          "answer": 2,
+          "explanation": "Na Entrega Contínua, o software está sempre pronto para ser implantado, mas a publicação em produção aguarda aprovação humana. Na Implantação Contínua, até essa etapa é automática.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q12",
+          "type": "case",
+          "topic": "DevOps",
+          "subtopic": "CD",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Um banco exige, por norma interna de auditoria, que o coordenador de sistemas autorize explicitamente toda atualização no ambiente de produção, embora a equipe já possua pipeline automatizada de build, testes e publicação em homologação. Esse cenário descreve:",
+          "options": [
+            "Provisionamento manual sem esteira.",
+            "Implantação Contínua (Continuous Deployment).",
+            "Desenvolvimento em cascata sem integração.",
+            "Entrega Contínua (Continuous Delivery).",
+            "Implantação canário sem controle de versão."
+          ],
+          "answer": 3,
+          "explanation": "Pipeline automatizada até homologação com artefato pronto e aprovação humana para produção define Entrega Contínua. Implantação Contínua não teria esse portão manual.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q13",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: numa pipeline bem projetada, um único artefato é compilado no estágio de build e promovido para teste, homologação e produção (sem recompilar em cada ambiente). Na esteira da API de PIX, o estágio de build gera o pacote uma vez e os estágios seguintes reutilizam esse mesmo artefato. Isso segue a boa prática de pipelines.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Reutilizar o mesmo artefato imutável garante que o binário testado em homologação é idêntico ao que vai para produção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l1q14",
+          "type": "order_code",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene os estágios da pipeline da API de PIX da entrada do código até a publicação em produção.",
+          "lines": [
+            "1. Checkout do código e build (compilação)",
+            "2. Execução de testes unitários e análise estática",
+            "3. Empacotamento do artefato versionado",
+            "4. Deploy em homologação e testes de integração",
+            "5. Deploy controlado em produção"
+          ],
+          "explanation": "Primeiro compila-se e rodam-se testes rápidos; depois gera-se o artefato único, valida-se em homologação e só então implanta-se em produção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l1q15",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na esteira da API de PIX, os testes unitários falharam no estágio 2. Com o princípio fail-fast, o que a pipeline deve fazer?",
+          "options": [
+            "Seguir para o deploy em homologação e avisar só no dia seguinte.",
+            "Interromper a execução imediatamente e notificar quem enviou o commit.",
+            "Recompilar o código em produção para tentar contornar o erro."
+          ],
+          "answer": 1,
+          "explanation": "Fail-fast significa falhar o quanto antes para economizar recursos e dar feedback rápido ao desenvolvedor, impedindo que código defeituoso avance.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l1q16",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que na esteira da API de PIX os testes unitários rodam antes dos testes ponta a ponta (E2E)?",
+          "options": [
+            "Porque testes E2E só funcionam em ambiente de produção.",
+            "Porque testes unitários substituem o build e o empacotamento.",
+            "Porque testes unitários são rápidos e baratos, dando feedback imediato."
+          ],
+          "answer": 2,
+          "explanation": "Colocar verificações rápidas (lint, testes unitários) no início acelera o retorno em caso de erro antes de gastar tempo com ambientes pesados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l1q17",
+          "type": "mcq5",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Em pipelines de build, teste e deploy bem estruturadas, todas as práticas abaixo são recomendadas, EXCETO:",
+          "options": [
+            "gerar o artefato compilado uma única vez e promovê-lo entre os ambientes.",
+            "interromper a pipeline imediatamente quando um estágio crítico apresenta falha.",
+            "executar verificações rápidas de código antes de testes integrados demorados.",
+            "manter a definição da pipeline versionada no repositório junto à aplicação.",
+            "recompilar o código-fonte diretamente no servidor de produção a cada deploy."
+          ],
+          "answer": 4,
+          "explanation": "Recompilar em produção pode gerar diferenças de dependências e quebrar a previsibilidade. O correto é compilar uma vez no build e promover o artefato imutável.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q18",
+          "type": "case",
+          "topic": "DevOps",
+          "subtopic": "Pipelines",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Durante a implantação de uma nova versão, uma aplicação funcionou normalmente em homologação, mas falhou em produção porque a pipeline executou um novo build antes do deploy final e baixou uma versão mais recente de biblioteca externa. A prática que evitaria essa divergência é:",
+          "options": [
+            "construir o artefato uma única vez e promovê-lo imutavelmente entre ambientes.",
+            "desativar o controle de versões nas dependências do projeto.",
+            "rodar testes apenas depois da publicação em produção.",
+            "eliminar o ambiente de homologação para reduzir etapas.",
+            "fazer compilação manual na estação de trabalho do operador."
+          ],
+          "answer": 0,
+          "explanation": "Promover o mesmo artefato imutável construído no estágio de build garante que homologação e produção executem exatamente os mesmos binários e dependências.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q19",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Infraestrutura como Código (IaC) declarativa descreve o estado desejado (ex.: 'quero 3 servidores e 1 rede'), e a ferramenta garante esse estado mesmo que o código seja aplicado várias vezes (idempotência). Ao provisionar os ambientes de homologação e produção com arquivos declarativos no Git, rodar o script duas vezes seguidas cria os recursos na primeira e não duplica servidores na segunda.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Esse comportamento é a idempotência típica da IaC declarativa: aplicar a mesma definição repetidamente converge para o mesmo estado final.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l1q20",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No provisionamento de homologação e produção, um operador alterou uma regra de firewall direto no painel web sem atualizar os arquivos de IaC no Git. Qual problema isso causa?",
+          "options": [
+            "Desvio de configuração (configuration drift) entre ambientes.",
+            "Aumento automático da idempotência do código.",
+            "Conversão automática da abordagem declarativa em testes unitários."
+          ],
+          "answer": 0,
+          "explanation": "Mudanças manuais fora do código geram configuration drift: o ambiente real deixa de corresponder ao que está versionado no Git.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l1q21",
+          "type": "match",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os conceitos de Infraestrutura como Código (IaC) aplicados aos ambientes de homologação e produção.",
+          "pairs": [
+            {
+              "left": "Abordagem declarativa",
+              "right": "Define o estado final desejado da infraestrutura"
+            },
+            {
+              "left": "Abordagem imperativa",
+              "right": "Lista passo a passo os comandos de criação"
+            },
+            {
+              "left": "Idempotência",
+              "right": "Reexecutar produz o mesmo estado sem duplicar"
+            }
+          ],
+          "explanation": "Declarativa especifica o 'o quê'; imperativa especifica o 'como' passo a passo; idempotência garante que execuções repetidas não criem recursos duplicados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l1q22",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que os arquivos de IaC dos ambientes de homologação e produção ficam versionados no Git?",
+          "options": [
+            "Porque o Git executa diretamente máquinas virtuais sem provedor de nuvem.",
+            "Para permitir histórico de alterações, revisão em pull request e reprodutibilidade.",
+            "Para evitar que a equipe precise documentar ou revisar mudanças."
+          ],
+          "answer": 1,
+          "explanation": "Versionar IaC no Git traz rastreabilidade, code review e facilidade para recriar ambientes idênticos ou reverter mudanças.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l1q23",
+          "type": "mcq5",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Em Infraestrutura como Código (IaC), a propriedade que garante que a aplicação repetida de uma mesma configuração resulte sempre no mesmo estado final do ambiente, sem criar recursos duplicados, denomina-se:",
+          "options": [
+            "polimorfismo.",
+            "idempotência.",
+            "acoplamento temporal.",
+            "concorrência otimista.",
+            "escalabilidade vertical."
+          ],
+          "answer": 1,
+          "explanation": "Idempotência é a propriedade de aplicar a mesma definição várias vezes mantendo o mesmo estado final. Os demais termos pertencem a OO, arquitetura, bancos ou capacidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q24",
+          "type": "case",
+          "topic": "DevOps",
+          "subtopic": "IaC",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Após um incidente em datacenter, a equipe precisa reconstruir rapidamente o ambiente de homologação idêntico ao de produção. Usando Infraestrutura como Código (IaC), a vantagem imediata observada é:",
+          "options": [
+            "configurar manualmente cada servidor via interface gráfica administrativa em menor tempo.",
+            "dispensar o uso de redes isoladas e políticas de segurança no novo ambiente.",
+            "recriar o ambiente de forma consistente e automatizada a partir de arquivos versionados.",
+            "impedir que alterações futuras na infraestrutura sejam auditadas no repositório.",
+            "executar toda a aplicação corporativa sem necessidade de sistema operacional."
+          ],
+          "answer": 2,
+          "explanation": "IaC permite recriar ambientes de forma rápida, consistente e auditável a partir de código versionado, eliminando configurações manuais sujeitas a erro.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q25",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: testes de regressão conferem se uma mudança nova não quebrou funcionalidades antigas que já funcionavam. Na suíte automatizada antes da liberação do sistema bancário, após alterar o cálculo de tarifas, a pipeline roda novamente os testes de transferências e extratos já existentes. Isso é automação de testes de regressão.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Reexecutar testes de funcionalidades existentes após uma modificação para garantir que nada regrediu é a definição de teste de regressão.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l1q26",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na suíte automatizada antes da liberação, por que os testes de regressão são automatizados na pipeline em vez de feitos apenas manualmente?",
+          "options": [
+            "Porque testes de regressão só servem para código novo sem usuários.",
+            "Porque testes automatizados dispensam escrever casos de teste.",
+            "Porque manuais ficam lentos, caros e sujeitos a esquecimento a cada commit."
+          ],
+          "answer": 2,
+          "explanation": "Em entregas frequentes, testar tudo manualmente a cada alteração inviabiliza a velocidade; automatizar na pipeline garante execução rápida e repetível.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l1q27",
+          "type": "quick",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Um bug antigo no extrato reapareceu após uma correção no módulo de login na suíte automatizada. Qual medida evita que esse mesmo defeito volte a passar despercebido no futuro?",
+          "options": [
+            "Adicionar um teste automatizado de regressão cobrindo o cenário do bug.",
+            "Remover os testes do módulo de extrato da pipeline.",
+            "Fazer deploy apenas às sextas-feiras sem rodar a suíte."
+          ],
+          "answer": 0,
+          "explanation": "Sempre que um bug ocorre, incluir um teste automatizado que o reproduza na suíte de regressão impede que ele retorne silenciosamente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l1q28",
+          "type": "truefalse",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na suíte automatizada antes da liberação, testes de regressão verificam exclusivamente o desempenho de hardware do servidor, não tendo relação com funcionalidades do software.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Testes de regressão validam que funcionalidades já implementadas continuam operando corretamente após alterações no código ou no ambiente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l1q29",
+          "type": "mcq5",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em uma esteira de CI/CD, a automação de testes de regressão tem como finalidade principal:",
+          "options": [
+            "substituir completamente a necessidade de versionamento do código-fonte no Git.",
+            "eliminar a criação e retenção de logs de execução no ambiente de produção.",
+            "medir exclusivamente o tempo de compilação do código na máquina local do autor.",
+            "garantir que novas alterações não introduzam falhas em funcionalidades existentes.",
+            "provisionar máquinas virtuais e redes de forma declarativa na nuvem."
+          ],
+          "answer": 3,
+          "explanation": "Testes de regressão automatizados garantem que mudanças recentes não quebrem comportamentos já validados anteriormente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "prova"
+        },
+        {
+          "id": "u5l1q30",
+          "type": "case",
+          "topic": "DevOps",
+          "subtopic": "Testes de regressão",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma equipe corrigiu uma falha na tela de cadastro de clientes, mas dois dias depois usuários relataram erro ao emitir boletos, função que operava normalmente antes. A falha de processo evidenciada foi a ausência de:",
+          "options": [
+            "compilação manual no servidor de produção.",
+            "exclusão do controle de versão para módulos legados.",
+            "desativação do monitoramento de métricas.",
+            "duplicação de dados entre bancos distintos.",
+            "suíte automatizada de testes de regressão na pipeline."
+          ],
+          "answer": 4,
+          "explanation": "Uma suíte automatizada de testes de regressão na pipeline teria executado os testes de emissão de boletos antes da publicação e detectado o efeito colateral.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l1c5",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u5l2",
+      "order": 2,
+      "title": "Docker e Kubernetes",
+      "concepts": [
+        {
+          "id": "u5l2c1",
+          "title": "Containers e imagens",
+          "summary": "Uma imagem é um pacote imutável em camadas contendo código, runtime e dependências. Um container é uma instância em execução dessa imagem, compartilhando o kernel do sistema operacional hospedeiro — por isso é mais leve e rápido para iniciar que uma máquina virtual."
+        },
+        {
+          "id": "u5l2c2",
+          "title": "Dockerfile e construção de imagens",
+          "summary": "O Dockerfile define os passos para montar uma imagem: FROM escolhe a imagem base, COPY copia arquivos, RUN executa comandos no build, EXPOSE documenta a porta e CMD/ENTRYPOINT define o comando inicial do container."
+        },
+        {
+          "id": "u5l2c3",
+          "title": "Arquitetura Kubernetes: Cluster, Nodes e Pods",
+          "summary": "Um cluster Kubernetes possui o Control Plane (que gerencia estado, agendamento e API) e os Worker Nodes (máquinas que rodam as cargas). O Pod é a menor unidade implantável no Kubernetes e encapsula um ou mais containers que compartilham rede e armazenamento."
+        },
+        {
+          "id": "u5l2c4",
+          "title": "Workloads e exposição: Deployment e Service",
+          "summary": "O Deployment gerencia ReplicaSets para manter o número desejado de réplicas de Pods e fazer atualizações controladas. Como Pods são efêmeros e mudam de IP, o Service oferece um endereço estável e balanceamento entre os Pods."
+        },
+        {
+          "id": "u5l2c5",
+          "title": "Configuração e armazenamento em cluster",
+          "summary": "ConfigMap guarda configurações não sensíveis separadas da imagem; Secret armazena dados sensíveis (senhas, tokens). Para dados que sobrevivem à reinicialização do Pod, usa-se PersistentVolume (PV) requisitado por PersistentVolumeClaim (PVC)."
+        },
+        {
+          "id": "u5l2c6",
+          "title": "Orquestração e gerenciamento com Rancher",
+          "summary": "Ferramentas de orquestração automatizam agendamento, recuperação de falhas e escala de containers. O Rancher atua como plataforma de gerenciamento centralizado de múltiplos clusters Kubernetes, unificando controle de acesso (RBAC), políticas e catálogos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u5l2q01",
+          "type": "truefalse",
+          "topic": "Containers",
+          "subtopic": "Imagens e containers",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a imagem é o molde somente leitura; o container é a instância em execução criada a partir da imagem, compartilhando o kernel do host. No serviço de autenticação do banco, o time subiu três containers diferentes a partir da mesma imagem auth:1.0. Cada container roda isolado sem alterar a imagem base.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Uma imagem imutável pode originar múltiplos containers isolados em execução, cada um com sua própria camada gravável efêmera.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q02",
+          "type": "quick",
+          "topic": "Containers",
+          "subtopic": "Containers vs VMs",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No serviço de autenticação, por que containers iniciam em segundos enquanto máquinas virtuais tradicionais costumam demorar mais e consumir mais RAM?",
+          "options": [
+            "Porque containers não possuem sistema operacional convidado completo e compartilham o kernel do host.",
+            "Porque containers executam código diretamente no navegador do usuário.",
+            "Porque containers exigem um hypervisor dedicado para cada processo."
+          ],
+          "answer": 0,
+          "explanation": "Containers isolam processos usando recursos do kernel (namespaces e cgroups) sem subir um kernel completo por instância, ao contrário das VMs.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q03",
+          "type": "match",
+          "topic": "Containers",
+          "subtopic": "Docker",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os elementos do empacotamento do serviço de autenticação.",
+          "pairs": [
+            {
+              "left": "Imagem Docker",
+              "right": "Pacote imutável em camadas com app e dependências"
+            },
+            {
+              "left": "Container",
+              "right": "Instância isolada em execução de uma imagem"
+            },
+            {
+              "left": "Registry",
+              "right": "Repositório central onde imagens são armazenadas"
+            }
+          ],
+          "explanation": "A imagem é o artefato estático; o container é o processo isolado rodando a partir dela; o registry (como Docker Hub ou privado) guarda e distribui imagens.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q04",
+          "type": "truefalse",
+          "topic": "Containers",
+          "subtopic": "Imagens",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ao remover um container do serviço de autenticação que gravou arquivos temporários apenas em seu sistema de arquivos interno (sem volume externo), esses arquivos permanecem salvos permanentemente dentro da imagem original.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A imagem é imutável; dados gravados na camada gravável do container são perdidos quando o container é removido, salvo se houver volume persistente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q05",
+          "type": "mcq5",
+          "topic": "Containers",
+          "subtopic": "Containers vs VMs",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Comparando containers Docker com máquinas virtuais (VMs) tradicionais baseadas em hypervisor, é correto afirmar que os containers:",
+          "options": [
+            "compartilham o kernel do sistema operacional hospedeiro, reduzindo sobrecarga e tempo de inicialização.",
+            "executam um sistema operacional convidado completo e independente com kernel próprio em cada instância.",
+            "impedem qualquer isolamento de processos, memória e rede entre aplicações distintas.",
+            "não podem ser executados em servidores Linux nem em provedores de nuvem pública.",
+            "substituem completamente a necessidade de redes TCP/IP na comunicação entre serviços."
+          ],
+          "answer": 0,
+          "explanation": "Containers compartilham o kernel do host com isolamento via namespaces e cgroups, tornando-se mais leves que VMs (que virtualizam hardware e rodam kernel próprio).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c1",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q06",
+          "type": "truefalse",
+          "topic": "Containers",
+          "subtopic": "Dockerfile",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no Dockerfile, RUN executa comandos durante a construção da imagem (build), enquanto CMD define o comando padrão executado quando o container inicia. No Dockerfile do microsserviço do banco, `RUN pip install -r requirements.txt` instala as bibliotecas na imagem, e `CMD [\"python\", \"app.py\"]` inicia a aplicação ao subir o container.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. RUN cria camadas durante o docker build; CMD define o processo principal padrão na inicialização do container.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q07",
+          "type": "fill_blank",
+          "topic": "Containers",
+          "subtopic": "Dockerfile",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Complete a instrução do Dockerfile do microsserviço para definir a imagem base Python 3.12:",
+          "code": "___ python:3.12-slim\nWORKDIR /app\nCOPY . .\nCMD [\"python\", \"app.py\"]",
+          "options": [
+            "FROM",
+            "RUN",
+            "EXPOSE",
+            "VOLUME"
+          ],
+          "answer": 0,
+          "explanation": "FROM especifica a imagem base sobre a qual as demais camadas serão construídas. RUN executa comandos, EXPOSE documenta porta e VOLUME cria ponto de montagem.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q08",
+          "type": "order_code",
+          "topic": "Containers",
+          "subtopic": "Dockerfile",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene as linhas do Dockerfile do microsserviço aproveitando o cache de camadas (dependências antes do código da aplicação).",
+          "lines": [
+            "FROM python:3.12-slim",
+            "WORKDIR /app",
+            "COPY requirements.txt .",
+            "RUN pip install --no-cache-dir -r requirements.txt",
+            "COPY . .",
+            "CMD [\"python\", \"app.py\"]"
+          ],
+          "explanation": "Copiar requirements.txt e instalar dependências antes de copiar o restante do código permite reaproveitar o cache da camada RUN quando só o código da aplicação muda.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q09",
+          "type": "quick",
+          "topic": "Containers",
+          "subtopic": "Dockerfile",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No Dockerfile do microsserviço, qual instrução documenta que a aplicação escuta na porta 8080 dentro do container?",
+          "options": [
+            "WORKDIR 8080",
+            "EXPOSE 8080",
+            "FROM 8080"
+          ],
+          "answer": 1,
+          "explanation": "EXPOSE 8080 informa em qual porta o processo do container escuta em tempo de execução (a publicação na rede do host é feita com -p no docker run).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q10",
+          "type": "mcq5",
+          "topic": "Containers",
+          "subtopic": "Dockerfile",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Em um arquivo Dockerfile, a instrução utilizada para definir o diretório de trabalho padrão para as instruções subsequentes (como COPY, RUN e CMD) é:",
+          "options": [
+            "ENV",
+            "WORKDIR",
+            "LABEL",
+            "ENTRYPOINT",
+            "ARG"
+          ],
+          "answer": 1,
+          "explanation": "WORKDIR define o diretório corrente dentro da imagem para os comandos seguintes. ENV define variáveis de ambiente, LABEL metadados, ENTRYPOINT executável fixo e ARG variáveis de build.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q11",
+          "type": "truefalse",
+          "topic": "Kubernetes",
+          "subtopic": "Arquitetura",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no Kubernetes, o Pod é a menor unidade implantável (não o container avulso), e os Pods rodam nos Worker Nodes gerenciados pelo Control Plane. No cluster da agência digital, cada instância da API é criada dentro de um Pod agendado em um Worker Node. Essa estrutura segue a arquitetura do Kubernetes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O Kubernetes agenda Pods nos Worker Nodes, e cada Pod encapsula um ou mais containers que compartilham IP e volumes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q12",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Arquitetura",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No cluster da agência digital, qual componente do Control Plane decide em qual Worker Node um novo Pod será executado?",
+          "options": [
+            "Docker Hub",
+            "kube-proxy",
+            "kube-scheduler"
+          ],
+          "answer": 2,
+          "explanation": "O kube-scheduler seleciona o Node adequado para novos Pods considerando recursos disponíveis e restrições. O kube-proxy cuida de regras de rede nos nodes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q13",
+          "type": "match",
+          "topic": "Kubernetes",
+          "subtopic": "Arquitetura",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os componentes do cluster da agência digital às suas funções no Kubernetes.",
+          "pairs": [
+            {
+              "left": "Pod",
+              "right": "Menor unidade implantável, agrupa containers"
+            },
+            {
+              "left": "Worker Node",
+              "right": "Máquina que executa os Pods da aplicação"
+            },
+            {
+              "left": "Control Plane",
+              "right": "Gerencia estado do cluster, API e agendamento"
+            },
+            {
+              "left": "kubelet",
+              "right": "Agente no Node que garante Pods rodando"
+            }
+          ],
+          "explanation": "Control Plane coordena o cluster; Worker Nodes hospedam os Pods; kubelet atua em cada Node comunicando-se com o Control Plane.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q14",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Arquitetura",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cluster da agência digital, se dois containers rodam dentro do mesmo Pod, o que eles compartilham automaticamente?",
+          "options": [
+            "O mesmo endereço IP e namespace de rede (comunicam-se por localhost).",
+            "Apenas o mesmo usuário no Git, mas nunca a rede.",
+            "Um banco de dados externo obrigatório na nuvem."
+          ],
+          "answer": 0,
+          "explanation": "Containers de um mesmo Pod compartilham o mesmo IP, portas e volumes declarados no Pod, comunicando-se via localhost.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q15",
+          "type": "mcq5",
+          "topic": "Kubernetes",
+          "subtopic": "Arquitetura",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Na arquitetura do Kubernetes, a menor unidade de implantação criável e gerenciável diretamente pelo orquestrador é denominada:",
+          "options": [
+            "Namespace.",
+            "Ingress.",
+            "Pod.",
+            "ConfigMap.",
+            "Secret."
+          ],
+          "answer": 2,
+          "explanation": "O Pod é a menor unidade implantável no Kubernetes. Namespace isola recursos logicamente, Ingress roteia HTTP/HTTPS externo e ConfigMap/Secret guardam configurações.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q16",
+          "type": "truefalse",
+          "topic": "Kubernetes",
+          "subtopic": "Deployment e Service",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o Deployment garante a quantidade desejada de réplicas de Pods; o Service fornece um IP/DNS estável para acessar esses Pods mesmo quando eles são recriados. No serviço de consulta de saldo, o Deployment mantém 3 réplicas e o Service distribui as requisições entre elas. Se um Pod cair, o Deployment cria outro e o Service continua roteando normalmente.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Deployment cuida do ciclo de vida e réplicas dos Pods via ReplicaSet, enquanto o Service abstrai os IPs dinâmicos dos Pods.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q17",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Service",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No serviço de consulta de saldo, queremos que apenas outros microsserviços dentro do próprio cluster Kubernetes acessem a API, sem expô-la à internet. Qual tipo de Service é o padrão para isso?",
+          "options": [
+            "LoadBalancer",
+            "ClusterIP",
+            "NodePort"
+          ],
+          "answer": 1,
+          "explanation": "ClusterIP expõe o Service apenas em um IP interno do cluster. NodePort abre porta nos nós e LoadBalancer provisiona balanceador externo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q18",
+          "type": "fill_blank",
+          "topic": "Kubernetes",
+          "subtopic": "Deployment",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Complete o trecho YAML do Deployment do serviço de consulta de saldo para manter 3 réplicas ativas:",
+          "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: saldo-api\nspec:\n  ___: 3",
+          "options": [
+            "replicas",
+            "ports",
+            "containers",
+            "volumes"
+          ],
+          "answer": 0,
+          "explanation": "No spec de um Deployment, o campo replicas define quantas instâncias idênticas de Pod o ReplicaSet deve manter em execução.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q19",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Service",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Como o Service do serviço de consulta de saldo sabe quais Pods devem receber o tráfego?",
+          "options": [
+            "Lendo diretamente o histórico de commits no Git.",
+            "Pelo nome da máquina física onde o desenvolvedor compilou o código.",
+            "Por meio de selectors que casam com as labels dos Pods."
+          ],
+          "answer": 2,
+          "explanation": "Services usam seletores de rótulos (label selectors) para descobrir dinamicamente os Pods saudáveis que fazem parte do conjunto de endpoints.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q20",
+          "type": "case",
+          "topic": "Kubernetes",
+          "subtopic": "Deployment e Service",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma API rodando em Kubernetes sofreu queda em um de seus três Pods após pico de memória. O objeto Deployment recriou automaticamente um novo Pod com um novo endereço IP. Para que os clientes internos continuem acessando a API sem alterar endereços manualmente, deve-se utilizar um objeto:",
+          "options": [
+            "ConfigMap.",
+            "PersistentVolume.",
+            "Dockerfile.",
+            "Service.",
+            "Job."
+          ],
+          "answer": 3,
+          "explanation": "O Service fornece um IP virtual e nome DNS estáveis no cluster, roteando requisições pelos seletores de labels independentemente da troca de IP dos Pods.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q21",
+          "type": "truefalse",
+          "topic": "Kubernetes",
+          "subtopic": "ConfigMap e Secret",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: ConfigMap guarda parâmetros não sensíveis (como URL e timeout) e Secret guarda credenciais (como senha do banco). No cluster de relatórios, a URL da API foi colocada em ConfigMap e a senha do banco em Secret, mantendo a imagem Docker limpa. Isso segue a boa prática do Kubernetes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Separar configurações (ConfigMap) e segredos (Secret) da imagem permite reutilizar a mesma imagem em desenvolvimento, homologação e produção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q22",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Volumes",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No cluster de relatórios, um Pod gera arquivos PDF que precisam continuar existindo mesmo que o Pod seja reiniciado em outro Node. Qual recurso o Pod deve usar para requisitar armazenamento persistente?",
+          "options": [
+            "PersistentVolumeClaim (PVC)",
+            "ConfigMap",
+            "ClusterIP"
+          ],
+          "answer": 0,
+          "explanation": "O Pod monta um PersistentVolumeClaim (PVC), que se vincula a um PersistentVolume (PV) cujo ciclo de vida independe do Pod.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q23",
+          "type": "match",
+          "topic": "Kubernetes",
+          "subtopic": "Configuração e Volumes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os recursos do cluster de relatórios ao dado que cada um gerencia.",
+          "pairs": [
+            {
+              "left": "ConfigMap",
+              "right": "Parâmetros de configuração não sensíveis"
+            },
+            {
+              "left": "Secret",
+              "right": "Senhas, chaves e tokens sensíveis"
+            },
+            {
+              "left": "PersistentVolumeClaim",
+              "right": "Requisição de disco que sobrevive ao Pod"
+            }
+          ],
+          "explanation": "ConfigMap armazena configurações comuns; Secret armazena dados confidenciais; PVC solicita armazenamento persistente vinculado a um PV.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q31",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "ConfigMap e Secret",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cluster de relatórios, por que a equipe não deve colocar senhas de banco diretamente em um ConfigMap?",
+          "options": [
+            "Porque ConfigMap só aceita arquivos binários compilados.",
+            "Porque ConfigMap não se destina a dados confidenciais; senhas devem ir em Secret.",
+            "Porque ConfigMap apaga os dados sempre que um Pod reinicia."
+          ],
+          "answer": 1,
+          "explanation": "ConfigMap é voltado a configurações não sensíveis; credenciais, tokens e chaves devem ser armazenados em Secrets.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q24",
+          "type": "case",
+          "topic": "Kubernetes",
+          "subtopic": "Configuração e Volumes",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Um administrador precisa configurar uma aplicação em Kubernetes para que ela receba a senha de acesso ao banco de dados e o endereço do servidor de e-mail sem embutir esses valores na imagem Docker. Os recursos do Kubernetes indicados respectivamente são:",
+          "options": [
+            "Service e Deployment.",
+            "Ingress e Namespace.",
+            "NodePort e LoadBalancer.",
+            "ReplicaSet e DaemonSet.",
+            "Secret e ConfigMap."
+          ],
+          "answer": 4,
+          "explanation": "Dados sensíveis (senha) devem ir em um Secret, enquanto parâmetros gerais não sensíveis (endereço do servidor de e-mail) vão em um ConfigMap.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c5",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q25",
+          "type": "truefalse",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o Rancher é uma plataforma de gerenciamento de clusters Kubernetes que centraliza administração, controle de acesso (RBAC) e implantação de múltiplos clusters. O time de plataforma do banco usa o Rancher para gerenciar clusters de homologação e produção em um único painel. Isso corresponde ao papel do Rancher.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O Rancher gerencia múltiplos clusters Kubernetes (locais ou em nuvem), unificando autenticação, RBAC, políticas e catálogos de aplicações.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l2q26",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No time de plataforma, há três clusters Kubernetes diferentes (desenvolvimento, homologação e produção). Qual ganho direto o uso do Rancher traz em relação a operar cada cluster isoladamente?",
+          "options": [
+            "Eliminar o uso de redes e Services dentro dos clusters.",
+            "Substituir a necessidade de usar containers e imagens.",
+            "Centralizar controle de acesso (RBAC), políticas e visibilidade dos clusters em um só ponto."
+          ],
+          "answer": 2,
+          "explanation": "O Rancher fornece plano de controle único para administrar usuários, permissões RBAC, provisionamento e monitoramento de vários clusters Kubernetes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l2q27",
+          "type": "quick",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual afirmação diferencia corretamente Kubernetes e Rancher no time de plataforma?",
+          "options": [
+            "Kubernetes é o orquestrador de containers; Rancher é uma plataforma para gerenciar múltiplos clusters Kubernetes.",
+            "Rancher é o formato de arquivo de imagem; Kubernetes é o editor de Dockerfile.",
+            "Kubernetes só funciona no Windows; Rancher só funciona sem rede."
+          ],
+          "answer": 0,
+          "explanation": "Kubernetes orquestra os containers e Pods dentro de um cluster; Rancher atua acima dele para provisionar e governar vários clusters Kubernetes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l2q28",
+          "type": "truefalse",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ao adotar o Rancher, a equipe deixa de usar objetos do Kubernetes como Pods, Deployments e Services, pois o Rancher substitui completamente o motor do Kubernetes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O Rancher gerencia clusters Kubernetes padronizados, mantendo e operando normalmente Pods, Deployments, Services e demais recursos da API Kubernetes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l2q29",
+          "type": "mcq5",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em ambientes corporativos com múltiplos clusters Kubernetes distribuídos, o uso da ferramenta Rancher tem como papel principal:",
+          "options": [
+            "centralizar o provisionamento, a governança, o controle de acesso (RBAC) e a operação dos clusters.",
+            "atuar como linguagem de programação compilada dedicada exclusivamente à criação de containers.",
+            "substituir o protocolo TCP/IP e o DNS na comunicação interna entre os Worker Nodes.",
+            "converter código-fonte Java diretamente em máquinas virtuais pesadas sem uso de imagens.",
+            "impedir a execução automatizada de pipelines de CI/CD em repositórios Git corporativos."
+          ],
+          "answer": 0,
+          "explanation": "O Rancher é uma plataforma de gerenciamento multi-cluster Kubernetes que centraliza provisionamento, RBAC, políticas e implantação de aplicações.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "prova"
+        },
+        {
+          "id": "u5l2q30",
+          "type": "case",
+          "topic": "Kubernetes",
+          "subtopic": "Rancher",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma instituição financeira opera quatro clusters Kubernetes separados por ambiente e região, enfrentando dificuldade para padronizar permissões de acesso e auditar políticas entre eles. A adoção do Rancher resolve esse problema ao:",
+          "options": [
+            "unificar todos os servidores físicos corporativos em uma única máquina sem virtualização.",
+            "fornecer gerenciamento centralizado multi-cluster com RBAC e políticas unificadas.",
+            "eliminar completamente o uso de containers nos ambientes de desenvolvimento e homologação.",
+            "exigir recompilação manual de todas as imagens Docker a cada reinício de Pod.",
+            "desabilitar o agendamento automático de cargas gerenciado pelo Control Plane."
+          ],
+          "answer": 1,
+          "explanation": "O Rancher resolve a fragmentação multi-cluster oferecendo painel e plano de gerenciamento centralizado com RBAC, catálogos e políticas consistentes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l2c6",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u5l3",
+      "order": 3,
+      "title": "Estratégias de implantação",
+      "concepts": [
+        {
+          "id": "u5l3c1",
+          "title": "Deploy sem indisponibilidade e readiness",
+          "summary": "Para atualizar sistemas sem derrubar usuários (zero-downtime), o orquestrador usa sondas de prontidão (readiness probes): a nova instância só recebe tráfego depois de responder que está pronta, evitando erros durante a inicialização."
+        },
+        {
+          "id": "u5l3c2",
+          "title": "Blue/Green Deployment",
+          "summary": "No Blue/Green Deployment mantêm-se dois ambientes idênticos: Blue (ativo em produção) e Green (nova versão). Após testar o Green, o roteador vira 100% do tráfego para ele. Se houver falha, basta reverter o roteamento para o Blue (rollback imediato)."
+        },
+        {
+          "id": "u5l3c3",
+          "title": "Canary Release",
+          "summary": "No Canary Release, a nova versão é liberada primeiro para uma pequena fração do tráfego ou grupo reduzido de usuários (ex.: 5%). Monitoram-se erros e latência; se estiver saudável, amplia-se gradualmente até 100%."
+        },
+        {
+          "id": "u5l3c4",
+          "title": "Comparação entre Blue/Green e Canary",
+          "summary": "Blue/Green oferece troca e rollback instantâneos, mas exige infraestrutura duplicada durante a transição. Canary reduz o raio de impacto de falhas em produção e consome menos recursos extras, porém exige roteamento gradual e boa observabilidade."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u5l3q01",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a sonda de prontidão (readiness) indica quando uma nova instância já terminou de iniciar e pode receber requisições; a sonda de vida (liveness) verifica se o processo travou e precisa reiniciar. Na atualização do módulo de transferências, configurar a readiness probe evita que o balanceador envie clientes para um container que ainda está carregando o banco.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Sem readiness probe, o balanceador pode rotear tráfego assim que o processo sobe, gerando erros 502/503 enquanto a aplicação ainda inicializa.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l3q02",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Durante a atualização do módulo de transferências em horário comercial, usuários receberam erros por 10 segundos porque o balanceador enviou tráfego antes da aplicação abrir conexões. Qual verificação faltou configurar?",
+          "options": [
+            "Readiness probe (sonda de prontidão).",
+            "Aumento manual do tamanho da imagem Docker.",
+            "Remoção do controle de versão."
+          ],
+          "answer": 0,
+          "explanation": "A readiness probe garante que o Service/balanceador só inclua o Pod ou instância no pool após a aplicação sinalizar que está pronta para atender.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l3q03",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No módulo de transferências, além da readiness probe, por que o encerramento gracioso (graceful shutdown) é importante ao desligar a versão antiga?",
+          "options": [
+            "Para apagar os logs antigos do servidor automaticamente.",
+            "Para concluir requisições já em andamento antes de fechar o processo.",
+            "Para impedir que a nova versão inicie antes da meia-noite."
+          ],
+          "answer": 1,
+          "explanation": "O graceful shutdown espera as requisições ativas terminarem (e recusa novas conexões) antes de encerrar o container, evitando corte abrupto para o usuário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l3q04",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na atualização do módulo de transferências, a liveness probe tem a função de sinalizar que o container está pronto para receber tráfego inicial, sem nunca reiniciar um processo travado.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Quem controla a entrada de tráfego é a readiness probe; a liveness probe detecta processos travados para reiniciá-los.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l3q05",
+          "type": "mcq5",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em implantações sem indisponibilidade (zero-downtime) em clusters de containers, a verificação que impede o roteamento de tráfego para uma nova instância enquanto ela ainda inicializa suas dependências é a:",
+          "options": [
+            "compactação de imagem em camadas.",
+            "pipeline de compilação estática.",
+            "readiness probe.",
+            "remoção do balanceador de carga.",
+            "execução de testes unitários em produção."
+          ],
+          "answer": 2,
+          "explanation": "A readiness probe informa ao orquestrador quando a instância está apta a receber requisições, evitando falhas durante a partida.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q06",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no Blue/Green Deployment há dois ambientes completos (Blue = atual, Green = novo); após validar o Green, o balanceador direciona todo o tráfego para o Green e mantém o Blue em espera para rollback rápido. Na virada do portal de investimentos, 100% dos usuários passaram do Blue para o Green com um ajuste de roteador. Isso é Blue/Green Deployment.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Manter os dois ambientes paralelos e alternar o roteador integralmente entre eles caracteriza o Blue/Green Deployment.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l3q07",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Logo após virar o tráfego do portal de investimentos para o ambiente Green, surgiu um erro crítico. Como fazer rollback imediato na estratégia Blue/Green?",
+          "options": [
+            "Desligar os dois ambientes por duas horas para reinstalar.",
+            "Recompilar o código da versão antiga do zero no ambiente Green.",
+            "Reverter o roteamento/balanceador de volta para o ambiente Blue que ficou preservado."
+          ],
+          "answer": 2,
+          "explanation": "Como o ambiente Blue permanece intacto durante a transição, basta apontar o roteador de volta para ele para restaurar a versão anterior em segundos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l3q08",
+          "type": "order_code",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene as etapas de uma implantação Blue/Green bem-sucedida no portal de investimentos.",
+          "lines": [
+            "1. Ambiente Blue atende 100% do tráfego de produção",
+            "2. Nova versão é implantada no ambiente Green isolado",
+            "3. Testes de fumaça e validação são executados no Green",
+            "4. Balanceador redireciona 100% do tráfego para o Green",
+            "5. Blue é mantido em reserva antes de ser desativado"
+          ],
+          "explanation": "Primeiro implanta-se e valida-se o Green sem afetar usuários; depois chaveia-se o tráfego para o Green mantendo o Blue como fallback.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l3q09",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na virada do portal de investimentos com Blue/Green, que cuidado especial deve existir se a nova versão alterar o esquema do banco de dados?",
+          "options": [
+            "Garantir compatibilidade retroativa do esquema para que Blue e Green funcionem durante a troca.",
+            "Apagar as tabelas antigas antes de testar o Green.",
+            "Impedir qualquer leitura no banco durante todo o mês."
+          ],
+          "answer": 0,
+          "explanation": "Se o Green exigir um esquema que quebra o Blue, um rollback imediato para o Blue falharia. Migrações compatíveis (expand-and-contract) preservam o rollback.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l3q10",
+          "type": "mcq5",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "A estratégia de implantação que utiliza dois ambientes de produção idênticos e paralelos, permitindo validar a nova versão fora do tráfego real e alternar 100% das requisições por meio do roteador, é conhecida como:",
+          "options": [
+            "Canary release gradual.",
+            "Feature toggle em código.",
+            "Rolling update sequencial.",
+            "Blue/green deployment.",
+            "Dark launch silencioso."
+          ],
+          "answer": 3,
+          "explanation": "Blue/green deployment mantém dois ambientes completos e chaveia todo o tráfego entre eles. Canary libera gradualmente para uma fração; rolling update substitui instâncias aos poucos no mesmo ambiente; feature toggle controla funcionalidades por flag.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q11",
+          "type": "case",
+          "topic": "Implantação",
+          "subtopic": "Blue/Green",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma equipe precisa publicar uma atualização crítica no sistema de home banking com exigência de rollback em menos de um minuto caso ocorra falha grave após a virada. Entre as estratégias abaixo, a que atende diretamente a esse requisito mantendo um ambiente de reserva pronto é:",
+          "options": [
+            "atualização manual direta nos servidores ativos em horário comercial.",
+            "desligamento programado de 2 horas para reinstalação.",
+            "eliminação do balanceador de carga.",
+            "compilação em tempo real no ambiente de produção.",
+            "blue/green deployment."
+          ],
+          "answer": 4,
+          "explanation": "No blue/green deployment, o ambiente anterior permanece intacto em espera, permitindo rollback quase instantâneo apenas revertendo o roteamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q12",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no Canary Release, a nova versão recebe inicialmente uma pequena parcela do tráfego (ex.: 5%) enquanto métricas de erro e latência são monitoradas; só depois avança para 25%, 50% e 100%. Ao lançar a nova regra de limite no app móvel para apenas 5% dos clientes antes de liberar para todos, a equipe aplicou Canary Release.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Expor gradualmente a nova versão a uma fração pequena do público real para validar estabilidade antes da expansão total é Canary Release.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l3q13",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na liberação canário da nova regra de limite no app móvel, os 5% iniciais apresentaram aumento na taxa de erros HTTP 500. Qual deve ser a ação da equipe?",
+          "options": [
+            "Expandir imediatamente para 100% dos usuários para coletar mais erros.",
+            "Interromper o avanço e redirecionar os 5% de volta para a versão estável.",
+            "Desligar os logs e métricas para não gerar alertas."
+          ],
+          "answer": 1,
+          "explanation": "O objetivo do Canary é justamente limitar o impacto de falhas: ao detectar degradação nos primeiros usuários, reverte-se a pequena fatia antes que atinja toda a base.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l3q14",
+          "type": "order_code",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene o fluxo de implantação Canary Release da nova regra de limite no app móvel.",
+          "lines": [
+            "1. Versão estável atende 100% do tráfego",
+            "2. Nova versão sobe recebendo 5% do tráfego",
+            "3. Equipe monitora latência, erros e métricas de negócio",
+            "4. Tráfego é ampliado gradualmente (25%, 50%, 100%)",
+            "5. Instâncias da versão antiga são encerradas"
+          ],
+          "explanation": "O Canary inicia com pequena fração, valida com observabilidade em produção real e só então amplia progressivamente até substituir a versão antiga.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l3q15",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No Canary Release da nova regra de limite, 100% dos usuários passam a usar a nova versão no primeiro segundo, exatamente como no Blue/Green.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A característica marcante do Canary Release é a exposição gradual (ex.: 5% -> 25% -> 100%), reduzindo o raio de impacto em produção.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l3q16",
+          "type": "mcq5",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "A estratégia de implantação que direciona inicialmente apenas uma pequena porcentagem do tráfego de produção para a nova versão, expandindo progressivamente conforme as métricas confirmam estabilidade, denomina-se:",
+          "options": [
+            "canary release.",
+            "blue/green deployment.",
+            "rolling update sem métricas.",
+            "big bang deployment.",
+            "recreate deployment."
+          ],
+          "answer": 0,
+          "explanation": "Canary release libera a nova versão para uma pequena fatia do tráfego real antes de expandir para todos. Big bang e recreate substituem tudo de uma vez; blue/green chaveia 100% entre dois ambientes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q17",
+          "type": "case",
+          "topic": "Implantação",
+          "subtopic": "Canary",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Para reduzir o risco de uma alteração no motor de recomendação afetar milhões de clientes simultaneamente, o time configurou o gateway para encaminhar 2% das requisições à nova versão por 30 minutos e só avançar se a taxa de erro permanecer abaixo de 0,1%. Essa abordagem é um exemplo de:",
+          "options": [
+            "blue/green deployment.",
+            "canary release.",
+            "integração contínua sem deploy.",
+            "recreate com janela de manutenção.",
+            "infraestrutura imperativa manual."
+          ],
+          "answer": 1,
+          "explanation": "Encaminhar uma pequena fração (2%) com validação por métricas antes de ampliar é a definição prática de canary release.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q18",
+          "type": "truefalse",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Blue/Green exige capacidade de infraestrutura dobrada durante a transição, mas dá rollback instantâneo; Canary consome bem menos capacidade extra e limita o impacto a poucos usuários, mas exige roteamento ponderado e monitoramento fino. Na decisão da equipe de release, se o orçamento de infraestrutura não comporta duplicar todo o parque de servidores, Canary é mais econômico que Blue/Green.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Como o Canary sobe apenas uma fração de instâncias novas para a fatia inicial, ele evita duplicar 100% da infraestrutura como faz o Blue/Green.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l3q19",
+          "type": "match",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe cada necessidade da equipe de release à estratégia de implantação mais adequada.",
+          "pairs": [
+            {
+              "left": "Troca instantânea de 100% do tráfego",
+              "right": "Blue/Green Deployment"
+            },
+            {
+              "left": "Testar em produção com apenas 5% dos usuários",
+              "right": "Canary Release"
+            },
+            {
+              "left": "Evitar tráfego antes da aplicação iniciar",
+              "right": "Readiness Probe"
+            }
+          ],
+          "explanation": "Blue/Green faz virada integral com ambiente espelho; Canary expõe gradualmente pequena fatia; readiness probe protege a inicialização.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l3q20",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na equipe de release, qual desvantagem costuma pesar contra o Blue/Green Deployment em sistemas muito grandes?",
+          "options": [
+            "A obrigatoriedade de desligar os usuários por várias horas.",
+            "A impossibilidade de fazer rollback se a nova versão falhar.",
+            "O custo temporário de manter dois ambientes completos em paralelo."
+          ],
+          "answer": 2,
+          "explanation": "A principal contrapartida do Blue/Green é o custo de infraestrutura dobrada durante a transição, já que ambos os ambientes precisam suportar a carga total.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l3q21",
+          "type": "quick",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que a equipe de release não deve adotar Canary Release sem ter métricas e alertas confiáveis?",
+          "options": [
+            "Porque não saberá detectar se a fatia canário está falhando antes de ampliar o tráfego.",
+            "Porque o Canary Release apaga o banco de dados sem métricas.",
+            "Porque métricas impedem o uso de balanceadores de carga."
+          ],
+          "answer": 0,
+          "explanation": "O Canary depende de observar rapidamente erros e latência na pequena fatia exposta; sem observabilidade, o risco acaba sendo propagado para 100%.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l3q22",
+          "type": "mcq5",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre as estratégias de implantação blue/green deployment e canary release, todas as afirmações estão corretas, EXCETO:",
+          "options": [
+            "blue/green exige maior capacidade temporária por manter dois ambientes equivalentes.",
+            "canary release reduz o impacto de defeitos ao expor inicialmente uma fração do tráfego.",
+            "canary release obriga a migração simultânea e imediata de 100% dos usuários na primeira etapa.",
+            "canary release depende de monitoramento contínuo para decidir a ampliação do tráfego.",
+            "blue/green permite rollback rápido redirecionando o tráfego para o ambiente anterior."
+          ],
+          "answer": 2,
+          "explanation": "Canary release caracteriza-se justamente pela liberação progressiva (pequena fração inicial), nunca por migração simultânea imediata de 100% dos usuários.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q23",
+          "type": "case",
+          "topic": "Implantação",
+          "subtopic": "Comparação",
+          "difficulty": 3,
+          "style": "caso_pratico",
+          "stem": "Uma instituição quer testar o comportamento real de uma nova versão sob tráfego de produção sem pagar pelo dobro de servidores completos nem arriscar toda a base de clientes de uma vez. A estratégia mais alinhada a esse cenário é:",
+          "options": [
+            "deploy manual sem balanceador de carga.",
+            "blue/green deployment com ambientes inteiros duplicados.",
+            "recreate com parada programada de madrugada.",
+            "canary release com aumento gradual de tráfego.",
+            "compilação local sem esteira de testes."
+          ],
+          "answer": 3,
+          "explanation": "Canary release permite validar com tráfego real usando apenas uma fração de instâncias extras, evitando o custo de duplicar 100% do ambiente e limitando o risco.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l3q24",
+          "type": "match",
+          "topic": "Implantação",
+          "subtopic": "Zero-downtime",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os mecanismos de atualização sem indisponibilidade do módulo de transferências.",
+          "pairs": [
+            {
+              "left": "Readiness probe",
+              "right": "Libera o Pod para receber tráfego após iniciar"
+            },
+            {
+              "left": "Liveness probe",
+              "right": "Reinicia o container se o processo travar"
+            },
+            {
+              "left": "Graceful shutdown",
+              "right": "Conclui requisições ativas antes de encerrar"
+            }
+          ],
+          "explanation": "Readiness controla entrada no balanceador; liveness recupera processos travados; graceful shutdown evita interromper requisições em curso.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l3c1",
+          "level": "praticar",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "u5l4",
+      "order": 4,
+      "title": "Observabilidade e DevSecOps",
+      "concepts": [
+        {
+          "id": "u5l4c1",
+          "title": "Observabilidade e Logs estruturados",
+          "summary": "Observabilidade é a capacidade de entender o estado interno de um sistema a partir de suas saídas externas (logs, métricas e traces). Logs registram eventos discretos com timestamp e contexto; logs estruturados (ex.: JSON) facilitam busca e correlação."
+        },
+        {
+          "id": "u5l4c2",
+          "title": "Métricas e Monitoramento Contínuo",
+          "summary": "Métricas são medições numéricas agregáveis ao longo do tempo (latência, taxa de erro, tráfego, uso de CPU). O monitoramento contínuo acompanha essas métricas em painéis e dispara alertas proativos quando limites (SLOs/limiares) são violados."
+        },
+        {
+          "id": "u5l4c3",
+          "title": "Traces distribuídos",
+          "summary": "Um trace distribuído acompanha o caminho completo de uma requisição através de vários microsserviços usando um identificador único (trace_id). Cada etapa executada em um serviço é um span, revelando onde há gargalos ou falhas."
+        },
+        {
+          "id": "u5l4c4",
+          "title": "DevSecOps e Shift-Left Security",
+          "summary": "DevSecOps integra segurança como responsabilidade compartilhada em todo o ciclo de DevOps. A abordagem shift-left antecipa verificações de segurança para o início do desenvolvimento (IDE, commit e pull request), reduzindo o custo de correção."
+        },
+        {
+          "id": "u5l4c5",
+          "title": "Segurança em pipelines (SAST, DAST, SCA e segredos)",
+          "summary": "Na pipeline, SAST analisa código-fonte estaticamente sem executar; SCA verifica vulnerabilidades em bibliotecas de terceiros; varredura de segredos detecta chaves vazadas no Git; DAST testa a aplicação já em execução procurando falhas exploráveis."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u5l4q01",
+          "type": "truefalse",
+          "topic": "Observabilidade",
+          "subtopic": "Logs",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: logs registram eventos discretos (o que aconteceu, quando e em qual contexto); em formato estruturado (JSON), campos como timestamp, level e request_id permitem filtrar milhares de linhas rapidamente. Na investigação de erro de uma transação bancária, gravar logs em JSON com request_id facilita encontrar exatamente a falha daquela operação.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Logs estruturados permitem indexação e consultas rápidas por campos específicos como request_id ou nível de severidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l4q02",
+          "type": "quick",
+          "topic": "Observabilidade",
+          "subtopic": "Logs",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Ao investigar o erro na transação bancária, o time percebeu que os logs continham senhas e números completos de cartão em texto puro. Qual regra de segurança em logs foi violada?",
+          "options": [
+            "Nunca registrar segredos ou dados sensíveis sem mascaramento nos logs.",
+            "Logs devem ser gravados apenas uma vez por mês.",
+            "Logs só podem conter mensagens de sucesso."
+          ],
+          "answer": 0,
+          "explanation": "Dados sensíveis (senhas, tokens, números completos de cartão) nunca devem ser gravados em texto puro nos logs, devendo ser omitidos ou mascarados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l4q03",
+          "type": "quick",
+          "topic": "Observabilidade",
+          "subtopic": "Logs",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na investigação de transações bancárias em ambiente com 10 containers, por que centralizar os logs fora dos containers é essencial?",
+          "options": [
+            "Porque logs centralizados eliminam a necessidade de banco de dados transacional.",
+            "Porque containers são efêmeros e seus logs locais somem quando o Pod é recriado.",
+            "Porque containers não conseguem escrever na saída padrão (stdout)."
+          ],
+          "answer": 1,
+          "explanation": "Coletar logs da saída padrão para um repositório central preserva o histórico mesmo após o reinício ou remoção de containers.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l4q04",
+          "type": "truefalse",
+          "topic": "Observabilidade",
+          "subtopic": "Logs",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na investigação de erro de transação bancária, os três pilares clássicos da observabilidade são logs, métricas e traces.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Logs (eventos discretos), métricas (séries numéricas) e traces (rastreamento de requisições) formam os três pilares da observabilidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l4q05",
+          "type": "mcq5",
+          "topic": "Observabilidade",
+          "subtopic": "Pilares",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Na arquitetura de observabilidade de aplicações modernas, os três pilares fundamentais responsáveis por permitir o entendimento do estado interno do sistema são:",
+          "options": [
+            "firewalls, proxies e antivírus.",
+            "branches, commits e pull requests.",
+            "containers, imagens e volumes.",
+            "requisitos, protótipos e cronogramas.",
+            "logs, métricas e traces."
+          ],
+          "answer": 4,
+          "explanation": "Observabilidade baseia-se em logs (eventos), métricas (medições numéricas ao longo do tempo) e traces (fluxo distribuído das requisições).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c1",
+          "level": "prova"
+        },
+        {
+          "id": "u5l4q06",
+          "type": "truefalse",
+          "topic": "Observabilidade",
+          "subtopic": "Métricas",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: métricas são valores numéricos medidos ao longo do tempo (como requisições por segundo, latência p95 e taxa de erro) usados em gráficos e alertas. No painel de saúde da API de cartões, um alerta dispara quando a taxa de erros HTTP 5xx ultrapassa 2% por 5 minutos. Isso é monitoramento contínuo baseado em métricas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Coletar séries numéricas continuamente e acionar alertas quando um limiar é violado caracteriza o monitoramento contínuo por métricas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l4q07",
+          "type": "quick",
+          "topic": "Observabilidade",
+          "subtopic": "Métricas",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No painel de saúde da API de cartões, por que acompanhar a latência no percentil 95 (p95) é mais informativo do que olhar apenas a média?",
+          "options": [
+            "Porque o p95 substitui completamente a necessidade de registrar logs.",
+            "Porque a média sempre retorna zero em sistemas distribuídos.",
+            "Porque a média esconde picos de lentidão que afetam parte dos usuários."
+          ],
+          "answer": 2,
+          "explanation": "Poucas requisições muito rápidas podem puxar a média para baixo e mascarar lentidão grave nos 5% mais lentos; percentis (p95, p99) revelam a cauda longa.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l4q08",
+          "type": "match",
+          "topic": "Observabilidade",
+          "subtopic": "Métricas",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os sinais de monitoramento da API de cartões ao que cada um mede.",
+          "pairs": [
+            {
+              "left": "Latência",
+              "right": "Tempo gasto para atender uma requisição"
+            },
+            {
+              "left": "Tráfego",
+              "right": "Volume de requisições por segundo"
+            },
+            {
+              "left": "Erros",
+              "right": "Taxa de requisições que falham (ex.: HTTP 5xx)"
+            },
+            {
+              "left": "Saturação",
+              "right": "Quão próximo do limite de recurso o serviço está"
+            }
+          ],
+          "explanation": "Esses são os quatro sinais dourados (golden signals) de monitoramento: latência, tráfego, erros e saturação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l4q25",
+          "type": "truefalse",
+          "topic": "Observabilidade",
+          "subtopic": "Métricas",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No painel de saúde da API de cartões, o monitoramento contínuo serve apenas para gerar relatórios mensais após reclamações de clientes, não disparando alertas automáticos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Monitoramento contínuo coleta métricas em tempo real e dispara alertas automáticos assim que um limiar de saúde é violado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l4q09",
+          "type": "mcq5",
+          "topic": "Observabilidade",
+          "subtopic": "Métricas",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No contexto de observabilidade e monitoramento contínuo, a principal diferença entre métricas e logs está no fato de que as métricas:",
+          "options": [
+            "representam valores numéricos agregáveis ao longo do tempo, ideais para tendências e alertas.",
+            "armazenam o texto completo de cada exceção de pilha ocorrida no código da aplicação.",
+            "só podem ser coletadas manualmente por um operador conectado diretamente ao servidor.",
+            "substituem a necessidade de autenticação e autorização em APIs REST corporativas.",
+            "registram exclusivamente o código-fonte das definições de pipelines de integração."
+          ],
+          "answer": 0,
+          "explanation": "Métricas são séries temporais numéricas compactas e eficientes para gráficos, agregações e alertas; logs registram eventos discretos detalhados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c2",
+          "level": "prova"
+        },
+        {
+          "id": "u5l4q10",
+          "type": "truefalse",
+          "topic": "Observabilidade",
+          "subtopic": "Traces",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: um trace distribuído usa um trace_id único propagado entre serviços, e cada operação interna gera um span com tempo de início e duração. Ao investigar lentidão entre o API Gateway e o serviço de cadastro, o trace mostrou que o span da consulta ao banco consumiu 1,8 s dos 2,0 s totais. Isso demonstra o uso de traces distribuídos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Traces distribuídos quebram a requisição em spans por serviço/operação, permitindo localizar exatamente onde ocorreu o gargalo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l4q11",
+          "type": "quick",
+          "topic": "Observabilidade",
+          "subtopic": "Traces",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Para que o trace distribuído conecte a chamada do API Gateway até o serviço de cadastro, o que precisa ser propagado nos cabeçalhos das requisições?",
+          "options": [
+            "O identificador de correlação do trace (trace_id).",
+            "A senha do administrador do banco de dados.",
+            "O arquivo Dockerfile completo do container."
+          ],
+          "answer": 0,
+          "explanation": "Cada serviço lê e propaga o contexto de rastreamento (como o trace_id) nos cabeçalhos HTTP ou mensagens de fila para ligar todos os spans ao mesmo trace.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l4q12",
+          "type": "quick",
+          "topic": "Observabilidade",
+          "subtopic": "Traces",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Entre o API Gateway e o serviço de cadastro, em qual situação um trace distribuído ajuda mais do que uma métrica global isolada?",
+          "options": [
+            "Quando se deseja apenas saber o espaço livre em disco do servidor.",
+            "Quando é preciso rastrear exatamente por quais serviços uma requisição específica passou e quanto tempo levou em cada etapa.",
+            "Quando a aplicação é um script local sem chamadas de rede."
+          ],
+          "answer": 1,
+          "explanation": "Traces revelam o caminho causal ponta a ponta de requisições individuais em arquiteturas distribuídas, complementando métricas agregadas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l4q26",
+          "type": "match",
+          "topic": "Observabilidade",
+          "subtopic": "Traces",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os termos do rastreamento distribuído entre o API Gateway e o serviço de cadastro.",
+          "pairs": [
+            {
+              "left": "Trace",
+              "right": "Jornada completa da requisição entre serviços"
+            },
+            {
+              "left": "Span",
+              "right": "Etapa individual com início e duração"
+            },
+            {
+              "left": "trace_id",
+              "right": "Identificador propagado nos cabeçalhos"
+            }
+          ],
+          "explanation": "Um trace reúne vários spans ligados pelo mesmo trace_id propagado entre os serviços.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l4q13",
+          "type": "case",
+          "topic": "Observabilidade",
+          "subtopic": "Traces",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Em uma arquitetura de microsserviços, uma chamada de checkout percorre quatro serviços diferentes e apresenta lentidão intermitente. O recurso de observabilidade que permite visualizar a linha do tempo completa dessa requisição entre todos os serviços e identificar qual etapa causou o atraso é:",
+          "options": [
+            "a infraestrutura declarativa no Git.",
+            "o trace distribuído (com seus spans).",
+            "o empacotamento em Dockerfile.",
+            "o controle de acesso via RBAC.",
+            "o merge frequente na branch principal."
+          ],
+          "answer": 1,
+          "explanation": "O trace distribuído correlaciona todas as chamadas de uma requisição ponta a ponta por meio de spans encadeados, expondo o serviço gargalo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c3",
+          "level": "prova"
+        },
+        {
+          "id": "u5l4q14",
+          "type": "truefalse",
+          "topic": "DevSecOps",
+          "subtopic": "Shift-left",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: DevSecOps traz a segurança para todo o ciclo de vida (shift-left), em vez de deixá-la só para uma auditoria na véspera da produção. Bloquear uma vulnerabilidade ainda no pull request antes do merge aplica o princípio de shift-left em DevSecOps.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Shift-left significa deslocar os testes e controles de segurança para a esquerda na linha do tempo, detectando falhas o mais cedo possível.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l4q15",
+          "type": "quick",
+          "topic": "DevSecOps",
+          "subtopic": "Shift-left",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Por que bloquear vulnerabilidades antes do merge (shift-left) é vantajoso para o projeto?",
+          "options": [
+            "Porque impede que desenvolvedores escrevam testes unitários.",
+            "Porque elimina a necessidade de criptografia em produção.",
+            "Corrigir falhas no desenvolvimento custa muito menos do que corrigir após o deploy em produção."
+          ],
+          "answer": 2,
+          "explanation": "Quanto mais tarde uma vulnerabilidade é encontrada, maior o custo de correção e o risco de exposição. Antecipar na esteira reduz risco e retrabalho.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l4q16",
+          "type": "quick",
+          "topic": "DevSecOps",
+          "subtopic": "Shift-left",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em termos culturais, o que muda quando uma equipe adota DevSecOps antes do merge?",
+          "options": [
+            "Segurança passa a ser responsabilidade compartilhada entre desenvolvimento, operações e segurança.",
+            "Apenas o time de auditoria externa pode ler o código uma vez por ano.",
+            "Desenvolvedores ficam proibidos de usar controles automatizados."
+          ],
+          "answer": 0,
+          "explanation": "DevSecOps integra segurança no trabalho diário de desenvolvimento e operações por meio de automação e responsabilidade compartilhada.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l4q17",
+          "type": "truefalse",
+          "topic": "DevSecOps",
+          "subtopic": "Shift-left",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na cultura DevSecOps, os testes de segurança são executados exclusivamente de forma manual após o sistema já estar em produção há seis meses.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. DevSecOps automatiza verificações desde as fases iniciais (IDE, commit, build e homologação), seguindo o princípio shift-left.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l4q18",
+          "type": "mcq5",
+          "topic": "DevSecOps",
+          "subtopic": "Shift-left",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No contexto de DevSecOps, a expressão \"shift-left security\" refere-se à prática de:",
+          "options": [
+            "transferir toda a responsabilidade de segurança exclusivamente para o usuário final do sistema.",
+            "postergar todos os testes de segurança para depois da implantação definitiva em produção.",
+            "antecipar verificações e controles de segurança para as etapas iniciais do ciclo de desenvolvimento.",
+            "remover verificações de segurança da pipeline contínua para acelerar o deploy final.",
+            "substituir firewalls de rede e controle de acesso por comentários no código-fonte."
+          ],
+          "answer": 2,
+          "explanation": "Shift-left security antecipa análises e controles de segurança para o início do ciclo (IDE, pull request, build), reduzindo custo e risco.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c4",
+          "level": "prova"
+        },
+        {
+          "id": "u5l4q19",
+          "type": "truefalse",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: SAST analisa o código-fonte sem executá-lo; DAST testa a aplicação rodando (caixa-preta); SCA verifica vulnerabilidades conhecidas em bibliotecas de terceiros. No portão de segurança da esteira, rodar SAST e SCA ainda no build detecta falhas no código próprio e em dependências antes mesmo de subir o servidor. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. SAST e SCA não exigem a aplicação em execução, podendo rodar logo no estágio de build/CI; já o DAST exige o ambiente no ar (ex.: homologação).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u5l4q20",
+          "type": "match",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione cada verificação do portão de segurança da esteira ao seu foco.",
+          "pairs": [
+            {
+              "left": "SAST",
+              "right": "Análise estática do código-fonte sem execução"
+            },
+            {
+              "left": "DAST",
+              "right": "Teste dinâmico da aplicação em execução"
+            },
+            {
+              "left": "SCA",
+              "right": "Varredura de vulnerabilidades em dependências"
+            },
+            {
+              "left": "Secret scanning",
+              "right": "Detecção de chaves e senhas no repositório"
+            }
+          ],
+          "explanation": "SAST = estático no código próprio; DAST = dinâmico no app rodando; SCA = bibliotecas/dependências de terceiros; secret scanning = credenciais vazadas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u5l4q21",
+          "type": "quick",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No portão de segurança da esteira, um desenvolvedor enviou por engano uma chave de API no commit. Qual verificação automática bloqueia esse vazamento antes do merge?",
+          "options": [
+            "Teste de carga em produção.",
+            "Varredura de segredos (secret scanning).",
+            "Sonda liveness do Kubernetes."
+          ],
+          "answer": 1,
+          "explanation": "Ferramentas de secret scanning analisam commits e histórico buscando padrões de chaves, tokens e senhas antes que sejam expostos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u5l4q22",
+          "type": "quick",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual verificação do portão de segurança exige que a aplicação já esteja implantada e rodando (por exemplo, em homologação) para simular ataques via HTTP?",
+          "options": [
+            "SCA (Análise de Composição de Software).",
+            "SAST (Análise Estática de Segurança de Aplicações).",
+            "DAST (Análise Dinâmica de Segurança de Aplicações)."
+          ],
+          "answer": 2,
+          "explanation": "DAST interage com a aplicação em execução enviando requisições para identificar falhas como injeção e cabeçalhos inseguros.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u5l4q23",
+          "type": "case",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma equipe utiliza uma biblioteca open-source popular para geração de PDFs e precisa que a pipeline alerte automaticamente caso seja divulgada uma vulnerabilidade crítica conhecida (CVE) nessa dependência. A técnica DevSecOps específica para esse controle é:",
+          "options": [
+            "DAST (Dynamic Application Security Testing).",
+            "Readiness Probe.",
+            "Blue/Green Deployment.",
+            "SCA (Software Composition Analysis).",
+            "Trace distribuído."
+          ],
+          "answer": 3,
+          "explanation": "SCA (Análise de Composição de Software) inventaria bibliotecas e dependências de terceiros, comparando-as com bases de vulnerabilidades conhecidas (CVEs).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "prova"
+        },
+        {
+          "id": "u5l4q24",
+          "type": "mcq5",
+          "topic": "DevSecOps",
+          "subtopic": "Pipelines de segurança",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre as práticas de segurança automatizadas em pipelines DevSecOps, é correto afirmar todas as opções abaixo, EXCETO:",
+          "options": [
+            "SAST analisa o código-fonte em busca de padrões vulneráveis sem precisar executá-lo.",
+            "DAST testa a aplicação em execução para identificar falhas exploráveis em tempo de execução.",
+            "SCA verifica vulnerabilidades conhecidas em pacotes e bibliotecas de terceiros.",
+            "a varredura de segredos ajuda a impedir que tokens e senhas entrem no repositório.",
+            "SAST substitui integralmente DAST, testes de regressão e controle de acesso em produção."
+          ],
+          "answer": 4,
+          "explanation": "SAST complementa DAST, SCA e controles em execução; nenhuma técnica isolada substitui todas as outras camadas de segurança e testes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u5l4c5",
+          "level": "prova"
+        }
+      ]
+    }
+  ]
+}
