@@ -1,0 +1,2730 @@
+{
+  "schema": 1,
+  "pack": "u7-governanca-ti",
+  "version": 1,
+  "unit": {
+    "id": "u7",
+    "order": 7,
+    "title": "Governança de TI",
+    "editalTopics": [
+      "PMBOK 8ª edição, portfólio de projetos e produtos digitais, stakeholders e comunicação",
+      "ITIL (Version 5), gestão de níveis de serviço (SLAs e OLAs) e melhoria contínua",
+      "COBIT 2019, planejamento estratégico de TIC (PETIC, PDTIC) e alinhamento estratégico",
+      "Gestão financeira de TI (TCO, ROI, CAPEX, OPEX, FinOps) e riscos (ABNT NBR ISO 31000:2018)",
+      "Contratações de TIC (Lei nº 14.133/2021), critérios de desempenho e conformidade, redação técnica, interoperabilidade e fundamentos de TOGAF"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "u7l1",
+      "order": 1,
+      "title": "Projetos e portfólio",
+      "concepts": [
+        {
+          "id": "u7l1c1",
+          "title": "Projetos, entrega de valor e PMBOK 8ª edição",
+          "summary": "Projeto é um esforço temporário para criar um produto, serviço ou resultado único, orientado à entrega de valor. Nas boas práticas do PMBOK (8ª edição), o planejamento adapta a abordagem ao contexto e usa técnicas como estimativa bottom-up (agregar custos/prazos de pacotes menores)."
+        },
+        {
+          "id": "u7l1c2",
+          "title": "Escopo e Estrutura Analítica do Projeto (EAP)",
+          "summary": "O escopo define o trabalho necessário para entregar o resultado do projeto. A Estrutura Analítica do Projeto (EAP/WBS) decompõe hierarquicamente as entregas em pacotes gerenciáveis, servindo de base para estimativas e controle contra aumento descontrolado de escopo."
+        },
+        {
+          "id": "u7l1c3",
+          "title": "Gestão de stakeholders e comunicação",
+          "summary": "Stakeholders (partes interessadas) são pessoas ou grupos que afetam ou são afetados pelo projeto. Gerenciá-los envolve identificar interesses e influência, planejar comunicações claras e manter engajamento contínuo."
+        },
+        {
+          "id": "u7l1c4",
+          "title": "Gestão de portfólio de projetos",
+          "summary": "Enquanto um projeto foca fazer a entrega certa com eficiência, a gestão de portfólio seleciona, prioriza e balanceia projetos e programas para garantir que a organização invista nos esforços alinhados à estratégia e com maior valor."
+        },
+        {
+          "id": "u7l1c5",
+          "title": "Portfólio de produtos digitais",
+          "summary": "No portfólio de produtos digitais, times estáveis evoluem continuamente um produto (como o app do banco) medindo resultados de negócio e satisfação do usuário, em vez de encerrar a equipe ao fim de um projeto pontual."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u7l1q01",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "PMBOK",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: projeto é um esforço temporário com início e fim definidos para gerar resultado único e entregar valor; operações contínuas são repetitivas e permanentes. No projeto de modernização do Pix do banco, a equipe tem prazo e orçamento para lançar a nova plataforma e depois repassa para a sustentação. Isso caracteriza um projeto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Temporalidade e criação de entrega única visando valor definem um projeto, distinto da operação rotineira contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l1q02",
+          "type": "quick",
+          "topic": "Projetos",
+          "subtopic": "Estimativas",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No projeto de modernização do Pix, o gerente estimou o esforço de cada tarefa detalhada e somou todas elas para obter o custo total do projeto. Qual técnica foi usada?",
+          "options": [
+            "Estimativa bottom-up.",
+            "Estimativa análoga sem detalhamento.",
+            "Improvisação em produção."
+          ],
+          "answer": 0,
+          "explanation": "Na estimativa bottom-up, estima-se o nível mais granular dos pacotes de trabalho e agregam-se os valores até o total do projeto.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l1q03",
+          "type": "quick",
+          "topic": "Projetos",
+          "subtopic": "PMBOK",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Segundo a visão contemporânea de gerenciamento de projetos (PMBOK 8ª edição), qual deve ser o foco principal ao escolher entre abordagem preditiva, ágil ou híbrida?",
+          "options": [
+            "Proibir qualquer adaptação do processo durante o ciclo de vida.",
+            "Maximizar a entrega de valor considerando contexto, incerteza e necessidades das partes interessadas.",
+            "Eliminar o planejamento de riscos e comunicações."
+          ],
+          "answer": 1,
+          "explanation": "A adaptação (tailoring) orienta-se pela entrega de valor e pelas características reais do projeto e do ambiente.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l1q04",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "PMBOK",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No projeto de modernização do Pix, manter o sistema funcionando todos os dias no atendimento rotineiro ao cliente pelos próximos 10 anos é um projeto temporário.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Atividades contínuas e repetitivas de sustentação constituem operações, não um projeto temporário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l1q05",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "Escopo e EAP",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: a EAP (Estrutura Analítica do Projeto) organiza hierarquicamente todas as entregas do escopo, e o que não está na EAP não faz parte do escopo aprovado. No projeto de portal de crédito, o time usou a EAP para dividir o trabalho em módulos entregáveis. Isso segue a boa prática de escopo.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A EAP (WBS) decompõe 100% do escopo de entregas em componentes menores e gerenciáveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l1q06",
+          "type": "quick",
+          "topic": "Projetos",
+          "subtopic": "Escopo e EAP",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No projeto do portal de crédito, um solicitante pediu várias telas extras sem passar por avaliação de impacto nem atualizar a linha de base de escopo. Como se chama esse desvio?",
+          "options": [
+            "Estimativa bottom-up.",
+            "Decomposição da EAP.",
+            "Scope creep (aumento descontrolado do escopo)."
+          ],
+          "answer": 2,
+          "explanation": "Scope creep ocorre quando mudanças são adicionadas ao escopo sem controle formal de impacto em prazo, custo e qualidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l1q07",
+          "type": "quick",
+          "topic": "Projetos",
+          "subtopic": "Escopo e EAP",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que a EAP do portal de crédito é organizada principalmente por entregas (produtos/resultados) em vez de apenas por cargos dos funcionários?",
+          "options": [
+            "Para deixar claro o que precisa ser entregue e facilitar estimativas, prazos e aceitação.",
+            "Porque o PMBOK proíbe que pessoas trabalhem em projetos.",
+            "Para esconder o custo real do projeto."
+          ],
+          "answer": 0,
+          "explanation": "Decompor por entregas orienta o time ao resultado esperado e evita esquecer componentes essenciais do escopo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l1q08",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "Escopo e EAP",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na gestão de escopo do portal de crédito, a linha de base do escopo é composta apenas pela lista de nomes dos desenvolvedores, sem relação com a EAP.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A linha de base do escopo reúne a especificação/declaração do escopo aprovada, a EAP e o dicionário da EAP.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l1q09",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "Stakeholders",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: stakeholders incluem não só quem patrocina o projeto, mas também usuários finais, áreas regulatórias, fornecedores e equipes impactadas. No novo sistema de atendimento, os gerentes de agência que vão operar a tela são stakeholders importantes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Usuários finais e áreas operacionais afetadas pelo projeto são partes interessadas essenciais para o sucesso da entrega.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l1q10",
+          "type": "quick",
+          "topic": "Projetos",
+          "subtopic": "Comunicação",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Para evitar ruídos com os gerentes de agência no projeto do sistema de atendimento, o que o plano de comunicação deve definir?",
+          "options": [
+            "Apenas o modelo de teclado usado pela equipe de desenvolvimento.",
+            "Quem precisa da informação, qual conteúdo, com que frequência e por qual canal.",
+            "Que nenhuma informação seja enviada até o último dia do projeto."
+          ],
+          "answer": 1,
+          "explanation": "Um plano de comunicação eficaz mapeia público, mensagem, periodicidade, canal e responsável pelo envio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l1q11",
+          "type": "match",
+          "topic": "Projetos",
+          "subtopic": "Stakeholders",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione o perfil de stakeholder na matriz de poder e interesse à estratégia de engajamento adequada.",
+          "pairs": [
+            {
+              "left": "Alto poder e alto interesse",
+              "right": "Gerenciar de perto com comunicação frequente"
+            },
+            {
+              "left": "Alto poder e baixo interesse",
+              "right": "Manter satisfeito com resumos executivos"
+            },
+            {
+              "left": "Baixo poder e alto interesse",
+              "right": "Manter informado sobre avanços relevantes"
+            }
+          ],
+          "explanation": "A matriz poder x interesse ajuda a dosar o esforço de comunicação e engajamento conforme a influência e o interesse de cada grupo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l1q12",
+          "type": "truefalse",
+          "topic": "Projetos",
+          "subtopic": "Stakeholders",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No projeto do sistema de atendimento, a identificação de stakeholders deve ocorrer apenas no primeiro dia e nunca mais ser revista mesmo se surgirem novas áreas impactadas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Novas partes interessadas podem surgir ao longo do projeto, exigindo identificação e revisão contínua do engajamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l1q13",
+          "type": "truefalse",
+          "topic": "Portfólio",
+          "subtopic": "Gestão de portfólio",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: gerenciamento de projetos foca entregar certo o projeto escolhido; gerenciamento de portfólio foca escolher os projetos certos alinhados à estratégia e à capacidade financeira. No comitê executivo do banco, decidir quais 5 projetos de TI entre 20 propostas serão financiados no ano é gestão de portfólio.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Seleção, priorização e balanceamento de investimentos de acordo com objetivos estratégicos é o papel da gestão de portfólio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l1q14",
+          "type": "quick",
+          "topic": "Portfólio",
+          "subtopic": "Gestão de portfólio",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No comitê executivo do banco, um projeto em andamento perdeu o alinhamento estratégico após mudança regulatória. O que a gestão de portfólio pode decidir?",
+          "options": [
+            "Esconder o projeto dos relatórios do comitê.",
+            "Continuar gastando até o fim mesmo sem benefício nenhum.",
+            "Repriorizar, suspender ou encerrar o projeto para realocar orçamento em iniciativas de maior valor."
+          ],
+          "answer": 2,
+          "explanation": "O portfólio é revisado periodicamente para assegurar que os recursos continuem alocados nas iniciativas que entregam mais valor estratégico.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l1q15",
+          "type": "quick",
+          "topic": "Portfólio",
+          "subtopic": "Gestão de portfólio",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual afirmação distingue corretamente Programa e Portfólio no comitê executivo do banco?",
+          "options": [
+            "Programa agrupa projetos relacionados para obter benefícios coordenados; Portfólio reúne projetos, programas e operações alinhados à estratégia.",
+            "Programa é menor que uma tarefa; Portfólio é o nome de um servidor web.",
+            "Não há diferença: ambos proíbem priorização de orçamento."
+          ],
+          "answer": 0,
+          "explanation": "Projetos de um programa compartilham objetivo comum interdependente; já o portfólio abrange todo o conjunto de investimentos estratégicos, mesmo independentes.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l1q16",
+          "type": "truefalse",
+          "topic": "Portfólio",
+          "subtopic": "Gestão de portfólio",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na gestão de portfólio do banco, todos os projetos de um mesmo portfólio precisam obrigatoriamente ser dependentes entre si e pertencer ao mesmo sistema.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Projetos de um portfólio não precisam ser interdependentes; o elo comum é o alinhamento estratégico e a disputa por recursos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l1q17",
+          "type": "mcq5",
+          "topic": "Portfólio",
+          "subtopic": "Gestão de portfólio",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No âmbito da governança corporativa de TI, a disciplina responsável por selecionar, priorizar, balancear e autorizar investimentos em projetos, programas e operações com base no alinhamento estratégico denomina-se:",
+          "options": [
+            "gestão de portfólio de projetos.",
+            "gestão de configuração e controle de versões.",
+            "estimativa detalhada bottom-up.",
+            "acordo de nível operacional interno.",
+            "mapeamento de processos em BPMN."
+          ],
+          "answer": 0,
+          "explanation": "Gestão de portfólio assegura que a organização invista nas iniciativas certas, priorizadas conforme estratégia, risco e capacidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c4",
+          "level": "prova"
+        },
+        {
+          "id": "u7l1q18",
+          "type": "truefalse",
+          "topic": "Portfólio",
+          "subtopic": "Produtos digitais",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na gestão de portfólio de produtos digitais, times multidisciplinares mantêm e evoluem o produto continuamente medindo impacto no usuário (outcomes), em vez de montar e desmontar equipes a cada projeto. No app móvel do banco, uma equipe fixa evolui jornada de pagamentos mês a mês. Isso segue a abordagem orientada a produtos digitais.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Levar o trabalho até equipes estáveis de produto reduz perda de conhecimento e orienta entregas por resultados contínuos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l1q19",
+          "type": "quick",
+          "topic": "Portfólio",
+          "subtopic": "Produtos digitais",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No portfólio de produtos digitais do app móvel, qual métrica reflete melhor entrega de valor do que apenas contar 'quantas funcionalidades foram codificadas'?",
+          "options": [
+            "Quantidade de linhas de código digitadas por hora.",
+            "Resultados reais (outcomes), como adoção, conversão ou redução de falhas para o cliente.",
+            "Número de reuniões sem pauta realizadas no mês."
+          ],
+          "answer": 1,
+          "explanation": "Gestão de produtos digitais prioriza outcomes (impacto no negócio e no usuário) sobre simples volume de entregas (outputs).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l1q20",
+          "type": "quick",
+          "topic": "Portfólio",
+          "subtopic": "Produtos digitais",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que manter equipes estáveis no portfólio de produtos digitais do banco reduz riscos de manutenção?",
+          "options": [
+            "Porque elimina a necessidade de priorização de backlog.",
+            "Porque impede que o código seja testado automaticamente.",
+            "Porque o conhecimento de domínio, arquitetura e débito técnico permanece com quem opera e evolui o produto."
+          ],
+          "answer": 2,
+          "explanation": "Equipes contínuas acumulam contexto do produto e cuidam tanto da evolução quanto da qualidade e sustentabilidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l1q21",
+          "type": "truefalse",
+          "topic": "Portfólio",
+          "subtopic": "Produtos digitais",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na gestão de portfólio de produtos digitais, o trabalho com o produto encerra-se definitivamente no dia do primeiro deploy em produção.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Produtos digitais possuem ciclo contínuo de descoberta, entrega, operação e evolução enquanto gerarem valor.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l1q22",
+          "type": "case",
+          "topic": "Portfólio",
+          "subtopic": "Produtos digitais",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma instituição financeira percebeu que desmontar equipes ao fim de cada projeto de aplicativo causava perda de conhecimento e acúmulo de falhas em produção. Para corrigir o modelo, passou a organizar times multidisciplinares permanentes responsáveis pelo ciclo completo de cada canal digital e avaliados por métricas de uso e valor ao cliente. Essa transição representa:",
+          "options": [
+            "retorno ao modelo sequencial em cascata sem sustentação.",
+            "adoção de portfólio orientado a produtos digitais.",
+            "substituição da governança corporativa por terceirização sem contrato.",
+            "eliminação completa da gestão de riscos operacionais da empresa.",
+            "separação rígida entre desenvolvimento e operação sem comunicação alguma."
+          ],
+          "answer": 1,
+          "explanation": "Times permanentes orientados ao ciclo completo do produto e medidos por resultados de negócio e usuário caracterizam o portfólio de produtos digitais.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c5",
+          "level": "prova"
+        },
+        {
+          "id": "u7l1q23",
+          "type": "mcq5",
+          "topic": "Projetos",
+          "subtopic": "Escopo e EAP",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No gerenciamento de escopo de projetos, a Estrutura Analítica do Projeto (EAP) tem como finalidade principal:",
+          "options": [
+            "eliminar a necessidade de aprovação de mudanças no escopo.",
+            "substituir o plano de comunicação com os usuários finais do sistema.",
+            "decompor hierarquicamente as entregas do projeto em pacotes de trabalho gerenciáveis.",
+            "listar exclusivamente as senhas de acesso aos servidores de produção.",
+            "definir o salário individual de cada membro da equipe técnica."
+          ],
+          "answer": 2,
+          "explanation": "A EAP organiza todo o escopo em entregas menores e gerenciáveis, facilitando estimativas, acompanhamento e controle.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c2",
+          "level": "prova"
+        },
+        {
+          "id": "u7l1q24",
+          "type": "case",
+          "topic": "Projetos",
+          "subtopic": "Stakeholders",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Durante a implantação de um novo módulo bancário, uma área regulatória que não havia sido consultada exigiu alterações profundas na véspera do lançamento. Esse atraso evidencia falha principalmente na gestão de:",
+          "options": [
+            "estimativa bottom-up de hardware.",
+            "arquitetura física de redes.",
+            "melhoria contínua de incidentes.",
+            "stakeholders e comunicação.",
+            "contratos de infraestrutura em nuvem."
+          ],
+          "answer": 3,
+          "explanation": "Identificar e engajar stakeholders desde o início evita surpresas tardias de requisitos regulatórios ou operacionais.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l1c3",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u7l2",
+      "order": 2,
+      "title": "ITIL e melhoria contínua",
+      "concepts": [
+        {
+          "id": "u7l2c1",
+          "title": "Serviços de TI e ITIL (Version 5)",
+          "summary": "Serviço é um meio de possibilitar a cocriação de valor facilitando os resultados que os clientes desejam alcançar, sem que assumam custos e riscos específicos. A ITIL (Version 5) fornece orientações para gerenciar serviços de TI de ponta a ponta com foco em valor."
+        },
+        {
+          "id": "u7l2c2",
+          "title": "Gestão de níveis de serviço: SLA e OLA",
+          "summary": "SLA (Acordo de Nível de Serviço) é o acordo formal entre provedor de TI e cliente/negócio definindo metas de disponibilidade e atendimento. OLA (Acordo de Nível Operacional) é o acordo interno entre equipes de TI para sustentar o SLA."
+        },
+        {
+          "id": "u7l2c3",
+          "title": "Incidentes e restauração de serviço",
+          "summary": "Incidente é uma interrupção não planejada ou redução na qualidade de um serviço. O objetivo do gerenciamento de incidentes é restaurar a operação normal o mais rápido possível, minimizando impactos ao negócio."
+        },
+        {
+          "id": "u7l2c4",
+          "title": "Melhoria contínua",
+          "summary": "A melhoria contínua alinha práticas e serviços às mudanças do negócio por meio de ciclos constantes: entender onde estamos, onde queremos estar, agir, medir se chegamos lá e manter o ritmo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u7l2q01",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Valor e serviços",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na ITIL, o valor de um serviço é cocriado entre provedor e consumidor, e o provedor assume parte dos custos e riscos técnicos específicos. Quando a TI do banco fornece o serviço de e-mail corporativo para as agências, as agências obtêm comunicação confiável sem precisar administrar servidores SMTP. Isso exemplifica serviço de TI.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O serviço facilita os resultados desejados pelo cliente sem que ele precise gerenciar os custos e riscos técnicos da infraestrutura.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l2q02",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Valor e serviços",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No serviço de e-mail corporativo do banco, por que se diz que o valor é 'cocriado' entre TI e usuários?",
+          "options": [
+            "Porque não basta a TI manter o servidor no ar; os usuários também precisam utilizar o serviço adequadamente para gerar resultado ao negócio.",
+            "Porque os usuários devem programar o servidor de e-mail em C.",
+            "Porque o serviço funciona sem nenhuma infraestrutura."
+          ],
+          "answer": 0,
+          "explanation": "Valor resulta da colaboração ativa entre provedor e consumidor: o provedor entrega capacidade e o consumidor realiza os resultados de negócio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l2q03",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "ITIL",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No contexto de governança e gestão de serviços de TI do banco, qual é o papel principal da ITIL (Version 5)?",
+          "options": [
+            "Definir a sintaxe da linguagem SQL para bancos relacionais.",
+            "Fornecer framework de boas práticas para gerenciamento de serviços de TI focado em cocriação de valor.",
+            "Substituir a legislação trabalhista brasileira."
+          ],
+          "answer": 1,
+          "explanation": "A ITIL é o referencial de boas práticas para gerenciamento de serviços de TI (ITSM), orientando entrega, suporte e melhoria contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l2q04",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Valor e serviços",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na gestão de serviços de TI, medir apenas se o servidor está ligado (sem considerar se o cliente consegue concluir sua operação) já garante a entrega de valor.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Valor envolve utilidade (adequação ao propósito) e garantia (disponibilidade, capacidade, segurança) percebidas pelo consumidor.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l2q05",
+          "type": "mcq5",
+          "topic": "ITIL",
+          "subtopic": "Serviços",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "No gerenciamento de serviços de TI, o conceito de serviço caracteriza-se como um meio de possibilitar a:",
+          "options": [
+            "transferência integral de riscos e custos técnicos para o usuário final.",
+            "substituição do controle financeiro corporativo por contratos verbais.",
+            "compilação manual de pacotes de software sem testes de regressão.",
+            "eliminação definitiva de métricas de disponibilidade e desempenho.",
+            "cocriação de valor facilitando os resultados que os clientes desejam alcançar."
+          ],
+          "answer": 4,
+          "explanation": "Serviço é um meio de possibilitar cocriação de valor facilitando os resultados desejados pelos clientes sem que assumam custos e riscos específicos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "prova"
+        },
+        {
+          "id": "u7l2q06",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: SLA é o acordo entre a TI e o cliente/negócio; OLA é o acordo interno entre equipes da própria TI. Se a TI prometeu à área de cartões atender chamados críticos em até 2 horas (SLA), e a Central de Serviços combinou com a equipe de Banco de Dados um tempo interno de 45 minutos (OLA), isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O OLA interno deve ser compatível (geralmente mais restrito) para que o SLA acordado com o cliente seja cumprido.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l2q07",
+          "type": "match",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os acordos de nível utilizados pela área de cartões e pela TI do banco.",
+          "pairs": [
+            {
+              "left": "SLA",
+              "right": "Acordo formal de metas entre provedor de TI e cliente"
+            },
+            {
+              "left": "OLA",
+              "right": "Acordo interno entre grupos da própria TI"
+            },
+            {
+              "left": "Contrato de apoio (UC)",
+              "right": "Acordo com fornecedor externo que sustenta o serviço"
+            }
+          ],
+          "explanation": "SLA olha para o cliente; OLA alinha equipes internas; contratos de apoio (Underpinning Contracts) regem fornecedores externos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l2q08",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na área de cartões, a Central de Serviços (nível 1) e a equipe de Redes (nível 2) precisam formalizar metas internas de repasse de chamados para não estourar o SLA do cliente. Qual instrumento devem firmar?",
+          "options": [
+            "Política de backup em fita.",
+            "Termo de abertura de projeto apenas para hardware.",
+            "OLA (Acordo de Nível Operacional)."
+          ],
+          "answer": 2,
+          "explanation": "Metas entre equipes internas da mesma organização de TI são formalizadas em um OLA.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l2q09",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na área de cartões, o OLA é firmado diretamente entre o banco e os clientes correntistas externos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O acordo com clientes externos é o SLA; o OLA é um acordo estritamente interno entre grupos de suporte/operação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l2q10",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: Incidente é qualquer interrupção não planejada ou queda na qualidade de um serviço, e a prioridade no atendimento é restaurar o serviço rapidamente (mesmo via solução de contorno). Quando o portal de pagamentos cai às 10h, subir uma instância reserva para restabelecer o acesso imediatamente atende ao gerenciamento de incidentes.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Restaurar a operação normal o mais rápido possível reduz o impacto no negócio; a investigação profunda da causa raiz pode seguir depois como Problema.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l2q11",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Quando o portal de pagamentos cai às 10h, como se define a prioridade de atendimento de um incidente na ITIL?",
+          "options": [
+            "Combinando Impacto no negócio e Urgência.",
+            "Apenas pela ordem alfabética do nome do analista.",
+            "Somente pelo tamanho do log em megabytes."
+          ],
+          "answer": 0,
+          "explanation": "A priorização de incidentes considera o Impacto (quantos usuários/processos críticos são afetados) e a Urgência (quão rápido o negócio precisa da solução).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l2q12",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No portal de pagamentos, o serviço foi restaurado rápido com uma solução de contorno, mas a falha continua voltando toda semana. Qual prática investiga e trata a causa raiz?",
+          "options": [
+            "Estimativa bottom-up.",
+            "Gerenciamento de Problemas.",
+            "Acordo de nível operacional."
+          ],
+          "answer": 1,
+          "explanation": "Incidente restaura o serviço rápido; Problema (Problem Management) investiga a causa raiz de um ou mais incidentes para evitar recorrência.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l2q13",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No gerenciamento de incidentes do portal de pagamentos, deve-se manter o serviço fora do ar até descobrir a causa raiz definitiva, proibindo soluções de contorno temporárias.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O foco do incidente é restaurar o serviço o mais rápido possível, usando soluções de contorno (workarounds) quando necessário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l2q14",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: melhoria contínua é um ciclo permanente em toda a organização: medir a situação atual, definir metas mensuráveis, executar ações e verificar os resultados. Na central de atendimento do banco, revisar mensalmente o tempo médio de solução para reduzir gargalos aplica melhoria contínua.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Medir indicadores reais e agir continuamente sobre oportunidades de melhoria reduz custos e eleva a satisfação do usuário.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l2q15",
+          "type": "order_code",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene as perguntas do modelo de melhoria contínua aplicado à central de atendimento do banco.",
+          "lines": [
+            "1. Qual é a visão? (objetivo de negócio)",
+            "2. Onde estamos agora? (medição da linha de base)",
+            "3. Onde queremos estar? (metas mensuráveis)",
+            "4. Como chegamos lá? (plano de melhoria e execução)",
+            "5. Chegamos lá? (verificação de métricas e manutenção do ritmo)"
+          ],
+          "explanation": "Esse fluxo lógico garante que melhorias sejam guiadas por visão de negócio, linha de base medida e verificação objetiva de resultados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l2q16",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na central de atendimento do banco, por que registrar a medição inicial ('Onde estamos agora?') antes de iniciar uma iniciativa de melhoria?",
+          "options": [
+            "Para substituir o SLA por metas aleatórias.",
+            "Para evitar que qualquer usuário avalie o atendimento.",
+            "Para ter linha de base objetiva e comprovar depois se a mudança realmente melhorou o serviço."
+          ],
+          "answer": 2,
+          "explanation": "Sem linha de base medida antes da ação, não é possível verificar objetivamente se a melhoria trouxe o ganho esperado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l2q17",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na central de atendimento do banco, a melhoria contínua é responsabilidade exclusiva de um único diretor, não envolvendo as equipes operacionais.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A melhoria contínua é responsabilidade de todos na organização, em todos os níveis.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l2q18",
+          "type": "mcq5",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Sobre gestão de níveis de serviço e melhoria contínua em TI, todas as afirmações abaixo estão corretas, EXCETO:",
+          "options": [
+            "o gerenciamento de incidentes proíbe soluções de contorno até o fim da causa raiz.",
+            "o OLA estabelece compromissos internos entre equipes para sustentar o SLA.",
+            "a melhoria contínua apoia-se em medições antes e depois das mudanças implementadas.",
+            "o SLA formaliza as metas de serviço acordadas entre o provedor de TI e o cliente.",
+            "a priorização de incidentes considera o impacto no negócio e a urgência."
+          ],
+          "answer": 0,
+          "explanation": "Soluções de contorno são frequentemente usadas no gerenciamento de incidentes para restaurar o serviço rapidamente enquanto o problema é investigado.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "prova"
+        },
+        {
+          "id": "u7l2q19",
+          "type": "case",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "A equipe de infraestrutura firmou metas internas de 30 minutos com a Central de Serviços para atender falhas de rede, a fim de cumprir o compromisso de 2 horas assumido com as agências bancárias. Esses dois instrumentos são, respectivamente:",
+          "options": [
+            "SLA e OLA.",
+            "OLA e SLA.",
+            "PETIC e PDTIC.",
+            "CAPEX e OPEX.",
+            "ETP e TR."
+          ],
+          "answer": 1,
+          "explanation": "O acordo interno entre equipes de TI é o OLA (30 min); o acordo externo com o cliente/negócio é o SLA (2 h).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "prova"
+        },
+        {
+          "id": "u7l2q20",
+          "type": "mcq5",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No gerenciamento de serviços de TI, o objetivo primordial do tratamento de incidentes é:",
+          "options": [
+            "recompilar todo o código-fonte do sistema antes de atender qualquer usuário.",
+            "postergar o atendimento do serviço até que a causa raiz definitiva seja eliminada.",
+            "restaurar a operação normal do serviço o mais rápido possível, reduzindo impactos ao negócio.",
+            "substituir todos os acordos de nível de serviço formais por metas verbais.",
+            "impedir o registro formal de chamados na Central de Serviços da TI."
+          ],
+          "answer": 2,
+          "explanation": "O gerenciamento de incidentes foca restaurar o serviço rapidamente (mesmo com solução de contorno) para minimizar impacto.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "prova"
+        },
+        {
+          "id": "u7l2q21",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Valor",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No serviço de e-mail corporativo do banco, o que representa a dimensão de Garantia (Warranty) do serviço?",
+          "options": [
+            "O serviço estar disponível, seguro e com capacidade adequada quando o usuário precisar.",
+            "A cor do logotipo exibido na tela de login.",
+            "O número de servidores físicos comprados sem uso."
+          ],
+          "answer": 0,
+          "explanation": "Utilidade é o que o serviço faz; Garantia assegura que ele opere com disponibilidade, capacidade, continuidade e segurança adequadas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l2q22",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "SLA e OLA",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na área de cartões, um SLA bem definido deve usar métricas objetivas e mensuráveis, como disponibilidade mensal e tempo máximo de resposta.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Metas claras e mensuráveis permitem acompanhar objetivamente o cumprimento do nível de serviço.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l2q23",
+          "type": "truefalse",
+          "topic": "ITIL",
+          "subtopic": "Incidentes",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No portal de pagamentos, registrar corretamente os incidentes ajuda a identificar padrões recorrentes que podem virar investigações de Problema.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Histórico bem categorizado de incidentes alimenta a análise de tendências no gerenciamento de problemas e na melhoria contínua.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l2q24",
+          "type": "quick",
+          "topic": "ITIL",
+          "subtopic": "Melhoria contínua",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na central de atendimento, após implementar uma melhoria no atendimento de chamados, qual passo garante que o ganho se sustente no tempo?",
+          "options": [
+            "Apagar os registros antigos para não comparar resultados.",
+            "Monitorar métricas continuamente e padronizar a nova prática.",
+            "Proibir novas sugestões de melhoria pelos próximos cinco anos."
+          ],
+          "answer": 1,
+          "explanation": "A etapa final de manter o ritmo consolida o aprendizado e continua medindo resultados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l2c4",
+          "level": "praticar",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "u7l3",
+      "order": 3,
+      "title": "COBIT e planejamento de TI",
+      "concepts": [
+        {
+          "id": "u7l3c1",
+          "title": "Governança de TI e COBIT 2019",
+          "summary": "O COBIT 2019 distingue claramente Governança (Avaliar, Dirigir e Monitorar — EDM, para garantir entrega de valor e controle de riscos) de Gestão (Alinhar/Planejar/Organizar, Construir/Adquirir/Implementar, Entregar/Servir/Suportar e Monitorar/Avaliar/Analisar)."
+        },
+        {
+          "id": "u7l3c2",
+          "title": "Alinhamento estratégico entre TIC e negócio",
+          "summary": "Alinhamento estratégico garante que decisões, sistemas e investimentos de TIC derivem das metas do negócio. No COBIT 2019, a cascata de objetivos traduz necessidades das partes interessadas em objetivos corporativos, objetivos de alinhamento e objetivos de governança/gestão."
+        },
+        {
+          "id": "u7l3c3",
+          "title": "PETIC — Planejamento Estratégico de TIC",
+          "summary": "O PETIC (Plano Estratégico de TIC) define o direcionamento de médio/longo prazo da área de tecnologia (missão, visão, objetivos estratégicos e indicadores), alinhado ao planejamento estratégico institucional."
+        },
+        {
+          "id": "u7l3c4",
+          "title": "PDTIC — Plano Diretor de TIC",
+          "summary": "O PDTIC (Plano Diretor de Tecnologia da Informação e Comunicação) desdobra o planejamento estratégico em ações concretas, metas, orçamento, aquisições, cronograma e responsáveis para atender às necessidades de informação e serviços da organização."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u7l3q01",
+          "type": "truefalse",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no COBIT 2019, Governança avalia necessidades, dirige estratégias e monitora desempenho (domínio EDM); Gestão planeja, constrói, executa e monitora atividades alinhadas à direção definida. No conselho de TI do banco, aprovar a política corporativa de segurança e cobrar indicadores é Governança, e executar o projeto do firewall é Gestão. Isso está correto.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Governar é Avaliar, Dirigir e Monitorar (EDM); gerenciar é planejar, construir, entregar e monitorar a execução.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l3q02",
+          "type": "match",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os domínios do COBIT 2019 aplicados no conselho de TI do banco.",
+          "pairs": [
+            {
+              "left": "EDM",
+              "right": "Avaliar, Dirigir e Monitorar (Governança)"
+            },
+            {
+              "left": "APO",
+              "right": "Alinhar, Planejar e Organizar (Gestão)"
+            },
+            {
+              "left": "BAI",
+              "right": "Construir, Adquirir e Implementar (Gestão)"
+            },
+            {
+              "left": "DSS",
+              "right": "Entregar, Servir e Suportar (Gestão)"
+            }
+          ],
+          "explanation": "O COBIT 2019 separa o domínio de governança EDM dos quatro domínios de gestão: APO, BAI, DSS e MEA.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l3q03",
+          "type": "quick",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No conselho de TI do banco, qual domínio do COBIT 2019 trata de Monitorar, Avaliar e Analisar o desempenho e a conformidade na camada de Gestão?",
+          "options": [
+            "MEA (Monitor, Evaluate and Assess).",
+            "EDM (Governança).",
+            "SLA (Acordo de Nível)."
+          ],
+          "answer": 0,
+          "explanation": "MEA é o quarto domínio de gestão do COBIT 2019, focado em monitoramento de desempenho, conformidade e controles internos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l3q04",
+          "type": "truefalse",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No COBIT 2019, Governança e Gestão têm exatamente as mesmas responsabilidades e não há separação entre elas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Um princípio central do COBIT 2019 é distinguir claramente Governança (EDM) de Gestão (APO, BAI, DSS, MEA).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q05",
+          "type": "truefalse",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o alinhamento estratégico de TIC significa derivar iniciativas tecnológicas das metas de negócio, usando a cascata de objetivos do COBIT 2019. Se a diretoria comercial quer expandir crédito digital e a TI prioriza APIs de aprovação automática, há alinhamento estratégico.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A cascata de objetivos do COBIT 2019 conecta direcionadores das partes interessadas a objetivos corporativos e metas de alinhamento de TI.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l3q06",
+          "type": "quick",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na cascata de objetivos do COBIT 2019 aplicada ao banco, qual é o ponto de partida para definir objetivos de TI?",
+          "options": [
+            "A preferência pessoal de linguagem de programação de um estagiário.",
+            "Os direcionadores e necessidades das partes interessadas e os objetivos corporativos.",
+            "A compra aleatória de servidores sem demanda de negócio."
+          ],
+          "answer": 1,
+          "explanation": "A cascata parte de direcionadores e necessidades das partes interessadas -> objetivos corporativos -> objetivos de alinhamento -> objetivos de governança e gestão.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l3q07",
+          "type": "truefalse",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Alinhamento estratégico entre TIC e negócio significa que a área de TI define seus projetos de forma isolada, sem consultar as áreas de negócio.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Alinhamento estratégico exige diálogo contínuo e derivação das ações de TIC a partir das metas e prioridades do negócio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q08",
+          "type": "truefalse",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o PETIC (Plano Estratégico de TIC) estabelece objetivos estratégicos de longo prazo, missão, visão e indicadores da TIC alinhados à estratégia institucional. Quando a diretoria aprova os macro-objetivos de transformação digital para os próximos 4 anos, está definindo o PETIC.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O PETIC ocupa o nível estratégico de médio/longo prazo do planejamento de TIC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l3q09",
+          "type": "quick",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Qual documento institucional deve servir de base principal para elaborar o PETIC da área de tecnologia?",
+          "options": [
+            "Apenas o log de erros do servidor web.",
+            "Um manual antigo de impressora matricial.",
+            "O Planejamento Estratégico Institucional (PEI) da organização."
+          ],
+          "answer": 2,
+          "explanation": "O PETIC traduz os objetivos do Planejamento Estratégico Institucional para o direcionamento estratégico da TIC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l3q10",
+          "type": "quick",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC e PDTIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Como o PETIC e o PDTIC se relacionam no planejamento de TIC de uma instituição pública?",
+          "options": [
+            "O PETIC define os rumos estratégicos; o PDTIC detalha ações, metas, orçamento e prazos para executá-los.",
+            "O PDTIC substitui a Constituição Federal e o PETIC cuida só de cabos.",
+            "Ambos são proibidos para órgãos públicos."
+          ],
+          "answer": 0,
+          "explanation": "PETIC (estratégico) orienta o PDTIC (tático-operacional), que detalha iniciativas, recursos humanos, contratações e orçamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l3q11",
+          "type": "truefalse",
+          "topic": "Planejamento de TI",
+          "subtopic": "PDTIC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o PDTIC (Plano Diretor de TIC) é um instrumento de diagnóstico, planejamento e gestão de recursos e processos de TIC que orienta ações, metas e contratações. Incluir no plano anual as aquisições de nuvem e capacitações com orçamento e responsáveis faz parte do PDTIC.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O PDTIC consolida necessidades de TIC em metas, ações, prazos, riscos e previsão orçamentária para orientar a execução e as contratações.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l3q12",
+          "type": "match",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC e PDTIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Relacione os instrumentos de planejamento e governança de TIC aos seus papéis.",
+          "pairs": [
+            {
+              "left": "COBIT 2019",
+              "right": "Framework de governança e gestão de TI corporativa"
+            },
+            {
+              "left": "PETIC",
+              "right": "Plano estratégico de médio/longo prazo da TIC"
+            },
+            {
+              "left": "PDTIC",
+              "right": "Plano diretor com metas, ações, orçamento e contratações"
+            }
+          ],
+          "explanation": "COBIT fornece estrutura de governança; PETIC define estratégia de TIC; PDTIC desdobra em ações, prazos e recursos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l3q13",
+          "type": "quick",
+          "topic": "Planejamento de TI",
+          "subtopic": "PDTIC",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Por que uma contratação relevante de software ou nuvem no setor público deve estar prevista no PDTIC?",
+          "options": [
+            "Para impedir que a área jurídica revise o contrato.",
+            "Para comprovar alinhamento ao planejamento e evitar compras isoladas sem necessidade justificada.",
+            "Para dispensar o termo de referência."
+          ],
+          "answer": 1,
+          "explanation": "O alinhamento da contratação ao PDTIC demonstra que a demanda responde a objetivos e necessidades planejadas da instituição.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l3q14",
+          "type": "truefalse",
+          "topic": "Planejamento de TI",
+          "subtopic": "PDTIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Depois de publicado, o PDTIC não pode ser acompanhado por indicadores nem revisado mesmo que mudem prioridades legais ou orçamentárias.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O PDTIC exige acompanhamento periódico de metas e pode ser revisado quando há mudanças relevantes de contexto.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q15",
+          "type": "mcq5",
+          "topic": "Planejamento de TI",
+          "subtopic": "PDTIC",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "O instrumento de diagnóstico, planejamento e gestão dos recursos e processos de Tecnologia da Informação e Comunicação que consolida metas, ações, prazos e necessidades orçamentárias e de contratação é o:",
+          "options": [
+            "CAPEX (Capital Expenditure).",
+            "WAF (Web Application Firewall).",
+            "SLA (Acordo de Nível de Serviço).",
+            "PDTIC (Plano Diretor de TIC).",
+            "ADM (Architecture Development Method)."
+          ],
+          "answer": 3,
+          "explanation": "O PDTIC é o instrumento tático-operacional que detalha diagnóstico, ações, metas, orçamento e contratações de TIC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "prova"
+        },
+        {
+          "id": "u7l3q16",
+          "type": "quick",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na cascata de objetivos do COBIT 2019, qual é a ordem correta do topo até a execução?",
+          "options": [
+            "Logs de erro -> SLA interno -> Necessidades das partes interessadas.",
+            "Objetivos de gestão -> Compra de cabos -> Objetivos corporativos.",
+            "Necessidades das partes interessadas -> Objetivos corporativos -> Objetivos de alinhamento -> Objetivos de governança e gestão."
+          ],
+          "answer": 2,
+          "explanation": "A cascata traduz necessidades externas/internas em objetivos corporativos, de alinhamento de TI e, por fim, objetivos de governança e gestão.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l3q17",
+          "type": "truefalse",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "O PETIC tem horizonte estratégico de médio a longo prazo e serve de referência para o desdobramento tático-operacional no PDTIC.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O PETIC define o rumo estratégico da TIC e orienta a elaboração do PDTIC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q18",
+          "type": "mcq5",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "No COBIT 2019, o domínio dedicado exclusivamente à Governança de TI (Avaliar, Dirigir e Monitorar) é identificado pela sigla:",
+          "options": [
+            "MEA.",
+            "APO.",
+            "BAI.",
+            "DSS.",
+            "EDM."
+          ],
+          "answer": 4,
+          "explanation": "EDM (Evaluate, Direct and Monitor) é o domínio de Governança no COBIT 2019; APO, BAI, DSS e MEA compõem a Gestão.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "prova"
+        },
+        {
+          "id": "u7l3q19",
+          "type": "case",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma instituição decidiu priorizar investimentos de TI que reduzam o tempo de concessão de crédito digital, meta central do plano estratégico do banco. No COBIT 2019, essa conexão entre metas de negócio e metas de TI é estruturada por meio da:",
+          "options": [
+            "cascata de objetivos.",
+            "estimativa bottom-up.",
+            "sonda de prontidão.",
+            "anonimização de dados.",
+            "glosa contratual."
+          ],
+          "answer": 0,
+          "explanation": "A cascata de objetivos do COBIT 2019 alinha objetivos corporativos aos objetivos de alinhamento e processos de TI.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "prova"
+        },
+        {
+          "id": "u7l3q20",
+          "type": "mcq5",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em relação ao Planejamento Estratégico de TIC (PETIC), é correto afirmar que ele:",
+          "options": [
+            "substitui integralmente os contratos administrativos e os termos de referência de cada licitação.",
+            "estabelece objetivos estratégicos, indicadores e diretrizes de longo prazo da TIC alinhados ao negócio.",
+            "limita-se a listar os endereços IP internos e portas dos servidores de desenvolvimento.",
+            "proíbe qualquer revisão ou atualização anual do Plano Diretor de TIC em vigor.",
+            "aplica-se exclusivamente a empresas privadas sem exigência de governança ou regulação."
+          ],
+          "answer": 1,
+          "explanation": "O PETIC consolida visão, missão, objetivos estratégicos e indicadores da TIC alinhados à estratégia institucional.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "prova"
+        },
+        {
+          "id": "u7l3q21",
+          "type": "quick",
+          "topic": "Governança de TI",
+          "subtopic": "COBIT 2019",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No conselho de TI do banco, qual domínio de gestão do COBIT 2019 cuida da entrega diária de serviços e suporte ao usuário (como central de serviços e segurança operacional)?",
+          "options": [
+            "DSS (Entregar, Servir e Suportar).",
+            "EDM (Avaliar, Dirigir e Monitorar).",
+            "PETIC."
+          ],
+          "answer": 0,
+          "explanation": "DSS (Deliver, Service and Support) abrange a operação contínua, entrega de serviços e suporte.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q22",
+          "type": "truefalse",
+          "topic": "Governança de TI",
+          "subtopic": "Alinhamento",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No alinhamento estratégico, o sucesso da TI deve ser medido pela contribuição efetiva para os objetivos do negócio, e não apenas por métricas técnicas isoladas.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Métricas técnicas são meio; o alinhamento exige medir impacto nos resultados de negócio.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l3q23",
+          "type": "quick",
+          "topic": "Planejamento de TI",
+          "subtopic": "PETIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que o PETIC inclui indicadores estratégicos (como metas de disponibilidade ou maturidade)?",
+          "options": [
+            "Para impedir que o PDTIC seja elaborado.",
+            "Para acompanhar se a estratégia de TIC está gerando os resultados esperados ao longo do ciclo.",
+            "Para substituir todos os testes automatizados."
+          ],
+          "answer": 1,
+          "explanation": "Indicadores estratégicos permitem à governança monitorar o avanço dos objetivos definidos no PETIC.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l3q24",
+          "type": "truefalse",
+          "topic": "Planejamento de TI",
+          "subtopic": "PDTIC",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No setor público, o PDTIC ajuda a priorizar demandas de TIC diante das restrições orçamentárias e de pessoal disponíveis.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O PDTIC organiza necessidades, orçamento, riscos e capacidade de equipe para executar o que gera maior prioridade institucional.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l3c4",
+          "level": "praticar",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "u7l4",
+      "order": 4,
+      "title": "Gestão financeira e de riscos",
+      "concepts": [
+        {
+          "id": "u7l4c1",
+          "title": "CAPEX vs OPEX",
+          "summary": "CAPEX (Capital Expenditure) representa despesas de capital com aquisição de ativos permanentes (ex.: compra de servidores físicos). OPEX (Operational Expenditure) refere-se a despesas operacionais contínuas (ex.: assinatura mensal de nuvem pública e SaaS)."
+        },
+        {
+          "id": "u7l4c2",
+          "title": "TCO e ROI",
+          "summary": "TCO (Total Cost of Ownership) soma todos os custos ao longo da vida do ativo: compra, implantação, energia, suporte e descomissionamento. ROI (Return on Investment) mede o retorno financeiro líquido sobre o investimento: (Ganho − Custo) / Custo."
+        },
+        {
+          "id": "u7l4c3",
+          "title": "FinOps",
+          "summary": "FinOps é uma prática cultural e de gestão financeira em nuvem que une engenharia, finanças e negócio para dar visibilidade a custos variáveis, responsabilizar equipes e otimizar gastos sem sacrificar desempenho ou confiabilidade."
+        },
+        {
+          "id": "u7l4c4",
+          "title": "Gestão de riscos — ABNT NBR ISO 31000:2018",
+          "summary": "A ISO 31000:2018 define risco como o efeito da incerteza nos objetivos. Seus pilares são Princípios (criação e proteção de valor), Estrutura (integração com liderança e governança) e Processo de gestão de riscos."
+        },
+        {
+          "id": "u7l4c5",
+          "title": "Processo de gestão de riscos (ISO 31000:2018)",
+          "summary": "O processo da ISO 31000:2018 abrange escopo/contexto/critérios, processo de avaliação de riscos (identificação, análise e avaliação), tratamento de riscos, apoiados continuamente por comunicação e consulta, monitoramento e análise crítica, e registro e relato."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u7l4q01",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "CAPEX e OPEX",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: comprar equipamentos próprios é CAPEX; pagar mensalidade por uso de nuvem/SaaS é OPEX. Na expansão do datacenter do banco, adquirir 10 servidores físicos próprios é CAPEX, e contratar armazenamento em nuvem por assinatura mensal é OPEX.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Aquisição de bens de capital entra como CAPEX; contratação de serviços recorrentes entra como OPEX.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l4q02",
+          "type": "quick",
+          "topic": "Finanças de TI",
+          "subtopic": "CAPEX e OPEX",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Ao migrar um sistema de servidores comprados para nuvem pública paga conforme o consumo mensal, qual mudança ocorre no perfil financeiro do projeto?",
+          "options": [
+            "Deslocamento de gastos predominantemente de CAPEX para OPEX.",
+            "Eliminação total de qualquer custo mensal de operação.",
+            "Conversão automática de todos os contratos em propriedade de hardware."
+          ],
+          "answer": 0,
+          "explanation": "A nuvem pública substitui investimento inicial alto em hardware próprio (CAPEX) por custo operacional contínuo sob demanda (OPEX).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l4q03",
+          "type": "quick",
+          "topic": "Finanças de TI",
+          "subtopic": "CAPEX e OPEX",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na expansão do banco, qual item abaixo é classificado como OPEX?",
+          "options": [
+            "Compra definitiva de um rack de servidores físicos para o prédio próprio.",
+            "Assinatura mensal de serviço gerenciado de banco de dados em nuvem.",
+            "Aquisição perpétua de terreno para construir novo datacenter."
+          ],
+          "answer": 1,
+          "explanation": "Assinaturas recorrentes de serviços gerenciados são despesas operacionais (OPEX); compras de ativos permanentes são CAPEX.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l4q04",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "CAPEX e OPEX",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na contabilidade de TI, o pagamento mensal de energia elétrica e de suporte recorrente de software é classificado como CAPEX.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Energia elétrica e manutenção/suporte recorrente são despesas operacionais (OPEX).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l4q05",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "TCO e ROI",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: TCO considera compra + implantação + manutenção + energia + suporte ao longo da vida útil; ROI = (Ganho − Custo) / Custo. Ao comparar dois softwares de atendimento, olhar só o preço da licença inicial sem somar 5 anos de suporte ignora o TCO.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Um software de licença barata pode ter TCO muito maior se exigir infraestrutura cara, customizações e suporte oneroso.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l4q06",
+          "type": "quick",
+          "topic": "Finanças de TI",
+          "subtopic": "ROI",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Um projeto de automação no atendimento do banco custou R$ 100.000 e gerou R$ 150.000 em economia líquida de operação no período. Qual foi o ROI?",
+          "options": [
+            "25%.",
+            "150%.",
+            "50%."
+          ],
+          "answer": 2,
+          "explanation": "ROI = (150.000 − 100.000) / 100.000 = 50.000 / 100.000 = 0,50, ou seja, 50% de retorno sobre o investimento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l4q07",
+          "type": "match",
+          "topic": "Finanças de TI",
+          "subtopic": "Métricas financeiras",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os indicadores financeiros de TI ao que cada um mede.",
+          "pairs": [
+            {
+              "left": "TCO",
+              "right": "Custo total direto e indireto durante todo o ciclo de vida"
+            },
+            {
+              "left": "ROI",
+              "right": "Percentual de ganho financeiro líquido sobre o valor investido"
+            },
+            {
+              "left": "CAPEX",
+              "right": "Investimento em aquisição de bens de capital/ativos"
+            },
+            {
+              "left": "OPEX",
+              "right": "Despesa operacional contínua para manter serviços"
+            }
+          ],
+          "explanation": "TCO avalia custo completo no ciclo de vida; ROI avalia retorno percentual; CAPEX e OPEX distinguem investimento de ativo e custo operacional.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l4q08",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "TCO",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No cálculo do TCO de um datacenter próprio, custos indiretos como energia elétrica, refrigeração e horas da equipe de operação ficam de fora, contando apenas a nota fiscal dos servidores.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O TCO (Total Cost of Ownership) engloba justamente todos os custos diretos e indiretos ao longo da vida útil do ativo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l4q09",
+          "type": "case",
+          "topic": "Finanças de TI",
+          "subtopic": "ROI e TCO",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma diretoria investiu R$ 200.000 na implantação de um portal de autoatendimento que trouxe ganho financeiro total de R$ 260.000 no primeiro ano. O Retorno sobre Investimento (ROI) obtido nesse período foi de:",
+          "options": [
+            "13%.",
+            "23%.",
+            "30%.",
+            "60%.",
+            "130%."
+          ],
+          "answer": 2,
+          "explanation": "ROI = (Ganho − Custo) / Custo = (260.000 − 200.000) / 200.000 = 60.000 / 200.000 = 0,30 (30%).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c2",
+          "level": "prova"
+        },
+        {
+          "id": "u7l4q10",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "FinOps",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: FinOps une equipes de engenharia, finanças e negócio para dar visibilidade ao gasto variável em nuvem e otimizar custos sem perder valor. Criar tags de centro de custo nos recursos de nuvem e desligar ambientes de desenvolvimento à noite aplica FinOps.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Alocação de custos com tags e otimização de uso (rightsizing, desligamento fora de expediente) são práticas centrais de FinOps.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l4q11",
+          "type": "quick",
+          "topic": "Finanças de TI",
+          "subtopic": "FinOps",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na prática de FinOps no banco, por que a otimização não busca apenas 'gastar o mínimo possível a qualquer custo'?",
+          "options": [
+            "Porque busca maximizar valor de negócio equilibrando custo, velocidade e qualidade/desempenho.",
+            "Porque FinOps exige gastar todo o orçamento anual no primeiro mês.",
+            "Porque FinOps proíbe desligar instâncias ociosas."
+          ],
+          "answer": 0,
+          "explanation": "FinOps orienta decisões baseadas em valor (custo por unidade de negócio), evitando cortes cegos que prejudiquem disponibilidade ou experiência.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l4q12",
+          "type": "quick",
+          "topic": "Finanças de TI",
+          "subtopic": "FinOps",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual é o ciclo iterativo clássico de execução do FinOps adotado pela equipe de nuvem?",
+          "options": [
+            "Comprar, Instalar e Esquecer.",
+            "Informar (visibilidade/alocação), Otimizar (eficiência/uso) e Operar (governança contínua).",
+            "Codificar, Compilar e Apagar."
+          ],
+          "answer": 1,
+          "explanation": "As três fases do FinOps são Informar (dar transparência aos custos), Otimizar (reduzir desperdícios) e Operar (automatizar metas e governança).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l4q13",
+          "type": "truefalse",
+          "topic": "Finanças de TI",
+          "subtopic": "FinOps",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na cultura FinOps, apenas o departamento financeiro acompanha a fatura da nuvem no fim do mês, sem dar visibilidade aos engenheiros que provisionam os recursos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. FinOps empodera os times de engenharia com visibilidade em tempo quase real sobre o impacto financeiro de suas decisões técnicas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l4q14",
+          "type": "mcq5",
+          "topic": "Finanças de TI",
+          "subtopic": "FinOps",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "A disciplina de gestão financeira em nuvem que promove colaboração entre engenharia, finanças e negócio para dar visibilidade aos custos variáveis e otimizar o retorno de valor denomina-se:",
+          "options": [
+            "DevSecOps.",
+            "EAP.",
+            "Zero Trust.",
+            "FinOps.",
+            "TOGAF."
+          ],
+          "answer": 3,
+          "explanation": "FinOps une engenharia, finanças e negócio para gerenciar e otimizar o gasto variável em nuvem com foco em valor.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c3",
+          "level": "prova"
+        },
+        {
+          "id": "u7l4q15",
+          "type": "truefalse",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na ABNT NBR ISO 31000:2018, risco é 'o efeito da incerteza nos objetivos', podendo ser positivo (oportunidade) ou negativo (ameaça). No comitê de riscos do banco, o propósito central da gestão de riscos é criar e proteger valor. Isso está de acordo com a ISO 31000:2018.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Criar e proteger valor é o propósito central dos princípios da ABNT NBR ISO 31000:2018.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l4q16",
+          "type": "quick",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Segundo a ABNT NBR ISO 31000:2018, quais são os três grandes componentes que compõem a arquitetura de gestão de riscos?",
+          "options": [
+            "CAPEX, OPEX e ROI.",
+            "Hardware, Software e Rede.",
+            "Princípios, Estrutura e Processo."
+          ],
+          "answer": 2,
+          "explanation": "A ISO 31000:2018 organiza a gestão de riscos em três pilares integrados: Princípios, Estrutura (Framework) e Processo.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l4q17",
+          "type": "truefalse",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na ABNT NBR ISO 31000:2018, o risco é sempre exclusivamente negativo, nunca podendo representar um desvio positivo ou oportunidade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A ISO 31000:2018 define risco como o efeito da incerteza nos objetivos, e um efeito é um desvio do esperado que pode ser positivo, negativo ou ambos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l4q18",
+          "type": "truefalse",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na ABNT NBR ISO 31000:2018, a gestão de riscos deve ser uma atividade isolada do restante da organização, sem se integrar aos processos decisórios.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Um dos princípios da ISO 31000:2018 é ser parte integrante de todas as atividades organizacionais.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l4q19",
+          "type": "truefalse",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: no processo da ISO 31000:2018, o processo de avaliação de riscos inclui Identificação, Análise e Avaliação (comparar com critérios), seguidos pelo Tratamento de riscos. No banco, levantar a chance e o impacto de queda do Pix ocorre na etapa de Análise de riscos.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A Análise de riscos envolve compreender a natureza e determinar o nível de risco (probabilidade, consequências, controles existentes).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l4q20",
+          "type": "order_code",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Ordene a sequência central do processo de gestão de riscos da ABNT NBR ISO 31000:2018.",
+          "lines": [
+            "1. Escopo, contexto e critérios",
+            "2. Identificação de riscos",
+            "3. Análise de riscos",
+            "4. Avaliação de riscos",
+            "5. Tratamento de riscos"
+          ],
+          "explanation": "Após definir escopo/contexto/critérios, executa-se a avaliação de riscos (identificar, analisar, avaliar) e parte-se para o tratamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l4q21",
+          "type": "quick",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na ABNT NBR ISO 31000:2018, qual atividade ocorre de forma contínua em todas as etapas do processo, permitindo envolver partes interessadas e ajustar critérios?",
+          "options": [
+            "Comunicação e consulta (junto com monitoramento e análise crítica).",
+            "Apenas compra de servidores físicos.",
+            "Somente assinatura digital de contratos no fim do ano."
+          ],
+          "answer": 0,
+          "explanation": "Comunicação e consulta, monitoramento e análise crítica, e registro e relato permeiam todo o processo da ISO 31000:2018.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l4q22",
+          "type": "truefalse",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na etapa de avaliação de riscos da ISO 31000:2018, compara-se o resultado da análise de riscos com os critérios estabelecidos para apoiar decisões de tratamento.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. A avaliação de riscos compara o nível de risco analisado aos critérios de risco para decidir se há necessidade de ação e qual prioridade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l4q23",
+          "type": "mcq5",
+          "topic": "Riscos",
+          "subtopic": "ISO 31000:2018",
+          "difficulty": 2,
+          "style": "literal",
+          "stem": "Na ABNT NBR ISO 31000:2018, a etapa do processo de avaliação de riscos que tem por finalidade comparar os resultados da análise de riscos com os critérios estabelecidos, para apoiar a tomada de decisão sobre o tratamento, denomina-se:",
+          "options": [
+            "comunicação e consulta.",
+            "registro e relato.",
+            "monitoramento contínuo.",
+            "definição de escopo.",
+            "avaliação de riscos."
+          ],
+          "answer": 4,
+          "explanation": "Na ISO 31000:2018, a avaliação de riscos compara o risco analisado com os critérios de risco para decidir prioridades de tratamento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c5",
+          "level": "prova"
+        },
+        {
+          "id": "u7l4q24",
+          "type": "case",
+          "topic": "Finanças de TI",
+          "subtopic": "CAPEX e OPEX",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Uma empresa decidiu substituir a compra de servidores físicos próprios (investimento em ativo permanente) pela contratação de máquinas virtuais em nuvem pública com pagamento mensal conforme consumo. Financeiramente, essa mudança desloca gastos de:",
+          "options": [
+            "CAPEX para OPEX.",
+            "OPEX para CAPEX.",
+            "ROI para TCO.",
+            "SLA para OLA.",
+            "ETP para TR."
+          ],
+          "answer": 0,
+          "explanation": "Compra de hardware próprio é CAPEX (despesa de capital); assinatura/consumo recorrente em nuvem é OPEX (despesa operacional).",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l4c1",
+          "level": "prova"
+        }
+      ]
+    },
+    {
+      "id": "u7l5",
+      "order": 5,
+      "title": "Contratações, arquitetura corporativa e TOGAF",
+      "concepts": [
+        {
+          "id": "u7l5c1",
+          "title": "Contratações de TIC e Lei nº 14.133/2021",
+          "summary": "Nas contratações públicas sob a Lei nº 14.133/2021, a fase preparatória é essencial: Estudo Técnico Preliminar (ETP) analisa necessidade e soluções do mercado, e o Termo de Referência (TR) detalha o objeto, especificações, critérios de julgamento e gestão contratual."
+        },
+        {
+          "id": "u7l5c2",
+          "title": "Critérios de desempenho, conformidade e fornecedores",
+          "summary": "A gestão de contratos de TIC acompanha a execução por critérios objetivos de desempenho (níveis de serviço/SLAs e métricas de qualidade), conformidade técnica e legal, prevendo glosas ou sanções proporcionais em caso de descumprimento."
+        },
+        {
+          "id": "u7l5c3",
+          "title": "Arquitetura corporativa e interoperabilidade",
+          "summary": "Arquitetura corporativa alinha processos de negócio, dados, aplicações e infraestrutura tecnológica à estratégia da organização. No setor público, interoperabilidade e padronização permitem que sistemas distintos troquem informações de forma segura e sem dependência excessiva de fornecedor único."
+        },
+        {
+          "id": "u7l5c4",
+          "title": "Fundamentos do TOGAF e ADM",
+          "summary": "O TOGAF organiza a arquitetura corporativa em quatro domínios (Negócio, Dados, Aplicações e Tecnologia). Seu núcleo é o Método de Desenvolvimento da Arquitetura (ADM), um ciclo iterativo conduzido continuamente pelo gerenciamento de requisitos."
+        },
+        {
+          "id": "u7l5c5",
+          "title": "Redação técnica e normativa em TIC",
+          "summary": "A redação técnica e normativa em TIC (pareceres, notas técnicas, termos de referência e normas internas) exige clareza, precisão terminológica, impessoalidade, concisão, rastreabilidade de requisitos e ausência de ambiguidades."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u7l5q01",
+          "type": "truefalse",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: na Lei nº 14.133/2021, o Estudo Técnico Preliminar (ETP) avalia a necessidade da contratação e as alternativas de mercado antes de escolher a solução; o Termo de Referência (TR) especifica o objeto escolhido para licitar. Na compra de suporte em nuvem, elaborar o ETP antes do TR evita contratar solução inadequada.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O ETP fundamenta a viabilidade técnica e econômica e a escolha da solução antes da especificação detalhada no Termo de Referência.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c1",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l5q02",
+          "type": "quick",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na preparação de uma contratação de serviço de TIC sob a Lei nº 14.133/2021, qual documento detalha especificações técnicas, modelo de execução, critérios de medição de pagamento e obrigações das partes?",
+          "options": [
+            "Termo de Referência (TR).",
+            "Diário de bordo pessoal do desenvolvedor.",
+            "Manual de usuário final."
+          ],
+          "answer": 0,
+          "explanation": "O Termo de Referência (TR) define de forma precisa o objeto, requisitos, prazos, critérios de medição e fiscalização da contratação.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c1",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l5q03",
+          "type": "quick",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Por que, na fase preparatória sob a Lei nº 14.133/2021, deve-se evitar direcionar a especificação para uma marca única sem justificativa técnica?",
+          "options": [
+            "Porque a lei proíbe especificar requisitos mínimos de desempenho.",
+            "Para preservar a competitividade, a isonomia e a busca pela proposta mais vantajosa.",
+            "Para impedir a participação de qualquer empresa na licitação."
+          ],
+          "answer": 1,
+          "explanation": "Especificações por desempenho e padrões abertos garantem ampla competição e economicidade na contratação pública.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c1",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l5q04",
+          "type": "truefalse",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Sob a Lei nº 14.133/2021, o Estudo Técnico Preliminar (ETP) só deve ser redigido depois que o contrato já foi assinado e o fornecedor começou a trabalhar.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. O ETP integra a fase preparatória (planejamento da contratação), antes mesmo do edital e da seleção do fornecedor.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c1",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l5q05",
+          "type": "truefalse",
+          "topic": "Contratações de TIC",
+          "subtopic": "Desempenho e conformidade",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: contratos de TIC baseados em resultados vinculam o pagamento ao cumprimento de níveis mínimos de serviço (SLAs) e conformidade, com glosas proporcionais em falhas. Ao fiscalizar um contrato de fábrica de software medindo taxa de defeitos e cumprimento de prazos antes de atestar a nota, o fiscal aplica critérios de desempenho e conformidade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Fiscalização baseada em evidências e indicadores objetivos protege o interesse público e assegura qualidade na entrega.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c2",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l5q06",
+          "type": "quick",
+          "topic": "Contratações de TIC",
+          "subtopic": "Desempenho e conformidade",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Na fiscalização do contrato de fábrica de software, o fornecedor entregou o módulo com 3 dias de atraso fora do SLA acordado. O que deve ser aplicado conforme previsto no contrato?",
+          "options": [
+            "Aumento automático do valor mensal pago ao fornecedor.",
+            "Atesto integral sem registro para evitar trabalho administrativo.",
+            "Registro da ocorrência e aplicação de glosa/ajuste proporcional no pagamento conforme o instrumento de medição."
+          ],
+          "answer": 2,
+          "explanation": "O acompanhamento contratual exige registrar não conformidades e aplicar os ajustes de pagamento (glosas) ou sanções previstas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c2",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l5q07",
+          "type": "quick",
+          "topic": "Contratações de TIC",
+          "subtopic": "Desempenho e conformidade",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual é a diferença entre recebimento provisório e recebimento definitivo na entrega de um sistema contratado?",
+          "options": [
+            "O provisório registra a entrega inicial para conferência; o definitivo ocorre após verificar conformidade técnica e qualidade.",
+            "O provisório dispensa testes; o definitivo é feito antes da entrega do código.",
+            "Não existe diferença: ambos são assinados sem verificar o sistema."
+          ],
+          "answer": 0,
+          "explanation": "O recebimento provisório marca a entrega física/lógica; o recebimento definitivo atesta que o objeto atendeu aos critérios de qualidade e conformidade do contrato.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c2",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l5q08",
+          "type": "truefalse",
+          "topic": "Contratações de TIC",
+          "subtopic": "Desempenho e conformidade",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Em contratos de TIC no setor público, critérios de desempenho e conformidade são opcionais e não podem gerar ajustes no valor faturado.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Remuneração vinculada a níveis de serviço e conformidade com previsão de glosas é prática recomendada para garantir qualidade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c2",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l5q09",
+          "type": "case",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Durante a fiscalização de um contrato de sustentação de sistemas regido pela Lei nº 14.133/2021, o fiscal técnico constatou indisponibilidade acima do limite permitido no acordo de níveis de serviço, devidamente registrada em logs. A conduta adequada na gestão contratual é:",
+          "options": [
+            "atestar a fatura integralmente sem registrar a falha.",
+            "formalizar o registro da não conformidade e aplicar a glosa ou sanção prevista.",
+            "alterar verbalmente o SLA para aprovar o pagamento integral.",
+            "encerrar o sistema interno para ocultar os logs de medição.",
+            "transferir a fiscalização para o próprio fornecedor contratado."
+          ],
+          "answer": 1,
+          "explanation": "A gestão contratual exige registro formal das ocorrências e aplicação objetiva das glosas/sanções pactuadas em contrato.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c2",
+          "level": "prova"
+        },
+        {
+          "id": "u7l5q10",
+          "type": "truefalse",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "Interoperabilidade",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: padronização e interoperabilidade permitem que órgãos e sistemas diferentes troquem dados com segurança usando formatos e protocolos abertos (como JSON/REST e XML). Quando o banco integra seus serviços com órgãos públicos usando APIs REST padronizadas em vez de formatos proprietários fechados, promove interoperabilidade.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Padrões abertos reduzem aprisionamento tecnológico (vendor lock-in) e viabilizam integração fluida entre sistemas heterogêneos.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c3",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l5q11",
+          "type": "quick",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "Interoperabilidade",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No setor público, qual risco a padronização de interfaces e dados ajuda a reduzir diretamente?",
+          "options": [
+            "A necessidade de backups periódicos.",
+            "Aprisionamento a fornecedor único (vendor lock-in) e retrabalho em integrações.",
+            "A existência de controle de acesso."
+          ],
+          "answer": 1,
+          "explanation": "Adotar padrões abertos e arquitetura corporativa integrada evita ilhas de dados e dependência de formatos proprietários.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c3",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l5q12",
+          "type": "quick",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "Interoperabilidade",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na interoperabilidade entre sistemas públicos, o que significa interoperabilidade semântica?",
+          "options": [
+            "Trocar a cor dos botões das telas.",
+            "Apenas conectar dois cabos de rede no mesmo switch.",
+            "Garantir que o significado dos dados trocados seja compreendido de forma idêntica por todos os sistemas."
+          ],
+          "answer": 2,
+          "explanation": "Interoperabilidade técnica cuida de protocolos/conectividade; a semântica garante interpretação consistente e inequívoca do significado dos dados.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c3",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l5q13",
+          "type": "truefalse",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "Interoperabilidade",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Arquitetura corporativa preocupa-se apenas com a compra de cabos de rede, ignorando processos de negócio e dados.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. A arquitetura corporativa integra negócio, dados, aplicações e tecnologia de forma alinhada à estratégia.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c3",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l5q14",
+          "type": "mcq5",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "Interoperabilidade",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No contexto da administração pública e de grandes instituições, a adoção de arquitetura corporativa aliada a padrões abertos de interoperabilidade visa principalmente:",
+          "options": [
+            "aumentar a dependência exclusiva de formatos proprietários fechados.",
+            "impedir o compartilhamento estruturado de dados entre áreas autorizadas.",
+            "integrar sistemas distintos com segurança, reduzindo retrabalho e aprisionamento tecnológico.",
+            "substituir processos de negócio por planilhas isoladas sem governança.",
+            "eliminar o alinhamento entre investimentos de TIC e objetivos estratégicos."
+          ],
+          "answer": 2,
+          "explanation": "Padronização e interoperabilidade promovem integração segura entre sistemas heterogêneos, eficiência e menor dependência de fornecedor único.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c3",
+          "level": "prova"
+        },
+        {
+          "id": "u7l5q15",
+          "type": "truefalse",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "TOGAF",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: o TOGAF estrutura a arquitetura corporativa em quatro domínios (Negócio, Dados, Aplicações e Tecnologia), e seu método ADM é guiado continuamente pelo Gerenciamento de Requisitos. No plano arquitetural do banco, mapear processos antes de escolher bancos e servidores segue os domínios do TOGAF.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O TOGAF parte da Arquitetura de Negócio para derivar Arquiteturas de Dados, Aplicações e Tecnologia.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c4",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l5q16",
+          "type": "match",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "TOGAF",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Associe os quatro domínios clássicos de arquitetura corporativa do TOGAF.",
+          "pairs": [
+            {
+              "left": "Negócio",
+              "right": "Estratégia, governança, organização e processos-chave"
+            },
+            {
+              "left": "Dados",
+              "right": "Estrutura de ativos de dados lógicos e físicos"
+            },
+            {
+              "left": "Aplicações",
+              "right": "Sistemas individuais, suas interações e relações"
+            },
+            {
+              "left": "Tecnologia",
+              "right": "Infraestrutura de software, hardware e redes"
+            }
+          ],
+          "explanation": "Os quatro domínios do TOGAF (BDAT: Business, Data, Application, Technology) oferecem visão completa da empresa.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c4",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l5q17",
+          "type": "quick",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "TOGAF",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "No TOGAF, qual é o papel do ADM (Architecture Development Method)?",
+          "options": [
+            "Fornecer um método cíclico e iterativo para desenvolver e gerenciar a arquitetura corporativa.",
+            "Servir como compilador de código C++ para Linux.",
+            "Substituir o banco de dados PostgreSQL."
+          ],
+          "answer": 0,
+          "explanation": "O ADM é o núcleo do TOGAF que descreve passo a passo como desenvolver, transicionar e governar arquiteturas corporativas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c4",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l5q18",
+          "type": "truefalse",
+          "topic": "Arquitetura corporativa",
+          "subtopic": "TOGAF",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "No ADM do TOGAF, o Gerenciamento de Requisitos fica no centro do ciclo porque requisitos podem mudar e impactar qualquer fase da arquitetura.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. O Gerenciamento de Requisitos é um processo contínuo e central que alimenta e recebe demandas de todas as fases do ADM.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c4",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l5q19",
+          "type": "truefalse",
+          "topic": "Redação técnica",
+          "subtopic": "Normas e pareceres",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Regra: redação técnica e normativa em TIC exige clareza, precisão, objetividade e ausência de ambiguidade (ex.: usar 'disponibilidade mínima mensal de 99,5%' em vez de 'o sistema deve ser bem rápido'). Ao revisar um Termo de Referência, trocar termos vagos por métricas verificáveis segue a boa redação técnica.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 0,
+          "explanation": "Certo. Especificações objetivas e mensuráveis evitam interpretações dúbias e disputas contratuais ou técnicas.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c5",
+          "level": "aprender",
+          "step": 1
+        },
+        {
+          "id": "u7l5q20",
+          "type": "quick",
+          "topic": "Redação técnica",
+          "subtopic": "Normas e pareceres",
+          "difficulty": 1,
+          "style": "conceitual",
+          "stem": "Ao redigir um parecer técnico de TIC em instituição pública, qual característica deve ser evitada?",
+          "options": [
+            "Uso de impessoalidade e clareza na conclusão.",
+            "Opiniões pessoais emotivas, jargão obscuro sem definição e afirmações sem evidência.",
+            "Referência precisa às normas técnicas aplicáveis."
+          ],
+          "answer": 1,
+          "explanation": "Documentos técnicos e normativos devem ser impessoais, objetivos, claros e fundamentados em evidências.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c5",
+          "level": "aprender",
+          "step": 2
+        },
+        {
+          "id": "u7l5q21",
+          "type": "quick",
+          "topic": "Redação técnica",
+          "subtopic": "Normas e pareceres",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Qual redação abaixo está mais adequada para um normativo técnico de requisitos de TIC?",
+          "options": [
+            "'Se der tempo, o sistema talvez responda sem travar muito.'",
+            "'As APIs precisam ser bem velozes na maior parte do tempo, tipo rápido mesmo.'",
+            "'As APIs externas devem responder com latência p95 inferior a 300 ms sob carga nominal.'"
+          ],
+          "answer": 2,
+          "explanation": "Requisitos e normativos técnicos precisam ser verificáveis, precisos e livres de subjetividade.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c5",
+          "level": "praticar",
+          "step": 3
+        },
+        {
+          "id": "u7l5q22",
+          "type": "truefalse",
+          "topic": "Redação técnica",
+          "subtopic": "Normas e pareceres",
+          "difficulty": 2,
+          "style": "conceitual",
+          "stem": "Na redação normativa em TIC, quanto mais ambíguo for um requisito contratual, mais fácil será para o fiscal cobrar o cumprimento objetivo do fornecedor.",
+          "options": [
+            "Certo",
+            "Errado"
+          ],
+          "answer": 1,
+          "explanation": "Errado. Ambiguidade gera insegurança jurídica e impede cobrança objetiva de conformidade e desempenho.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c5",
+          "level": "praticar",
+          "step": 2
+        },
+        {
+          "id": "u7l5q23",
+          "type": "mcq5",
+          "topic": "Redação técnica",
+          "subtopic": "Normas e pareceres",
+          "difficulty": 2,
+          "style": "excecao",
+          "stem": "Na elaboração de redação técnica e normativa em TIC (como pareceres técnicos e especificações de contratação), são qualidades recomendadas todas as abaixo, EXCETO:",
+          "options": [
+            "rastreabilidade entre justificativa, requisitos e conclusão.",
+            "impessoalidade e uso da norma padrão da língua.",
+            "precisão terminológica com critérios verificáveis.",
+            "subjetividade emotiva com termos vagos e sem métricas.",
+            "clareza e objetividade na exposição dos fatos."
+          ],
+          "answer": 3,
+          "explanation": "Subjetividade emotiva e termos vagos comprometem a clareza, a verificabilidade e a segurança técnica e jurídica do documento.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c5",
+          "level": "prova"
+        },
+        {
+          "id": "u7l5q24",
+          "type": "case",
+          "topic": "Contratações de TIC",
+          "subtopic": "Lei 14.133/2021",
+          "difficulty": 2,
+          "style": "caso_pratico",
+          "stem": "Antes de abrir licitação para contratar uma plataforma de monitoramento sob a Lei nº 14.133/2021, a equipe técnica precisa demonstrar a necessidade institucional, comparar opções disponíveis no mercado e justificar a solução escolhida. O documento adequado para essa etapa é o:",
+          "options": [
+            "Termo de Recebimento Definitivo.",
+            "Registro de Risco Residual pós-contrato.",
+            "Acordo de Nível Operacional (OLA).",
+            "Relatório de Lições Aprendidas de incidente.",
+            "Estudo Técnico Preliminar (ETP)."
+          ],
+          "answer": 4,
+          "explanation": "O Estudo Técnico Preliminar (ETP) antecede o Termo de Referência na fase preparatória para analisar a necessidade, o mercado e a viabilidade da solução.",
+          "source": "ia",
+          "reviewed": false,
+          "concept": "u7l5c1",
+          "level": "prova"
+        }
+      ]
+    }
+  ]
+}

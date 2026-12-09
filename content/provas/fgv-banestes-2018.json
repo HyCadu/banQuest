@@ -2847,7 +2847,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l1c1"
     },
     {
       "id": "fgv-banestes-2018-q80",
@@ -3137,7 +3138,8 @@
       "reviewed": false,
       "flags": [
         "versao_antiga"
-      ]
+      ],
+      "concept": "u7l1c3"
     },
     {
       "id": "fgv-banestes-2018-q88",

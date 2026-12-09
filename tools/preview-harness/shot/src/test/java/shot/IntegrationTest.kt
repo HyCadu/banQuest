@@ -236,7 +236,7 @@ class IntegrationTest {
         assertNotNull(content.question("u2l4q05")); assertNotNull(content.question("u11l2q01"))
         assertEquals("FGV · Banestes 2021 · questão 48", content.question("fgv-banestes-2021-q48")?.ref?.label)
         // Unidade sem pacote continua "chegando", mesmo tendo questões de prova esperando por ela.
-        assertFalse(content.lesson("u7l1")!!.hasContent)
+        assertFalse(content.lesson("u8l1")!!.hasContent)
     }
 
     @Test fun licaoPerfeitaDeTodosOsTiposGravaTudo() {
@@ -703,17 +703,17 @@ class IntegrationTest {
     }
 
     @Test fun importarPacoteDeConteudoEntraNaTrilha() {
-        // Simula um pacote da Unidade 7 (ainda sem pacote embutido) trocando os ids do pacote da Unidade 1.
+        // Simula um pacote da Unidade 8 (ainda sem pacote embutido) trocando os ids do pacote da Unidade 1.
         val u1 = java.io.File("../../../app/src/main/assets/content/u1-banco-de-dados.json").readText()
-        val u7 = u1.replace("\"u1l", "\"u7l").replace("\"id\": \"u1\"", "\"id\": \"u7\"").replace("\"order\": 1,\n  \"title\": \"Banco de dados\"", "\"order\": 7,\n  \"title\": \"Governança (teste)\"")
-            .replace("\"pack\": \"u1-banco-de-dados\"", "\"pack\": \"u7-teste\"")
-        val result = content.importPack(u7)
+        val u8 = u1.replace("\"u1l", "\"u8l").replace("\"id\": \"u1\"", "\"id\": \"u8\"").replace("\"order\": 1,\n  \"title\": \"Banco de dados\"", "\"order\": 8,\n  \"title\": \"Sistemas operacionais (teste)\"")
+            .replace("\"pack\": \"u1-banco-de-dados\"", "\"pack\": \"u8-teste\"")
+        val result = content.importPack(u8)
         assertTrue("$result", result is br.com.trilhati.data.content.PackLoad.Ok)
-        assertTrue(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[6].hasContent)
+        assertTrue(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[7].hasContent)
         assertEquals(1, content.importedPacks().size)
         assertTrue(content.importPack("{ quebrado") is br.com.trilhati.data.content.PackLoad.Invalid)
         content.removeImported(content.importedPacks().first().fileName)
-        assertFalse(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[6].hasContent)
+        assertFalse(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[7].hasContent)
     }
 
     @Test fun notificacaoDeLembreteAparece() {
