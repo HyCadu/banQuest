@@ -324,7 +324,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l4c4"
     },
     {
       "id": "fcc-dperr-2015-q40",
@@ -361,7 +362,8 @@
       "reviewed": false,
       "flags": [
         "versao_citada_anterior"
-      ]
+      ],
+      "concept": "u4l4c4"
     },
     {
       "id": "fcc-dperr-2015-q41",
@@ -615,8 +617,10 @@
       "source": "prova_real",
       "reviewed": false,
       "flags": [
-        "versao_citada_anterior"
-      ]
+        "versao_citada_anterior",
+        "fora_do_edital"
+      ],
+      "concept": "u4l3c1"
     },
     {
       "id": "fcc-dperr-2015-q48",

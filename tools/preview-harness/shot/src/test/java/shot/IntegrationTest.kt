@@ -236,7 +236,7 @@ class IntegrationTest {
         assertNotNull(content.question("u2l4q05")); assertNotNull(content.question("u11l2q01"))
         assertEquals("FGV · Banestes 2021 · questão 48", content.question("fgv-banestes-2021-q48")?.ref?.label)
         // Unidade sem pacote continua "chegando", mesmo tendo questões de prova esperando por ela.
-        assertFalse(content.lesson("u4l1")!!.hasContent)
+        assertFalse(content.lesson("u5l1")!!.hasContent)
     }
 
     @Test fun licaoPerfeitaDeTodosOsTiposGravaTudo() {
@@ -513,14 +513,14 @@ class IntegrationTest {
             ),
             exams.map { it.id },
         )
-        assertEquals(listOf(74, 63, 57, 87, 72, 35, 26, 47), exams.map { it.size })
+        assertEquals(listOf(74, 63, 57, 85, 72, 34, 25, 47), exams.map { it.size })
         exams.forEach { e ->
             assertTrue("${e.id} cabe no limite do servidor", e.size <= br.com.trilhati.domain.social.SessionLimits.EXAM_MAX_ANSWERS)
             assertEquals(e.size, e.specific.size + e.general.size)
             assertTrue(e.questions(br.com.trilhati.domain.exam.ExamPart.Full).zipWithNext().all { (a, b) -> a.ref!!.number < b.ref!!.number })
         }
         fun byId(id: String) = exams.first { it.id == id }
-        assertEquals(37 to 50, byId("fgv-banestes-2018").specific.size to byId("fgv-banestes-2018").general.size)
+        assertEquals(35 to 50, byId("fgv-banestes-2018").specific.size to byId("fgv-banestes-2018").general.size)
         assertEquals(29 to 45, exams[0].specific.size to exams[0].general.size) // Banestes 2024: 4 alternativas
         // Técnico Bancário: matemática financeira, informática, bancários e vendas são Específicos; Português,
         // Raciocínio e o Guia de Conduta Ética, Gerais.
@@ -608,16 +608,16 @@ class IntegrationTest {
         val vm = newVm("exam", "fgv-banestes-2018")
         val ui = intro(vm)
         assertEquals(br.com.trilhati.domain.exam.ExamPart.entries.toList(), ui.parts)
-        assertEquals(listOf(87, 37, 50), ui.partSizes)
+        assertEquals(listOf(85, 35, 50), ui.partSizes)
         vm.pickExamPart(br.com.trilhati.domain.exam.ExamPart.Specific); idle()
-        assertEquals(37, intro(vm).questionCount)
+        assertEquals(35, intro(vm).questionCount)
         vm.beginExam(); idle()
         val playing = await("primeira questão") { vm.ui.value as? SessionUi.Playing }
         assertEquals("FGV · Banestes 2018 · Específicos", playing.title)
         val done = play(vm)
-        assertEquals(37, done.run.records.size)
+        assertEquals(35, done.run.records.size)
         assertTrue(done.run.records.all { it.question.lessonId.removePrefix("u").substringBefore("l").toInt() <= 10 })
-        assertEquals(37 * 15 + 30, done.processed.summary.totalXp) // gabaritou: + bônus de perfeição
+        assertEquals(35 * 15 + 30, done.processed.summary.totalXp) // gabaritou: + bônus de perfeição
     }
 
     @Test fun silenciarLigaONaoPerturbeSoDuranteAProva() {
@@ -703,17 +703,17 @@ class IntegrationTest {
     }
 
     @Test fun importarPacoteDeConteudoEntraNaTrilha() {
-        // Simula um pacote da Unidade 4 (ainda sem pacote embutido) trocando os ids do pacote da Unidade 1.
+        // Simula um pacote da Unidade 7 (ainda sem pacote embutido) trocando os ids do pacote da Unidade 1.
         val u1 = java.io.File("../../../app/src/main/assets/content/u1-banco-de-dados.json").readText()
-        val u4 = u1.replace("\"u1l", "\"u4l").replace("\"id\": \"u1\"", "\"id\": \"u4\"").replace("\"order\": 1,\n  \"title\": \"Banco de dados\"", "\"order\": 4,\n  \"title\": \"Arquitetura (teste)\"")
-            .replace("\"pack\": \"u1-banco-de-dados\"", "\"pack\": \"u4-teste\"")
-        val result = content.importPack(u4)
+        val u7 = u1.replace("\"u1l", "\"u7l").replace("\"id\": \"u1\"", "\"id\": \"u7\"").replace("\"order\": 1,\n  \"title\": \"Banco de dados\"", "\"order\": 7,\n  \"title\": \"Governança (teste)\"")
+            .replace("\"pack\": \"u1-banco-de-dados\"", "\"pack\": \"u7-teste\"")
+        val result = content.importPack(u7)
         assertTrue("$result", result is br.com.trilhati.data.content.PackLoad.Ok)
-        assertTrue(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[3].hasContent)
+        assertTrue(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[6].hasContent)
         assertEquals(1, content.importedPacks().size)
         assertTrue(content.importPack("{ quebrado") is br.com.trilhati.data.content.PackLoad.Invalid)
         content.removeImported(content.importedPacks().first().fileName)
-        assertFalse(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[3].hasContent)
+        assertFalse(content.course(br.com.trilhati.domain.exam.TargetExam.AnalistaTi)[6].hasContent)
     }
 
     @Test fun notificacaoDeLembreteAparece() {

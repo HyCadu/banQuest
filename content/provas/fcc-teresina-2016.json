@@ -39,7 +39,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l5c1"
     },
     {
       "id": "fcc-teresina-2016-q22",
@@ -75,8 +76,10 @@
       "source": "prova_real",
       "reviewed": false,
       "flags": [
-        "depende_de_figura"
-      ]
+        "depende_de_figura",
+        "fora_do_edital"
+      ],
+      "concept": "u4l3c1"
     },
     {
       "id": "fcc-teresina-2016-q23",
@@ -573,7 +576,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u4l1c1"
     },
     {
       "id": "fcc-teresina-2016-q37",
