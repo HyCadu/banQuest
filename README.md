@@ -5,7 +5,7 @@ App Android de estudo gamificado para o concurso do **Banestes** (FCC), com duas
 Lições curtas em trilha, XP, ofensiva, ranking com amigos e um diferencial: o **ritmo de prova**, com cronômetro de 3:00
 por questão no Analista e 3:25 no Técnico.
 
-- **Baixar e conhecer:** https://hycadu.github.io/banquest/
+- **Baixar e conhecer:** [https://hycadu.github.io/banQuest/](https://hycadu.github.io/banQuest/)
 - **Estado atual:**
   - Unidade 1 (Banco de Dados), Unidade 2 (Programação e OO) e G1 (Língua Portuguesa) completas, no formato por
     conceitos;
