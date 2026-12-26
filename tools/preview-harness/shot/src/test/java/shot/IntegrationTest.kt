@@ -236,7 +236,7 @@ class IntegrationTest {
         assertNotNull(content.question("u2l4q05")); assertNotNull(content.question("u11l2q01"))
         assertEquals("FGV · Banestes 2021 · questão 48", content.question("fgv-banestes-2021-q48")?.ref?.label)
         // Unidade sem pacote continua "chegando", mesmo tendo questões de prova esperando por ela.
-        assertFalse(content.lesson("u5l1")!!.hasContent)
+        assertFalse(content.lesson("u6l1")!!.hasContent)
     }
 
     @Test fun licaoPerfeitaDeTodosOsTiposGravaTudo() {
