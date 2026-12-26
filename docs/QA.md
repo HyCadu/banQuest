@@ -558,8 +558,20 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 - [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "Integração Contínua (CI)"), depois
       praticar e prova. Esta unidade não tem questão oficial: as de prova são todas inéditas, com o selo "não revisada".
 
+## U6 Segurança da informação e LGPD (`u6`)
+
+**62. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 5, a Trilha mostra a Unidade 6 com as 6 lições: Conceitos e gestão de riscos; Criptografia e
+      certificados; Controle de acesso e identidade; Proteção de redes e ataques; Monitoramento e resposta a
+      incidentes; LGPD.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "Princípios de Segurança: CID,
+      autenticidade e não repúdio"), depois praticar e prova; as 13 oficiais entram depois do conceito que cobram (a
+      lição 5 não tem oficial).
+- [ ] As normas aparecem com o ano do edital (por exemplo, ABNT NBR ISO/IEC 27001:2024) e nenhuma questão cita número de
+      artigo da LGPD.
+
 ## O que ainda NÃO existe (não é bug)
-Conteúdo das Unidades 6 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
+Conteúdo das Unidades 7 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
 PLAN). Questões de prova das unidades sem pacote (por exemplo, Raciocínio de 2024) só aparecem quando a unidade ganhar
 conteúdo.
 

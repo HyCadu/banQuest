@@ -28,7 +28,7 @@ class ContentTest {
     @Test fun `todos os pacotes embutidos sao validos, por conceitos, e cada questao oficial tem conceito da licao`() {
         val packs = File("src/main/assets/content").listFiles { f -> f.extension == "json" }!!.sortedBy { it.name }
             .map { json.decodeFromString(PackDto.serializer(), it.readText(Charsets.UTF_8)) }
-        assertEquals(listOf("u1", "u11", "u12", "u15", "u16", "u17", "u2", "u3", "u4", "u5"), packs.map { it.unit.id })
+        assertEquals(listOf("u1", "u11", "u12", "u15", "u16", "u17", "u2", "u3", "u4", "u5", "u6"), packs.map { it.unit.id })
         packs.forEach { assertEquals(it.pack, emptyList<String>(), ContentValidator.validate(it)) }
         val exam = parseProvas().toDomain()
         val course = CourseAssembler.assemble(packs.mapNotNull { it.toDomain() }, exam)
@@ -40,7 +40,8 @@ class ContentTest {
         // U3 Engenharia de software e ágil, com as 42 oficiais visíveis ligadas aos conceitos (49 com as guardadas).
         // U4 Web, APIs e arquitetura, com as 19 oficiais visíveis ligadas aos conceitos (24 com as guardadas).
         // U5 DevOps e containers, sem oficiais em content/provas/ ainda.
-        listOf("u2" to 35, "u3" to 42, "u4" to 19, "u5" to 0, "u11" to 85, "u16" to 30, "u17" to 24).forEach { (id, official) ->
+        // U6 Segurança da informação e LGPD, com as 13 oficiais visíveis ligadas aos conceitos.
+        listOf("u2" to 35, "u3" to 42, "u4" to 19, "u5" to 0, "u6" to 13, "u11" to 85, "u16" to 30, "u17" to 24).forEach { (id, official) ->
             val unit = course.first { it.id == id }
             assertTrue(unit.lessons.all { it.hasContent && it.concepts.isNotEmpty() })
             assertEquals(id, official, unit.lessons.sumOf { l -> l.questions.count { it.isFromExam } })
@@ -58,7 +59,7 @@ class ContentTest {
         assertEquals(listOf(5, 6, 4, 4), u15.map { it.concepts.size })
         assertEquals(listOf(8, 6, 3, 0), u15.map { l -> l.questions.count { it.isFromExam } })
         u15.forEach { l -> assertTrue(l.id, l.hasContent && l.questions.all { l.concept(it.conceptId) != null }) }
-        assertTrue(course.filter { it.id !in setOf("u1", "u2", "u3", "u4", "u5", "u11", "u12", "u15", "u16", "u17") }.none { it.hasContent })
+        assertTrue(course.filter { it.id !in setOf("u1", "u2", "u3", "u4", "u5", "u6", "u11", "u12", "u15", "u16", "u17") }.none { it.hasContent })
     }
 
     @Test fun `unidade 1 tem 5 licoes por conceitos, a primeira com 50 exercicios e as outras com 30`() {
