@@ -911,7 +911,8 @@
       "reviewed": false,
       "flags": [
         "versao_antiga"
-      ]
+      ],
+      "concept": "u7l1c2"
     },
     {
       "id": "fcc-dperr-2015-q56",
@@ -948,7 +949,8 @@
       "reviewed": false,
       "flags": [
         "versao_citada_anterior"
-      ]
+      ],
+      "concept": "u7l2c2"
     },
     {
       "id": "fcc-dperr-2015-q57",
@@ -985,7 +987,8 @@
       "reviewed": false,
       "flags": [
         "versao_antiga"
-      ]
+      ],
+      "concept": "u7l3c2"
     },
     {
       "id": "fcc-dperr-2015-q58",

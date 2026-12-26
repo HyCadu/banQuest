@@ -1592,7 +1592,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l1c1"
     },
     {
       "id": "idecan-banestes-2012-q46",
@@ -1626,7 +1627,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l4c4"
     },
     {
       "id": "idecan-banestes-2012-q47",
@@ -2014,7 +2016,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l1c1"
     },
     {
       "id": "idecan-banestes-2012-q58",

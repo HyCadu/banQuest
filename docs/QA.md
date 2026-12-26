@@ -570,8 +570,17 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 - [ ] As normas aparecem com o ano do edital (por exemplo, ABNT NBR ISO/IEC 27001:2024) e nenhuma questão cita número de
       artigo da LGPD.
 
+## U7 Governança de TI (`u7`)
+
+**63. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 6, a Trilha mostra a Unidade 7 com as 5 lições: Projetos e portfólio; ITIL e melhoria
+      contínua; COBIT e planejamento de TI; Gestão financeira e de riscos; Contratações, arquitetura corporativa e TOGAF.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado, depois praticar e prova; 12 oficiais aparecem nas
+      lições. As 7 que cobram versão antiga (PMBOK, ITIL e COBIT anteriores) ou tema fora do edital ficam guardadas.
+- [ ] A Lei 14.133/2021 aparece sem número de artigo, e PMBOK 8ª edição e ITIL (Version 5) só em nível conceitual.
+
 ## O que ainda NÃO existe (não é bug)
-Conteúdo das Unidades 7 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
+Conteúdo das Unidades 8 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
 PLAN). Questões de prova das unidades sem pacote (por exemplo, Raciocínio de 2024) só aparecem quando a unidade ganhar
 conteúdo.
 

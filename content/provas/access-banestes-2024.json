@@ -2439,7 +2439,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l1c3"
     },
     {
       "id": "access-banestes-2024-q78",
@@ -2472,7 +2473,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l3c2"
     },
     {
       "id": "access-banestes-2024-q79",
@@ -2538,7 +2540,8 @@
       "explanation_source": "ia",
       "source": "prova_real",
       "reviewed": false,
-      "flags": []
+      "flags": [],
+      "concept": "u7l3c3"
     }
   ]
 }
