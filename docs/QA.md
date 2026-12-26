@@ -484,6 +484,11 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
 - [ ] Com o TalkBack, a chama é lida como "Chama apagada. Toque duas vezes para acender" e os números são lidos já no
       valor final.
 
+## BanQuest 0.15.1 — conteúdo novo (itens 55 a 63)
+
+Versão só de conteúdo, sem mudança de tela: G2 completa, G5, Unidade 2 do Técnico e as Unidades 3 a 7 do Analista.
+Confira os itens 55 a 63 abaixo com o APK 0.15.1 (versionCode 27) instalado por cima da 0.15.0, sem perder o progresso.
+
 ## G2 Raciocínio lógico e estatística — lições 2 a 4
 
 **55. Nos Gerais (Analista de TI ou Técnico Bancário)**
