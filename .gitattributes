@@ -1,0 +1,2 @@
+# Arquivos de texto do conteúdo sempre com fim de linha LF (evita diff de arquivo inteiro e conflito entre PRs).
+*.json text eol=lf
