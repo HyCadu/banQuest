@@ -540,8 +540,38 @@ Antes de testar: o SQL `0001_social.sql` atualizado precisa estar rodado no Supa
       "FGV · Banestes 2018 · …" e "Instituto Access · Banestes 2024 · …"; a lição 2 (Requisitos, UML e BPMN) é a que
       mais tem.
 
+## U4 Web, APIs e arquitetura (`u4`)
+
+**60. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 3, a Trilha mostra a Unidade 4 com as 5 lições: HTML, CSS e JavaScript; Frameworks front-end e
+      Node.js; Web services REST e XML; Usabilidade e acessibilidade; Arquitetura de software.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "HTML5 semântico e formulários"), depois
+      praticar e prova; as oficiais (19) entram depois do conceito que cobram.
+- [ ] SOAP e WSDL não aparecem: as 4 oficiais sobre isso ficaram guardadas como fora do edital. Em Praticar → Provas
+      anteriores, a FGV · Banestes 2018 passa a ter 85 questões (35 Específicos).
+
+## U5 DevOps e containers (`u5`)
+
+**61. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 4, a Trilha mostra a Unidade 5 com as 4 lições: CI/CD e infraestrutura como código; Docker e
+      Kubernetes; Estratégias de implantação; Observabilidade e DevSecOps.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "Integração Contínua (CI)"), depois
+      praticar e prova. Esta unidade não tem questão oficial: as de prova são todas inéditas, com o selo "não revisada".
+
+## U6 Segurança da informação e LGPD (`u6`)
+
+**62. Analista de TI (Específicos)**
+- [ ] Depois da Unidade 5, a Trilha mostra a Unidade 6 com as 6 lições: Conceitos e gestão de riscos; Criptografia e
+      certificados; Controle de acesso e identidade; Proteção de redes e ataques; Monitoramento e resposta a
+      incidentes; LGPD.
+- [ ] Cada lição começa por um conceito com exemplo no enunciado (por exemplo, "Princípios de Segurança: CID,
+      autenticidade e não repúdio"), depois praticar e prova; as 13 oficiais entram depois do conceito que cobram (a
+      lição 5 não tem oficial).
+- [ ] As normas aparecem com o ano do edital (por exemplo, ABNT NBR ISO/IEC 27001:2024) e nenhuma questão cita número de
+      artigo da LGPD.
+
 ## O que ainda NÃO existe (não é bug)
-Conteúdo das Unidades 3 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
+Conteúdo das Unidades 7 a 10, dos Gerais G3 e G4 e das unidades 2, 4 e 5 do Técnico, simulado de prova, teste de nivelamento e missão mensal (v1.1 do
 PLAN). Questões de prova das unidades sem pacote (por exemplo, Raciocínio de 2024) só aparecem quando a unidade ganhar
 conteúdo.
 
